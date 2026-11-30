@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "core",
     "accounts",
+    "bot",
 ]
 
 MIDDLEWARE = [
@@ -115,6 +116,9 @@ LOGGING = {
     },
     "loggers": {
         name: {"handlers": ["console"], "level": config("LOG_LEVEL", default="INFO")}
-        for name in ["core", "accounts"]
+        for name in ["core", "accounts", "bot"]
     },
 }
+
+DISCORD_BOT_TOKEN = config("DISCORD_BOT_TOKEN", default="")
+DISCORD_INVITE_URL = config("DISCORD_INVITE_URL", default="")
