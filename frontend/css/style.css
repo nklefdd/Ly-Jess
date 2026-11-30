@@ -135,3 +135,27 @@ button.secondary {
   background: #e3f1e8;
   border-radius: 999px;
 }
+
+.discord {
+  margin: 24px 0 8px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e8e4;
+}
+
+.discord h2 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.hint-left {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.discord-code code {
+  display: block;
+  padding: 10px 12px;
+  font-size: 1.1rem;
+  background: #eef3ef;
+  border-radius: 8px;
+}

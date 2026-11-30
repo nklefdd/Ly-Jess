@@ -37,9 +37,23 @@
       <p id="saved" class="success"></p>
       <button type="submit">Зберегти</button>
     </form>
+    <section class="discord">
+      <h2>Discord</h2>
+      <p id="discord-status" class="hint-left">Завантаження...</p>
+      <div id="discord-code" class="discord-code" hidden>
+        <p>Надішліть боту команду:</p>
+        <code id="discord-command"></code>
+        <p class="hint-left">Код діє 10 хвилин.
+          <a id="discord-invite" href="#" target="_blank" rel="noopener">Додати бота</a>
+        </p>
+      </div>
+      <button id="discord-link" type="button">Отримати код прив’язки</button>
+      <button id="discord-unlink" type="button" class="secondary" hidden>Відв’язати Discord</button>
+    </section>
     <button id="logout" class="secondary">Вийти</button>
   </main>
   <script src="js/api.js"></script>
   <script src="js/profile.js"></script>
+  <script src="js/discord.js"></script>
 </body>
 </html>
