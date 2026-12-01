@@ -9,7 +9,7 @@ loginForm.addEventListener("submit", async (event) => {
     tokens.save(data);
     window.location.href = "profile.html";
   } catch (error) {
-    if (error.status === 401) error.message = "Неправильний логін або пароль.";
+    if (error.status === 401) error.message = t("Неправильний телефон або пароль.", "Wrong phone number or password.");
     showErrors(loginForm, error);
   }
 });
