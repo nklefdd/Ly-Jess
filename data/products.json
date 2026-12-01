@@ -1,0 +1,4530 @@
+{
+  "categories": [
+    {
+      "slug": "dogs",
+      "name": "Собаки"
+    },
+    {
+      "slug": "cats",
+      "name": "Коти"
+    },
+    {
+      "slug": "rodents",
+      "name": "Гризуни та кролики"
+    },
+    {
+      "slug": "birds",
+      "name": "Птахи"
+    },
+    {
+      "slug": "gear",
+      "name": "Амуніція"
+    },
+    {
+      "slug": "treats",
+      "name": "Смаколики й вітаміни"
+    }
+  ],
+  "products": [
+    {
+      "category": "dogs",
+      "name": "Royal Canin Mini Adult",
+      "brand": "Royal Canin",
+      "size": "2 кг",
+      "price": 899,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак малих порід.",
+      "image": "img/products/dogs-01-1.jpg",
+      "images": [
+        "img/products/dogs-01-1.jpg",
+        "img/products/dogs-01-2.jpg",
+        "img/products/dogs-01-3.jpg",
+        "img/products/dogs-01-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Mini Adult",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1649,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак малих порід.",
+      "image": "img/products/dogs-02-1.jpg",
+      "images": [
+        "img/products/dogs-02-1.jpg",
+        "img/products/dogs-02-2.jpg",
+        "img/products/dogs-02-3.jpg",
+        "img/products/dogs-02-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Mini Adult",
+      "brand": "Royal Canin",
+      "size": "8 кг",
+      "price": 2999,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак малих порід.",
+      "image": "img/products/dogs-03-1.jpg",
+      "images": [
+        "img/products/dogs-03-1.jpg",
+        "img/products/dogs-03-2.jpg",
+        "img/products/dogs-03-3.jpg",
+        "img/products/dogs-03-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Medium Adult",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1499,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак середніх порід.",
+      "image": "img/products/dogs-04-1.png",
+      "images": [
+        "img/products/dogs-04-1.png",
+        "img/products/dogs-04-2.jpg",
+        "img/products/dogs-04-3.jpg",
+        "img/products/dogs-04-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Medium Adult",
+      "brand": "Royal Canin",
+      "size": "15 кг",
+      "price": 4599,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак середніх порід.",
+      "image": "img/products/dogs-05-1.png",
+      "images": [
+        "img/products/dogs-05-1.png",
+        "img/products/dogs-05-2.jpg",
+        "img/products/dogs-05-3.jpg",
+        "img/products/dogs-05-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Maxi Adult",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1449,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак великих порід.",
+      "image": "img/products/dogs-06-1.jpg",
+      "images": [
+        "img/products/dogs-06-1.jpg",
+        "img/products/dogs-06-2.jpg",
+        "img/products/dogs-06-3.jpg",
+        "img/products/dogs-06-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Maxi Adult",
+      "brand": "Royal Canin",
+      "size": "15 кг",
+      "price": 4399,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак великих порід.",
+      "image": "img/products/dogs-07-1.jpg",
+      "images": [
+        "img/products/dogs-07-1.jpg",
+        "img/products/dogs-07-2.png",
+        "img/products/dogs-07-3.jpg",
+        "img/products/dogs-07-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Mini Puppy",
+      "brand": "Royal Canin",
+      "size": "2 кг",
+      "price": 949,
+      "description": "Сухий повнораціонний корм для собак. Для цуценят малих порід.",
+      "image": "img/products/dogs-08-1.jpg",
+      "images": [
+        "img/products/dogs-08-1.jpg",
+        "img/products/dogs-08-2.jpg",
+        "img/products/dogs-08-3.png",
+        "img/products/dogs-08-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Mini Puppy",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1749,
+      "description": "Сухий повнораціонний корм для собак. Для цуценят малих порід.",
+      "image": "img/products/dogs-09-1.webp",
+      "images": [
+        "img/products/dogs-09-1.webp",
+        "img/products/dogs-09-2.jpg",
+        "img/products/dogs-09-3.png",
+        "img/products/dogs-09-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Premium Adult M",
+      "brand": "Brit",
+      "size": "3 кг",
+      "price": 499,
+      "description": "Сухий повнораціонний корм для собак. Для собак середніх порід, з куркою.",
+      "image": "img/products/dogs-10-1.png",
+      "images": [
+        "img/products/dogs-10-1.png",
+        "img/products/dogs-10-2.jpg",
+        "img/products/dogs-10-3.jpg",
+        "img/products/dogs-10-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Premium Adult M",
+      "brand": "Brit",
+      "size": "15 кг",
+      "price": 1999,
+      "description": "Сухий повнораціонний корм для собак. Для собак середніх порід, з куркою.",
+      "image": "img/products/dogs-11-1.jpg",
+      "images": [
+        "img/products/dogs-11-1.jpg",
+        "img/products/dogs-11-2.jpg",
+        "img/products/dogs-11-3.webp",
+        "img/products/dogs-11-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Premium Adult L",
+      "brand": "Brit",
+      "size": "3 кг",
+      "price": 489,
+      "description": "Сухий повнораціонний корм для собак. Для собак великих порід, з куркою.",
+      "image": "img/products/dogs-12-1.jpg",
+      "images": [
+        "img/products/dogs-12-1.jpg",
+        "img/products/dogs-12-2.jpg",
+        "img/products/dogs-12-3.png",
+        "img/products/dogs-12-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Premium Adult L",
+      "brand": "Brit",
+      "size": "15 кг",
+      "price": 1949,
+      "description": "Сухий повнораціонний корм для собак. Для собак великих порід, з куркою.",
+      "image": "img/products/dogs-13-1.jpg",
+      "images": [
+        "img/products/dogs-13-1.jpg",
+        "img/products/dogs-13-2.webp",
+        "img/products/dogs-13-3.jpg",
+        "img/products/dogs-13-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Care Hypoallergenic Adult Medium Breed Lamb",
+      "brand": "Brit",
+      "size": "3 кг",
+      "price": 899,
+      "description": "Сухий повнораціонний корм для собак. Гіпоалергенний, з ягням.",
+      "image": "img/products/dogs-14-1.jpg",
+      "images": [
+        "img/products/dogs-14-1.jpg",
+        "img/products/dogs-14-2.jpg",
+        "img/products/dogs-14-3.jpg",
+        "img/products/dogs-14-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Care Hypoallergenic Adult Medium Breed Lamb",
+      "brand": "Brit",
+      "size": "12 кг",
+      "price": 2999,
+      "description": "Сухий повнораціонний корм для собак. Гіпоалергенний, з ягням.",
+      "image": "img/products/dogs-15-1.jpg",
+      "images": [
+        "img/products/dogs-15-1.jpg",
+        "img/products/dogs-15-2.webp",
+        "img/products/dogs-15-3.jpg",
+        "img/products/dogs-15-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Club 4 Paws Adult All Breeds Lamb/Rice",
+      "brand": "Club 4 Paws",
+      "size": "2 кг",
+      "price": 389,
+      "description": "Сухий повнораціонний корм для собак. З ягням і рисом.",
+      "image": "img/products/dogs-16-1.jpg",
+      "images": [
+        "img/products/dogs-16-1.jpg",
+        "img/products/dogs-16-2.webp",
+        "img/products/dogs-16-3.png",
+        "img/products/dogs-16-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Club 4 Paws Adult All Breeds Lamb/Rice",
+      "brand": "Club 4 Paws",
+      "size": "14 кг",
+      "price": 1799,
+      "description": "Сухий повнораціонний корм для собак. З ягням і рисом.",
+      "image": "img/products/dogs-17-1.jpg",
+      "images": [
+        "img/products/dogs-17-1.jpg",
+        "img/products/dogs-17-2.jpg",
+        "img/products/dogs-17-3.png",
+        "img/products/dogs-17-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Club 4 Paws Puppies Large Breeds",
+      "brand": "Club 4 Paws",
+      "size": "3 кг",
+      "price": 459,
+      "description": "Сухий повнораціонний корм для собак. Для цуценят великих порід.",
+      "image": "img/products/dogs-18-1.jpg",
+      "images": [
+        "img/products/dogs-18-1.jpg",
+        "img/products/dogs-18-2.jpg",
+        "img/products/dogs-18-3.png",
+        "img/products/dogs-18-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Club 4 Paws Puppies Large Breeds",
+      "brand": "Club 4 Paws",
+      "size": "14 кг",
+      "price": 1899,
+      "description": "Сухий повнораціонний корм для собак. Для цуценят великих порід.",
+      "image": "img/products/dogs-19-1.jpg",
+      "images": [
+        "img/products/dogs-19-1.jpg",
+        "img/products/dogs-19-2.jpg",
+        "img/products/dogs-19-3.jpg",
+        "img/products/dogs-19-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Optimeal Adult Medium Breed Turkey",
+      "brand": "Optimeal",
+      "size": "1.5 кг",
+      "price": 329,
+      "description": "Сухий повнораціонний корм для собак. З індичкою.",
+      "image": "img/products/dogs-20-1.jpg",
+      "images": [
+        "img/products/dogs-20-1.jpg",
+        "img/products/dogs-20-2.jpg",
+        "img/products/dogs-20-3.png",
+        "img/products/dogs-20-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Optimeal Adult Medium Breed Turkey",
+      "brand": "Optimeal",
+      "size": "12 кг",
+      "price": 1899,
+      "description": "Сухий повнораціонний корм для собак. З індичкою.",
+      "image": "img/products/dogs-21-1.jpg",
+      "images": [
+        "img/products/dogs-21-1.jpg",
+        "img/products/dogs-21-2.png",
+        "img/products/dogs-21-3.jpg",
+        "img/products/dogs-21-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Optimeal Adult Maxi Breed Chicken",
+      "brand": "Optimeal",
+      "size": "4 кг",
+      "price": 699,
+      "description": "Сухий повнораціонний корм для собак. Для великих порід, з куркою.",
+      "image": "img/products/dogs-22-1.webp",
+      "images": [
+        "img/products/dogs-22-1.webp",
+        "img/products/dogs-22-2.webp",
+        "img/products/dogs-22-3.jpg",
+        "img/products/dogs-22-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Optimeal Adult Maxi Breed Chicken",
+      "brand": "Optimeal",
+      "size": "12 кг",
+      "price": 1849,
+      "description": "Сухий повнораціонний корм для собак. Для великих порід, з куркою.",
+      "image": "img/products/dogs-23-1.webp",
+      "images": [
+        "img/products/dogs-23-1.webp",
+        "img/products/dogs-23-2.jpg",
+        "img/products/dogs-23-3.webp",
+        "img/products/dogs-23-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Josera JosiDog Regular",
+      "brand": "Josera",
+      "size": "900 г",
+      "price": 249,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак з помірною активністю.",
+      "image": "img/products/dogs-24-1.jpg",
+      "images": [
+        "img/products/dogs-24-1.jpg",
+        "img/products/dogs-24-2.jpg",
+        "img/products/dogs-24-3.webp",
+        "img/products/dogs-24-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Josera JosiDog Regular",
+      "brand": "Josera",
+      "size": "15 кг",
+      "price": 2199,
+      "description": "Сухий повнораціонний корм для собак. Для дорослих собак з помірною активністю.",
+      "image": "img/products/dogs-25-1.png",
+      "images": [
+        "img/products/dogs-25-1.png",
+        "img/products/dogs-25-2.webp",
+        "img/products/dogs-25-3.webp",
+        "img/products/dogs-25-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Josera JosiDog Economy",
+      "brand": "Josera",
+      "size": "15 кг",
+      "price": 1799,
+      "description": "Сухий повнораціонний корм для собак. Економний щоденний раціон.",
+      "image": "img/products/dogs-26-1.jpg",
+      "images": [
+        "img/products/dogs-26-1.jpg",
+        "img/products/dogs-26-2.jpg",
+        "img/products/dogs-26-3.jpg",
+        "img/products/dogs-26-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Josera YoungStar",
+      "brand": "Josera",
+      "size": "12.5 кг",
+      "price": 2799,
+      "description": "Сухий повнораціонний корм для собак. Для цуценят і юніорів, без зерна.",
+      "image": "img/products/dogs-27-1.jpg",
+      "images": [
+        "img/products/dogs-27-1.jpg",
+        "img/products/dogs-27-2.jpg",
+        "img/products/dogs-27-3.jpg",
+        "img/products/dogs-27-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pro Plan Medium Adult Chicken",
+      "brand": "Purina Pro Plan",
+      "size": "3 кг",
+      "price": 1099,
+      "description": "Сухий повнораціонний корм для собак. Для середніх порід, з куркою.",
+      "image": "img/products/dogs-28-1.png",
+      "images": [
+        "img/products/dogs-28-1.png",
+        "img/products/dogs-28-2.jpg",
+        "img/products/dogs-28-3.jpg",
+        "img/products/dogs-28-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pro Plan Medium Adult Chicken",
+      "brand": "Purina Pro Plan",
+      "size": "14 кг",
+      "price": 3799,
+      "description": "Сухий повнораціонний корм для собак. Для середніх порід, з куркою.",
+      "image": "img/products/dogs-29-1.jpg",
+      "images": [
+        "img/products/dogs-29-1.jpg",
+        "img/products/dogs-29-2.jpg",
+        "img/products/dogs-29-3.jpg",
+        "img/products/dogs-29-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pro Plan Small & Mini Adult",
+      "brand": "Purina Pro Plan",
+      "size": "3 кг",
+      "price": 1149,
+      "description": "Сухий повнораціонний корм для собак. Для малих і мініатюрних порід.",
+      "image": "img/products/dogs-30-1.jpg",
+      "images": [
+        "img/products/dogs-30-1.jpg",
+        "img/products/dogs-30-2.jpg",
+        "img/products/dogs-30-3.jpg",
+        "img/products/dogs-30-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pro Plan Small & Mini Adult",
+      "brand": "Purina Pro Plan",
+      "size": "7 кг",
+      "price": 2349,
+      "description": "Сухий повнораціонний корм для собак. Для малих і мініатюрних порід.",
+      "image": "img/products/dogs-31-1.jpg",
+      "images": [
+        "img/products/dogs-31-1.jpg",
+        "img/products/dogs-31-2.jpg",
+        "img/products/dogs-31-3.png",
+        "img/products/dogs-31-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Carpathian Adult Maxi All Breeds",
+      "brand": "Carpathian",
+      "size": "3 кг",
+      "price": 649,
+      "description": "Сухий повнораціонний корм для собак. Українське виробництво.",
+      "image": "img/products/dogs-32-1.jpg",
+      "images": [
+        "img/products/dogs-32-1.jpg",
+        "img/products/dogs-32-2.webp",
+        "img/products/dogs-32-3.jpg",
+        "img/products/dogs-32-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Carpathian Adult Maxi All Breeds",
+      "brand": "Carpathian",
+      "size": "12 кг",
+      "price": 2099,
+      "description": "Сухий повнораціонний корм для собак. Українське виробництво.",
+      "image": "img/products/dogs-33-1.jpg",
+      "images": [
+        "img/products/dogs-33-1.jpg",
+        "img/products/dogs-33-2.webp",
+        "img/products/dogs-33-3.jpg",
+        "img/products/dogs-33-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "AnimAll зі свіжою куркою",
+      "brand": "AnimAll",
+      "size": "2.5 кг",
+      "price": 349,
+      "description": "Сухий повнораціонний корм для собак. Зі свіжою куркою.",
+      "image": "img/products/dogs-34-1.webp",
+      "images": [
+        "img/products/dogs-34-1.webp",
+        "img/products/dogs-34-2.webp",
+        "img/products/dogs-34-3.jpg",
+        "img/products/dogs-34-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "AnimAll зі свіжою куркою",
+      "brand": "AnimAll",
+      "size": "12 кг",
+      "price": 1349,
+      "description": "Сухий повнораціонний корм для собак. Зі свіжою куркою.",
+      "image": "img/products/dogs-35-1.webp",
+      "images": [
+        "img/products/dogs-35-1.webp",
+        "img/products/dogs-35-2.webp",
+        "img/products/dogs-35-3.webp",
+        "img/products/dogs-35-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Acana Adult Dog",
+      "brand": "Acana",
+      "size": "2 кг",
+      "price": 1499,
+      "description": "Сухий повнораціонний корм для собак. Біологічно відповідний раціон.",
+      "image": "img/products/dogs-36-1.jpg",
+      "images": [
+        "img/products/dogs-36-1.jpg",
+        "img/products/dogs-36-2.jpg",
+        "img/products/dogs-36-3.jpg",
+        "img/products/dogs-36-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Acana Adult Dog",
+      "brand": "Acana",
+      "size": "6 кг",
+      "price": 3699,
+      "description": "Сухий повнораціонний корм для собак. Біологічно відповідний раціон.",
+      "image": "img/products/dogs-37-1.jpg",
+      "images": [
+        "img/products/dogs-37-1.jpg",
+        "img/products/dogs-37-2.jpg",
+        "img/products/dogs-37-3.jpg",
+        "img/products/dogs-37-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Orijen Original Dog",
+      "brand": "Orijen",
+      "size": "2 кг",
+      "price": 1899,
+      "description": "Сухий повнораціонний корм для собак. Беззерновий, з високим вмістом м'яса.",
+      "image": "img/products/dogs-38-1.png",
+      "images": [
+        "img/products/dogs-38-1.png",
+        "img/products/dogs-38-2.jpg",
+        "img/products/dogs-38-3.jpg",
+        "img/products/dogs-38-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pedigree з яловичиною та овочами",
+      "brand": "Pedigree",
+      "size": "2.6 кг",
+      "price": 399,
+      "description": "Сухий повнораціонний корм для собак. З яловичиною та овочами.",
+      "image": "img/products/dogs-39-1.webp",
+      "images": [
+        "img/products/dogs-39-1.webp",
+        "img/products/dogs-39-2.jpg",
+        "img/products/dogs-39-3.webp",
+        "img/products/dogs-39-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pedigree з яловичиною та овочами",
+      "brand": "Pedigree",
+      "size": "13 кг",
+      "price": 1499,
+      "description": "Сухий повнораціонний корм для собак. З яловичиною та овочами.",
+      "image": "img/products/dogs-40-1.webp",
+      "images": [
+        "img/products/dogs-40-1.webp",
+        "img/products/dogs-40-2.webp",
+        "img/products/dogs-40-3.jpg",
+        "img/products/dogs-40-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Bosch Dog Premium",
+      "brand": "Bosch",
+      "size": "20 кг",
+      "price": 2399,
+      "description": "Сухий повнораціонний корм для собак. Для собак з нормальною активністю.",
+      "image": "img/products/dogs-41-1.jpg",
+      "images": [
+        "img/products/dogs-41-1.jpg",
+        "img/products/dogs-41-2.jpg",
+        "img/products/dogs-41-3.jpg",
+        "img/products/dogs-41-4.png"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Fitmin Mini Maintenance Lamb/Rice",
+      "brand": "Fitmin",
+      "size": "2.5 кг",
+      "price": 799,
+      "description": "Сухий повнораціонний корм для собак. Для малих порід, з ягням і рисом.",
+      "image": "img/products/dogs-42-1.jpg",
+      "images": [
+        "img/products/dogs-42-1.jpg",
+        "img/products/dogs-42-2.jpg",
+        "img/products/dogs-42-3.png",
+        "img/products/dogs-42-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Exclusion Adult Medium Beef",
+      "brand": "Exclusion",
+      "size": "3 кг",
+      "price": 1049,
+      "description": "Сухий повнораціонний корм для собак. Монопротеїновий, з яловичиною.",
+      "image": "img/products/dogs-43-1.jpg",
+      "images": [
+        "img/products/dogs-43-1.jpg",
+        "img/products/dogs-43-2.jpg",
+        "img/products/dogs-43-3.jpg",
+        "img/products/dogs-43-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pedigree з яловичиною в соусі",
+      "brand": "Pedigree",
+      "size": "100 г",
+      "price": 29,
+      "description": "Вологий корм для собак. Шматочки в соусі.",
+      "image": "img/products/dogs-44-1.webp",
+      "images": [
+        "img/products/dogs-44-1.webp",
+        "img/products/dogs-44-2.jpg",
+        "img/products/dogs-44-3.webp",
+        "img/products/dogs-44-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Pedigree з куркою в соусі",
+      "brand": "Pedigree",
+      "size": "100 г",
+      "price": 29,
+      "description": "Вологий корм для собак. Шматочки в соусі.",
+      "image": "img/products/dogs-45-1.webp",
+      "images": [
+        "img/products/dogs-45-1.webp",
+        "img/products/dogs-45-2.webp",
+        "img/products/dogs-45-3.webp",
+        "img/products/dogs-45-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Cesar з куркою",
+      "brand": "Cesar",
+      "size": "150 г",
+      "price": 59,
+      "description": "Вологий корм для собак. Паштет для малих порід.",
+      "image": "img/products/dogs-46-1.jpg",
+      "images": [
+        "img/products/dogs-46-1.jpg",
+        "img/products/dogs-46-2.jpg",
+        "img/products/dogs-46-3.jpg",
+        "img/products/dogs-46-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Royal Canin Mini Adult шматочки в соусі",
+      "brand": "Royal Canin",
+      "size": "85 г",
+      "price": 49,
+      "description": "Вологий корм для собак. Для малих порід.",
+      "image": "img/products/dogs-47-1.jpg",
+      "images": [
+        "img/products/dogs-47-1.jpg",
+        "img/products/dogs-47-2.jpg",
+        "img/products/dogs-47-3.jpg",
+        "img/products/dogs-47-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Brit Premium консерва з куркою",
+      "brand": "Brit",
+      "size": "400 г",
+      "price": 89,
+      "description": "Вологий корм для собак. М'ясний паштет.",
+      "image": "img/products/dogs-48-1.jpg",
+      "images": [
+        "img/products/dogs-48-1.jpg",
+        "img/products/dogs-48-2.jpg",
+        "img/products/dogs-48-3.jpg",
+        "img/products/dogs-48-4.webp"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Monge Monoprotein Solo Lamb",
+      "brand": "Monge",
+      "size": "150 г",
+      "price": 79,
+      "description": "Вологий корм для собак. Монопротеїновий паштет з ягням.",
+      "image": "img/products/dogs-49-1.jpg",
+      "images": [
+        "img/products/dogs-49-1.jpg",
+        "img/products/dogs-49-2.jpg",
+        "img/products/dogs-49-3.jpg",
+        "img/products/dogs-49-4.jpg"
+      ]
+    },
+    {
+      "category": "dogs",
+      "name": "Monge Monoprotein Solo Tuna",
+      "brand": "Monge",
+      "size": "150 г",
+      "price": 79,
+      "description": "Вологий корм для собак. Монопротеїновий паштет з тунцем.",
+      "image": "img/products/dogs-50-1.jpg",
+      "images": [
+        "img/products/dogs-50-1.jpg",
+        "img/products/dogs-50-2.jpg",
+        "img/products/dogs-50-3.webp",
+        "img/products/dogs-50-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Sterilised 37",
+      "brand": "Royal Canin",
+      "size": "2 кг",
+      "price": 999,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-01-1.jpg",
+      "images": [
+        "img/products/cats-01-1.jpg",
+        "img/products/cats-01-2.jpg",
+        "img/products/cats-01-3.webp",
+        "img/products/cats-01-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Sterilised 37",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1849,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-02-1.jpg",
+      "images": [
+        "img/products/cats-02-1.jpg",
+        "img/products/cats-02-2.jpg",
+        "img/products/cats-02-3.jpg",
+        "img/products/cats-02-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Sterilised 37",
+      "brand": "Royal Canin",
+      "size": "10 кг",
+      "price": 3999,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-03-1.jpg",
+      "images": [
+        "img/products/cats-03-1.jpg",
+        "img/products/cats-03-2.jpg",
+        "img/products/cats-03-3.jpg",
+        "img/products/cats-03-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin British Shorthair Adult",
+      "brand": "Royal Canin",
+      "size": "2 кг",
+      "price": 1049,
+      "description": "Сухий повнораціонний корм для котів. Для британських короткошерстих.",
+      "image": "img/products/cats-04-1.jpg",
+      "images": [
+        "img/products/cats-04-1.jpg",
+        "img/products/cats-04-2.jpg",
+        "img/products/cats-04-3.jpg",
+        "img/products/cats-04-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin British Shorthair Adult",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1949,
+      "description": "Сухий повнораціонний корм для котів. Для британських короткошерстих.",
+      "image": "img/products/cats-05-1.png",
+      "images": [
+        "img/products/cats-05-1.png",
+        "img/products/cats-05-2.jpg",
+        "img/products/cats-05-3.jpg",
+        "img/products/cats-05-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Kitten",
+      "brand": "Royal Canin",
+      "size": "2 кг",
+      "price": 1049,
+      "description": "Сухий повнораціонний корм для котів. Для кошенят до 12 місяців.",
+      "image": "img/products/cats-06-1.jpg",
+      "images": [
+        "img/products/cats-06-1.jpg",
+        "img/products/cats-06-2.jpg",
+        "img/products/cats-06-3.jpg",
+        "img/products/cats-06-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Kitten",
+      "brand": "Royal Canin",
+      "size": "4 кг",
+      "price": 1999,
+      "description": "Сухий повнораціонний корм для котів. Для кошенят до 12 місяців.",
+      "image": "img/products/cats-07-1.jpg",
+      "images": [
+        "img/products/cats-07-1.jpg",
+        "img/products/cats-07-2.jpg",
+        "img/products/cats-07-3.png",
+        "img/products/cats-07-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Indoor 27",
+      "brand": "Royal Canin",
+      "size": "2 кг",
+      "price": 999,
+      "description": "Сухий повнораціонний корм для котів. Для котів, що живуть у приміщенні.",
+      "image": "img/products/cats-08-1.jpg",
+      "images": [
+        "img/products/cats-08-1.jpg",
+        "img/products/cats-08-2.png",
+        "img/products/cats-08-3.png",
+        "img/products/cats-08-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Pro Plan Sterilised Salmon",
+      "brand": "Purina Pro Plan",
+      "size": "1.5 кг",
+      "price": 649,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих, з лососем.",
+      "image": "img/products/cats-09-1.jpg",
+      "images": [
+        "img/products/cats-09-1.jpg",
+        "img/products/cats-09-2.jpg",
+        "img/products/cats-09-3.jpg",
+        "img/products/cats-09-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Pro Plan Sterilised Salmon",
+      "brand": "Purina Pro Plan",
+      "size": "3 кг",
+      "price": 1199,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих, з лососем.",
+      "image": "img/products/cats-10-1.jpg",
+      "images": [
+        "img/products/cats-10-1.jpg",
+        "img/products/cats-10-2.webp",
+        "img/products/cats-10-3.webp",
+        "img/products/cats-10-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Pro Plan Sterilised Salmon",
+      "brand": "Purina Pro Plan",
+      "size": "10 кг",
+      "price": 3399,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих, з лососем.",
+      "image": "img/products/cats-11-1.jpg",
+      "images": [
+        "img/products/cats-11-1.jpg",
+        "img/products/cats-11-2.webp",
+        "img/products/cats-11-3.webp",
+        "img/products/cats-11-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Pro Plan Original Adult Salmon",
+      "brand": "Purina Pro Plan",
+      "size": "1.5 кг",
+      "price": 629,
+      "description": "Сухий повнораціонний корм для котів. З лососем.",
+      "image": "img/products/cats-12-1.jpg",
+      "images": [
+        "img/products/cats-12-1.jpg",
+        "img/products/cats-12-2.jpg",
+        "img/products/cats-12-3.jpg",
+        "img/products/cats-12-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Brit Premium Adult Chicken",
+      "brand": "Brit",
+      "size": "1.5 кг",
+      "price": 299,
+      "description": "Сухий повнораціонний корм для котів. З куркою.",
+      "image": "img/products/cats-13-1.webp",
+      "images": [
+        "img/products/cats-13-1.webp",
+        "img/products/cats-13-2.jpg",
+        "img/products/cats-13-3.jpg",
+        "img/products/cats-13-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Brit Premium Adult Chicken",
+      "brand": "Brit",
+      "size": "8 кг",
+      "price": 1299,
+      "description": "Сухий повнораціонний корм для котів. З куркою.",
+      "image": "img/products/cats-14-1.jpg",
+      "images": [
+        "img/products/cats-14-1.jpg",
+        "img/products/cats-14-2.png",
+        "img/products/cats-14-3.jpg",
+        "img/products/cats-14-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Brit Premium Kitten Chicken",
+      "brand": "Brit",
+      "size": "1.5 кг",
+      "price": 319,
+      "description": "Сухий повнораціонний корм для котів. Для кошенят, з куркою.",
+      "image": "img/products/cats-15-1.png",
+      "images": [
+        "img/products/cats-15-1.png",
+        "img/products/cats-15-2.webp",
+        "img/products/cats-15-3.png",
+        "img/products/cats-15-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Brit Premium Sterilized",
+      "brand": "Brit",
+      "size": "1.5 кг",
+      "price": 309,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-16-1.jpg",
+      "images": [
+        "img/products/cats-16-1.jpg",
+        "img/products/cats-16-2.webp",
+        "img/products/cats-16-3.webp",
+        "img/products/cats-16-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Brit Premium Sterilized",
+      "brand": "Brit",
+      "size": "8 кг",
+      "price": 1349,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-17-1.jpg",
+      "images": [
+        "img/products/cats-17-1.jpg",
+        "img/products/cats-17-2.jpg",
+        "img/products/cats-17-3.jpg",
+        "img/products/cats-17-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Brit Care Sterilized Weight Control",
+      "brand": "Brit",
+      "size": "2 кг",
+      "price": 799,
+      "description": "Сухий повнораціонний корм для котів. Контроль ваги, беззерновий.",
+      "image": "img/products/cats-18-1.jpg",
+      "images": [
+        "img/products/cats-18-1.jpg",
+        "img/products/cats-18-2.webp",
+        "img/products/cats-18-3.jpg",
+        "img/products/cats-18-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Club 4 Paws Premium Sterilised",
+      "brand": "Club 4 Paws",
+      "size": "2 кг",
+      "price": 359,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-19-1.jpg",
+      "images": [
+        "img/products/cats-19-1.jpg",
+        "img/products/cats-19-2.jpg",
+        "img/products/cats-19-3.jpg",
+        "img/products/cats-19-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Club 4 Paws Premium Sterilised",
+      "brand": "Club 4 Paws",
+      "size": "14 кг",
+      "price": 1999,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-20-1.jpg",
+      "images": [
+        "img/products/cats-20-1.jpg",
+        "img/products/cats-20-2.jpg",
+        "img/products/cats-20-3.jpg",
+        "img/products/cats-20-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Optimeal Adult Hairball Duck",
+      "brand": "Optimeal",
+      "size": "1.5 кг",
+      "price": 299,
+      "description": "Сухий повнораціонний корм для котів. Виведення шерсті, з качкою.",
+      "image": "img/products/cats-21-1.jpg",
+      "images": [
+        "img/products/cats-21-1.jpg",
+        "img/products/cats-21-2.jpg",
+        "img/products/cats-21-3.jpg",
+        "img/products/cats-21-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Optimeal Adult Hairball Duck",
+      "brand": "Optimeal",
+      "size": "4 кг",
+      "price": 699,
+      "description": "Сухий повнораціонний корм для котів. Виведення шерсті, з качкою.",
+      "image": "img/products/cats-22-1.jpg",
+      "images": [
+        "img/products/cats-22-1.jpg",
+        "img/products/cats-22-2.jpg",
+        "img/products/cats-22-3.png",
+        "img/products/cats-22-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Optimeal Extra Taste Veal",
+      "brand": "Optimeal",
+      "size": "1.5 кг",
+      "price": 289,
+      "description": "Сухий повнораціонний корм для котів. З телятиною, для вибагливих.",
+      "image": "img/products/cats-23-1.png",
+      "images": [
+        "img/products/cats-23-1.png",
+        "img/products/cats-23-2.jpg",
+        "img/products/cats-23-3.jpg",
+        "img/products/cats-23-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Josera DailyCat",
+      "brand": "Josera",
+      "size": "2 кг",
+      "price": 599,
+      "description": "Сухий повнораціонний корм для котів. Беззерновий щоденний раціон.",
+      "image": "img/products/cats-24-1.jpg",
+      "images": [
+        "img/products/cats-24-1.jpg",
+        "img/products/cats-24-2.jpg",
+        "img/products/cats-24-3.jpg",
+        "img/products/cats-24-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Savory Adult Cat Steril Fresh Lamb/Chicken",
+      "brand": "Savory",
+      "size": "2 кг",
+      "price": 799,
+      "description": "Сухий повнораціонний корм для котів. Зі свіжим ягням і куркою.",
+      "image": "img/products/cats-25-1.jpg",
+      "images": [
+        "img/products/cats-25-1.jpg",
+        "img/products/cats-25-2.jpg",
+        "img/products/cats-25-3.jpg",
+        "img/products/cats-25-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Savory Adult Cat Steril Fresh Lamb/Chicken",
+      "brand": "Savory",
+      "size": "8 кг",
+      "price": 2499,
+      "description": "Сухий повнораціонний корм для котів. Зі свіжим ягням і куркою.",
+      "image": "img/products/cats-26-1.jpg",
+      "images": [
+        "img/products/cats-26-1.jpg",
+        "img/products/cats-26-2.webp",
+        "img/products/cats-26-3.webp",
+        "img/products/cats-26-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Carnilove Kittens Healthy Growth Salmon/Turkey",
+      "brand": "Carnilove",
+      "size": "2 кг",
+      "price": 849,
+      "description": "Сухий повнораціонний корм для котів. Для кошенят, беззерновий.",
+      "image": "img/products/cats-27-1.jpg",
+      "images": [
+        "img/products/cats-27-1.jpg",
+        "img/products/cats-27-2.jpg",
+        "img/products/cats-27-3.png",
+        "img/products/cats-27-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Hill's Science Plan Adult Chicken",
+      "brand": "Hill's",
+      "size": "1.5 кг",
+      "price": 899,
+      "description": "Сухий повнораціонний корм для котів. З куркою.",
+      "image": "img/products/cats-28-1.jpg",
+      "images": [
+        "img/products/cats-28-1.jpg",
+        "img/products/cats-28-2.png",
+        "img/products/cats-28-3.jpg",
+        "img/products/cats-28-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Hill's Science Plan Sterilised Cat",
+      "brand": "Hill's",
+      "size": "1.5 кг",
+      "price": 949,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-29-1.png",
+      "images": [
+        "img/products/cats-29-1.png",
+        "img/products/cats-29-2.webp",
+        "img/products/cats-29-3.png",
+        "img/products/cats-29-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Grandorf Sterilised Lamb & Turkey",
+      "brand": "Grandorf",
+      "size": "2 кг",
+      "price": 899,
+      "description": "Сухий повнораціонний корм для котів. З ягням та індичкою.",
+      "image": "img/products/cats-30-1.webp",
+      "images": [
+        "img/products/cats-30-1.webp",
+        "img/products/cats-30-2.png",
+        "img/products/cats-30-3.png",
+        "img/products/cats-30-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Nature's Protection Urinary",
+      "brand": "Nature's Protection",
+      "size": "2 кг",
+      "price": 849,
+      "description": "Сухий повнораціонний корм для котів. Підтримка сечовивідної системи.",
+      "image": "img/products/cats-31-1.png",
+      "images": [
+        "img/products/cats-31-1.png",
+        "img/products/cats-31-2.png",
+        "img/products/cats-31-3.jpg",
+        "img/products/cats-31-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Quatro Sterilised Poultry",
+      "brand": "Quatro",
+      "size": "1.5 кг",
+      "price": 449,
+      "description": "Сухий повнораціонний корм для котів. Для стерилізованих, з птицею.",
+      "image": "img/products/cats-32-1.png",
+      "images": [
+        "img/products/cats-32-1.png",
+        "img/products/cats-32-2.png",
+        "img/products/cats-32-3.jpg",
+        "img/products/cats-32-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Cat Chow з куркою",
+      "brand": "Purina",
+      "size": "1.5 кг",
+      "price": 299,
+      "description": "Сухий повнораціонний корм для котів. З куркою.",
+      "image": "img/products/cats-33-1.jpg",
+      "images": [
+        "img/products/cats-33-1.jpg",
+        "img/products/cats-33-2.jpg",
+        "img/products/cats-33-3.jpg",
+        "img/products/cats-33-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Whiskas з куркою",
+      "brand": "Whiskas",
+      "size": "300 г",
+      "price": 79,
+      "description": "Сухий повнораціонний корм для котів. Подушечки з куркою.",
+      "image": "img/products/cats-34-1.webp",
+      "images": [
+        "img/products/cats-34-1.webp",
+        "img/products/cats-34-2.jpg",
+        "img/products/cats-34-3.jpg",
+        "img/products/cats-34-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Whiskas з куркою",
+      "brand": "Whiskas",
+      "size": "1.4 кг",
+      "price": 299,
+      "description": "Сухий повнораціонний корм для котів. Подушечки з куркою.",
+      "image": "img/products/cats-35-1.jpg",
+      "images": [
+        "img/products/cats-35-1.jpg",
+        "img/products/cats-35-2.jpg",
+        "img/products/cats-35-3.jpg",
+        "img/products/cats-35-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Kitekat з куркою",
+      "brand": "Kitekat",
+      "size": "1.8 кг",
+      "price": 249,
+      "description": "Сухий повнораціонний корм для котів. З куркою.",
+      "image": "img/products/cats-36-1.jpg",
+      "images": [
+        "img/products/cats-36-1.jpg",
+        "img/products/cats-36-2.jpg",
+        "img/products/cats-36-3.jpg",
+        "img/products/cats-36-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Friskies з яловичиною",
+      "brand": "Friskies",
+      "size": "300 г",
+      "price": 69,
+      "description": "Сухий повнораціонний корм для котів. З яловичиною.",
+      "image": "img/products/cats-37-1.jpg",
+      "images": [
+        "img/products/cats-37-1.jpg",
+        "img/products/cats-37-2.jpg",
+        "img/products/cats-37-3.webp",
+        "img/products/cats-37-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Пан Кот з рибою",
+      "brand": "Пан Кот",
+      "size": "400 г",
+      "price": 59,
+      "description": "Сухий повнораціонний корм для котів. Українське виробництво.",
+      "image": "img/products/cats-38-1.webp",
+      "images": [
+        "img/products/cats-38-1.webp",
+        "img/products/cats-38-2.webp",
+        "img/products/cats-38-3.jpg",
+        "img/products/cats-38-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Пан Кот з рибою",
+      "brand": "Пан Кот",
+      "size": "10 кг",
+      "price": 1199,
+      "description": "Сухий повнораціонний корм для котів. Українське виробництво.",
+      "image": "img/products/cats-39-1.jpg",
+      "images": [
+        "img/products/cats-39-1.jpg",
+        "img/products/cats-39-2.jpg",
+        "img/products/cats-39-3.webp",
+        "img/products/cats-39-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "AnimAll Cat Adult Sterilized Lamb",
+      "brand": "AnimAll",
+      "size": "400 г",
+      "price": 99,
+      "description": "Вологий корм для котів. Паштет з ягням для стерилізованих.",
+      "image": "img/products/cats-40-1.jpg",
+      "images": [
+        "img/products/cats-40-1.jpg",
+        "img/products/cats-40-2.jpg",
+        "img/products/cats-40-3.webp",
+        "img/products/cats-40-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Whiskas з яловичиною в соусі",
+      "brand": "Whiskas",
+      "size": "85 г",
+      "price": 21,
+      "description": "Вологий корм для котів. Шматочки в соусі.",
+      "image": "img/products/cats-41-1.webp",
+      "images": [
+        "img/products/cats-41-1.webp",
+        "img/products/cats-41-2.webp",
+        "img/products/cats-41-3.webp",
+        "img/products/cats-41-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Kitekat з яловичиною в соусі",
+      "brand": "Kitekat",
+      "size": "85 г",
+      "price": 15,
+      "description": "Вологий корм для котів. Шматочки в соусі.",
+      "image": "img/products/cats-42-1.jpg",
+      "images": [
+        "img/products/cats-42-1.jpg",
+        "img/products/cats-42-2.webp",
+        "img/products/cats-42-3.jpg",
+        "img/products/cats-42-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Felix Fantastic з кроликом у желе",
+      "brand": "Felix",
+      "size": "85 г",
+      "price": 19,
+      "description": "Вологий корм для котів. Шматочки в желе.",
+      "image": "img/products/cats-43-1.webp",
+      "images": [
+        "img/products/cats-43-1.webp",
+        "img/products/cats-43-2.jpg",
+        "img/products/cats-43-3.jpg",
+        "img/products/cats-43-4.png"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Felix Fantastic з куркою у желе",
+      "brand": "Felix",
+      "size": "85 г",
+      "price": 19,
+      "description": "Вологий корм для котів. Шматочки в желе.",
+      "image": "img/products/cats-44-1.jpg",
+      "images": [
+        "img/products/cats-44-1.jpg",
+        "img/products/cats-44-2.webp",
+        "img/products/cats-44-3.webp",
+        "img/products/cats-44-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Gourmet Gold паштет з яловичиною",
+      "brand": "Gourmet",
+      "size": "85 г",
+      "price": 39,
+      "description": "Вологий корм для котів. Ніжний паштет.",
+      "image": "img/products/cats-45-1.jpg",
+      "images": [
+        "img/products/cats-45-1.jpg",
+        "img/products/cats-45-2.jpg",
+        "img/products/cats-45-3.jpg",
+        "img/products/cats-45-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Sheba з куркою в соусі",
+      "brand": "Sheba",
+      "size": "85 г",
+      "price": 35,
+      "description": "Вологий корм для котів. Шматочки в соусі.",
+      "image": "img/products/cats-46-1.jpg",
+      "images": [
+        "img/products/cats-46-1.jpg",
+        "img/products/cats-46-2.webp",
+        "img/products/cats-46-3.webp",
+        "img/products/cats-46-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Sterilised шматочки в соусі",
+      "brand": "Royal Canin",
+      "size": "85 г",
+      "price": 49,
+      "description": "Вологий корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-47-1.webp",
+      "images": [
+        "img/products/cats-47-1.webp",
+        "img/products/cats-47-2.webp",
+        "img/products/cats-47-3.webp",
+        "img/products/cats-47-4.jpg"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Royal Canin Kitten шматочки в соусі",
+      "brand": "Royal Canin",
+      "size": "85 г",
+      "price": 49,
+      "description": "Вологий корм для котів. Для кошенят.",
+      "image": "img/products/cats-48-1.webp",
+      "images": [
+        "img/products/cats-48-1.webp",
+        "img/products/cats-48-2.webp",
+        "img/products/cats-48-3.jpg",
+        "img/products/cats-48-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Pro Plan Sterilised з тунцем",
+      "brand": "Purina Pro Plan",
+      "size": "85 г",
+      "price": 45,
+      "description": "Вологий корм для котів. Для стерилізованих котів.",
+      "image": "img/products/cats-49-1.webp",
+      "images": [
+        "img/products/cats-49-1.webp",
+        "img/products/cats-49-2.jpg",
+        "img/products/cats-49-3.webp",
+        "img/products/cats-49-4.webp"
+      ]
+    },
+    {
+      "category": "cats",
+      "name": "Леопольд м'ясний раціон з кроликом",
+      "brand": "Леопольд",
+      "size": "100 г",
+      "price": 15,
+      "description": "Вологий корм для котів. Українське виробництво.",
+      "image": "img/products/cats-50-1.jpg",
+      "images": [
+        "img/products/cats-50-1.jpg",
+        "img/products/cats-50-2.webp",
+        "img/products/cats-50-3.webp",
+        "img/products/cats-50-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Cuni Nature",
+      "brand": "Versele-Laga",
+      "size": "700 г",
+      "price": 363,
+      "description": "Основний корм для кроликів і карликових кроликів, без зерна.",
+      "image": "img/products/rodents-01-1.jpg",
+      "images": [
+        "img/products/rodents-01-1.jpg",
+        "img/products/rodents-01-2.jpg",
+        "img/products/rodents-01-3.webp",
+        "img/products/rodents-01-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Cuni Nature",
+      "brand": "Versele-Laga",
+      "size": "3 кг",
+      "price": 1149,
+      "description": "Основний корм для кроликів і карликових кроликів, без зерна.",
+      "image": "img/products/rodents-02-1.jpg",
+      "images": [
+        "img/products/rodents-02-1.jpg",
+        "img/products/rodents-02-2.jpg",
+        "img/products/rodents-02-3.jpg",
+        "img/products/rodents-02-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Cuni Junior Nature",
+      "brand": "Versele-Laga",
+      "size": "700 г",
+      "price": 359,
+      "description": "Основний корм для кроленят до 8 місяців.",
+      "image": "img/products/rodents-03-1.jpg",
+      "images": [
+        "img/products/rodents-03-1.jpg",
+        "img/products/rodents-03-2.jpg",
+        "img/products/rodents-03-3.jpg",
+        "img/products/rodents-03-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Crispy Muesli Rabbits",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 199,
+      "description": "Мюслі для кроликів з овочами.",
+      "image": "img/products/rodents-04-1.jpg",
+      "images": [
+        "img/products/rodents-04-1.jpg",
+        "img/products/rodents-04-2.jpg",
+        "img/products/rodents-04-3.png",
+        "img/products/rodents-04-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Crispy Muesli Rabbits",
+      "brand": "Versele-Laga",
+      "size": "2.75 кг",
+      "price": 449,
+      "description": "Мюслі для кроликів з овочами.",
+      "image": "img/products/rodents-05-1.jpg",
+      "images": [
+        "img/products/rodents-05-1.jpg",
+        "img/products/rodents-05-2.jpg",
+        "img/products/rodents-05-3.jpg",
+        "img/products/rodents-05-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Crispy Muesli Hamsters & Co",
+      "brand": "Versele-Laga",
+      "size": "400 г",
+      "price": 109,
+      "description": "Мюслі для хом'яків і мишей.",
+      "image": "img/products/rodents-06-1.png",
+      "images": [
+        "img/products/rodents-06-1.png",
+        "img/products/rodents-06-2.jpg",
+        "img/products/rodents-06-3.jpg",
+        "img/products/rodents-06-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Crispy Muesli Hamsters & Co",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 219,
+      "description": "Мюслі для хом'яків і мишей.",
+      "image": "img/products/rodents-07-1.jpg",
+      "images": [
+        "img/products/rodents-07-1.jpg",
+        "img/products/rodents-07-2.jpg",
+        "img/products/rodents-07-3.png",
+        "img/products/rodents-07-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Crispy Muesli Guinea Pigs",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 219,
+      "description": "Мюслі для морських свинок з вітаміном C.",
+      "image": "img/products/rodents-08-1.jpg",
+      "images": [
+        "img/products/rodents-08-1.jpg",
+        "img/products/rodents-08-2.jpg",
+        "img/products/rodents-08-3.jpg",
+        "img/products/rodents-08-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Cavia Nature",
+      "brand": "Versele-Laga",
+      "size": "750 г",
+      "price": 359,
+      "description": "Основний корм для морських свинок.",
+      "image": "img/products/rodents-09-1.jpg",
+      "images": [
+        "img/products/rodents-09-1.jpg",
+        "img/products/rodents-09-2.jpg",
+        "img/products/rodents-09-3.jpg",
+        "img/products/rodents-09-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Versele-Laga Chinchilla Nature",
+      "brand": "Versele-Laga",
+      "size": "750 г",
+      "price": 389,
+      "description": "Основний корм для шиншил.",
+      "image": "img/products/rodents-10-1.jpg",
+      "images": [
+        "img/products/rodents-10-1.jpg",
+        "img/products/rodents-10-2.png",
+        "img/products/rodents-10-3.jpg",
+        "img/products/rodents-10-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Padovan Coniglietti GrandMix",
+      "brand": "Padovan",
+      "size": "850 г",
+      "price": 262,
+      "description": "Комплексний корм для кроликів з фруктами та овочами.",
+      "image": "img/products/rodents-11-1.jpg",
+      "images": [
+        "img/products/rodents-11-1.jpg",
+        "img/products/rodents-11-2.jpg",
+        "img/products/rodents-11-3.jpg",
+        "img/products/rodents-11-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Padovan Cincilla GrandMix",
+      "brand": "Padovan",
+      "size": "850 г",
+      "price": 281,
+      "description": "Корм для шиншил і дегу.",
+      "image": "img/products/rodents-12-1.jpg",
+      "images": [
+        "img/products/rodents-12-1.jpg",
+        "img/products/rodents-12-2.png",
+        "img/products/rodents-12-3.jpg",
+        "img/products/rodents-12-4.png"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Padovan Criceti GrandMix",
+      "brand": "Padovan",
+      "size": "1 кг",
+      "price": 249,
+      "description": "Корм для хом'яків.",
+      "image": "img/products/rodents-13-1.jpg",
+      "images": [
+        "img/products/rodents-13-1.jpg",
+        "img/products/rodents-13-2.jpg",
+        "img/products/rodents-13-3.jpg",
+        "img/products/rodents-13-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Padovan Cavie GrandMix",
+      "brand": "Padovan",
+      "size": "850 г",
+      "price": 259,
+      "description": "Корм для морських свинок.",
+      "image": "img/products/rodents-14-1.jpg",
+      "images": [
+        "img/products/rodents-14-1.jpg",
+        "img/products/rodents-14-2.jpg",
+        "img/products/rodents-14-3.png",
+        "img/products/rodents-14-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Природа Хом'ячок",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 49,
+      "description": "Зерновий корм для хом'яків.",
+      "image": "img/products/rodents-15-1.jpg",
+      "images": [
+        "img/products/rodents-15-1.jpg",
+        "img/products/rodents-15-2.webp",
+        "img/products/rodents-15-3.jpg",
+        "img/products/rodents-15-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Природа Кролик",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 49,
+      "description": "Корм для декоративних кроликів.",
+      "image": "img/products/rodents-16-1.webp",
+      "images": [
+        "img/products/rodents-16-1.webp",
+        "img/products/rodents-16-2.png",
+        "img/products/rodents-16-3.webp",
+        "img/products/rodents-16-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Природа Морська свинка",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 55,
+      "description": "Корм для морських свинок.",
+      "image": "img/products/rodents-17-1.webp",
+      "images": [
+        "img/products/rodents-17-1.webp",
+        "img/products/rodents-17-2.webp",
+        "img/products/rodents-17-3.webp",
+        "img/products/rodents-17-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Природа Шиншила",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 59,
+      "description": "Корм для шиншил.",
+      "image": "img/products/rodents-18-1.webp",
+      "images": [
+        "img/products/rodents-18-1.webp",
+        "img/products/rodents-18-2.webp",
+        "img/products/rodents-18-3.jpg",
+        "img/products/rodents-18-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Природа Колосок для гризунів горіховий",
+      "brand": "Природа",
+      "size": "140 г",
+      "price": 49,
+      "description": "Вітамінізовані ласощі, 2 шт.",
+      "image": "img/products/rodents-19-1.webp",
+      "images": [
+        "img/products/rodents-19-1.webp",
+        "img/products/rodents-19-2.webp",
+        "img/products/rodents-19-3.jpg",
+        "img/products/rodents-19-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Lolo Pets basic for Rabbit",
+      "brand": "Lolo Pets",
+      "size": "900 г",
+      "price": 189,
+      "description": "Повнораціонний корм для карликових кроликів.",
+      "image": "img/products/rodents-20-1.jpg",
+      "images": [
+        "img/products/rodents-20-1.jpg",
+        "img/products/rodents-20-2.jpg",
+        "img/products/rodents-20-3.webp",
+        "img/products/rodents-20-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Lolo Pets для мишей та піщанок",
+      "brand": "Lolo Pets",
+      "size": "500 г",
+      "price": 99,
+      "description": "Корм з натуральними вітамінами.",
+      "image": "img/products/rodents-21-1.jpg",
+      "images": [
+        "img/products/rodents-21-1.jpg",
+        "img/products/rodents-21-2.webp",
+        "img/products/rodents-21-3.webp",
+        "img/products/rodents-21-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Lolo Pets для хом'яків",
+      "brand": "Lolo Pets",
+      "size": "500 г",
+      "price": 99,
+      "description": "Повнораціонний корм для хом'яків.",
+      "image": "img/products/rodents-22-1.webp",
+      "images": [
+        "img/products/rodents-22-1.webp",
+        "img/products/rodents-22-2.webp",
+        "img/products/rodents-22-3.jpg",
+        "img/products/rodents-22-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Vitakraft Menu Vital для хом'яків",
+      "brand": "Vitakraft",
+      "size": "400 г",
+      "price": 159,
+      "description": "Повнораціонний корм для хом'яків.",
+      "image": "img/products/rodents-23-1.webp",
+      "images": [
+        "img/products/rodents-23-1.webp",
+        "img/products/rodents-23-2.jpg",
+        "img/products/rodents-23-3.jpg",
+        "img/products/rodents-23-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Vitakraft Menu Vital для кроликів",
+      "brand": "Vitakraft",
+      "size": "1 кг",
+      "price": 229,
+      "description": "Повнораціонний корм для кроликів.",
+      "image": "img/products/rodents-24-1.jpg",
+      "images": [
+        "img/products/rodents-24-1.jpg",
+        "img/products/rodents-24-2.jpg",
+        "img/products/rodents-24-3.jpg",
+        "img/products/rodents-24-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Vitakraft Menu Vital для морських свинок",
+      "brand": "Vitakraft",
+      "size": "1 кг",
+      "price": 239,
+      "description": "Корм з вітаміном C.",
+      "image": "img/products/rodents-25-1.jpg",
+      "images": [
+        "img/products/rodents-25-1.jpg",
+        "img/products/rodents-25-2.jpg",
+        "img/products/rodents-25-3.jpg",
+        "img/products/rodents-25-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Vitakraft Kracker з медом для хом'яків",
+      "brand": "Vitakraft",
+      "size": "2 шт",
+      "price": 79,
+      "description": "Зернові палички-ласощі.",
+      "image": "img/products/rodents-26-1.jpg",
+      "images": [
+        "img/products/rodents-26-1.jpg",
+        "img/products/rodents-26-2.webp",
+        "img/products/rodents-26-3.png",
+        "img/products/rodents-26-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Vitakraft Kracker з фруктами для кроликів",
+      "brand": "Vitakraft",
+      "size": "2 шт",
+      "price": 89,
+      "description": "Зернові палички-ласощі.",
+      "image": "img/products/rodents-27-1.jpg",
+      "images": [
+        "img/products/rodents-27-1.jpg",
+        "img/products/rodents-27-2.webp",
+        "img/products/rodents-27-3.jpg",
+        "img/products/rodents-27-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Vitakraft Drops з йогуртом",
+      "brand": "Vitakraft",
+      "size": "75 г",
+      "price": 69,
+      "description": "Ласощі-дропси для гризунів.",
+      "image": "img/products/rodents-28-1.png",
+      "images": [
+        "img/products/rodents-28-1.png",
+        "img/products/rodents-28-2.jpg",
+        "img/products/rodents-28-3.jpg",
+        "img/products/rodents-28-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Little One сіно лугове",
+      "brand": "Little One",
+      "size": "1 кг",
+      "price": 129,
+      "description": "Лугове сіно для кроликів і гризунів.",
+      "image": "img/products/rodents-29-1.jpg",
+      "images": [
+        "img/products/rodents-29-1.jpg",
+        "img/products/rodents-29-2.jpg",
+        "img/products/rodents-29-3.jpg",
+        "img/products/rodents-29-4.png"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Little One корм для кроликів",
+      "brand": "Little One",
+      "size": "900 г",
+      "price": 179,
+      "description": "Збалансований корм для кроликів.",
+      "image": "img/products/rodents-30-1.jpg",
+      "images": [
+        "img/products/rodents-30-1.jpg",
+        "img/products/rodents-30-2.jpg",
+        "img/products/rodents-30-3.jpg",
+        "img/products/rodents-30-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Little One корм для хом'яків",
+      "brand": "Little One",
+      "size": "400 г",
+      "price": 99,
+      "description": "Збалансований корм для хом'яків.",
+      "image": "img/products/rodents-31-1.jpg",
+      "images": [
+        "img/products/rodents-31-1.jpg",
+        "img/products/rodents-31-2.webp",
+        "img/products/rodents-31-3.jpg",
+        "img/products/rodents-31-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Little One корм для морських свинок",
+      "brand": "Little One",
+      "size": "900 г",
+      "price": 189,
+      "description": "Корм з вітаміном C.",
+      "image": "img/products/rodents-32-1.jpg",
+      "images": [
+        "img/products/rodents-32-1.jpg",
+        "img/products/rodents-32-2.jpg",
+        "img/products/rodents-32-3.jpg",
+        "img/products/rodents-32-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Little One палички з горіхами",
+      "brand": "Little One",
+      "size": "3 шт",
+      "price": 89,
+      "description": "Ласощі для гризунів.",
+      "image": "img/products/rodents-33-1.jpg",
+      "images": [
+        "img/products/rodents-33-1.jpg",
+        "img/products/rodents-33-2.webp",
+        "img/products/rodents-33-3.jpg",
+        "img/products/rodents-33-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "JR Farm сіно лугове",
+      "brand": "JR Farm",
+      "size": "500 г",
+      "price": 99,
+      "description": "Ароматне лугове сіно.",
+      "image": "img/products/rodents-34-1.jpg",
+      "images": [
+        "img/products/rodents-34-1.jpg",
+        "img/products/rodents-34-2.png",
+        "img/products/rodents-34-3.webp",
+        "img/products/rodents-34-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "JR Farm гранули для шиншил",
+      "brand": "JR Farm",
+      "size": "1 кг",
+      "price": 229,
+      "description": "Гранульований корм для шиншил.",
+      "image": "img/products/rodents-35-1.jpg",
+      "images": [
+        "img/products/rodents-35-1.jpg",
+        "img/products/rodents-35-2.jpg",
+        "img/products/rodents-35-3.webp",
+        "img/products/rodents-35-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Fiory Woody деревна підстилка",
+      "brand": "Fiory",
+      "size": "2.4 кг",
+      "price": 299,
+      "description": "Підстилка з деревної стружки.",
+      "image": "img/products/rodents-36-1.jpg",
+      "images": [
+        "img/products/rodents-36-1.jpg",
+        "img/products/rodents-36-2.jpg",
+        "img/products/rodents-36-3.webp",
+        "img/products/rodents-36-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Padovan пісок для шиншил",
+      "brand": "Padovan",
+      "size": "1 кг",
+      "price": 149,
+      "description": "Вулканічний пісок для купання.",
+      "image": "img/products/rodents-37-1.jpg",
+      "images": [
+        "img/products/rodents-37-1.jpg",
+        "img/products/rodents-37-2.webp",
+        "img/products/rodents-37-3.webp",
+        "img/products/rodents-37-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie мінеральний камінь для гризунів",
+      "brand": "Trixie",
+      "size": "2 шт",
+      "price": 79,
+      "description": "Джерело кальцію та мінералів.",
+      "image": "img/products/rodents-38-1.jpg",
+      "images": [
+        "img/products/rodents-38-1.jpg",
+        "img/products/rodents-38-2.webp",
+        "img/products/rodents-38-3.jpg",
+        "img/products/rodents-38-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie поїлка для гризунів",
+      "brand": "Trixie",
+      "size": "125 мл",
+      "price": 99,
+      "description": "Кулькова поїлка з кріпленням.",
+      "image": "img/products/rodents-39-1.jpg",
+      "images": [
+        "img/products/rodents-39-1.jpg",
+        "img/products/rodents-39-2.jpg",
+        "img/products/rodents-39-3.jpg",
+        "img/products/rodents-39-4.png"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie миска керамічна для гризунів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 129,
+      "description": "Стійка керамічна миска.",
+      "image": "img/products/rodents-40-1.jpg",
+      "images": [
+        "img/products/rodents-40-1.jpg",
+        "img/products/rodents-40-2.jpg",
+        "img/products/rodents-40-3.jpg",
+        "img/products/rodents-40-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie колесо для хом'яків 16 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Безшумне бігове колесо.",
+      "image": "img/products/rodents-41-1.jpg",
+      "images": [
+        "img/products/rodents-41-1.jpg",
+        "img/products/rodents-41-2.jpg",
+        "img/products/rodents-41-3.webp",
+        "img/products/rodents-41-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie будиночок дерев'яний для хом'яків",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Будиночок з натурального дерева.",
+      "image": "img/products/rodents-42-1.jpg",
+      "images": [
+        "img/products/rodents-42-1.jpg",
+        "img/products/rodents-42-2.jpg",
+        "img/products/rodents-42-3.jpg",
+        "img/products/rodents-42-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie гамак для щурів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 199,
+      "description": "М'який гамак для клітки.",
+      "image": "img/products/rodents-43-1.jpg",
+      "images": [
+        "img/products/rodents-43-1.jpg",
+        "img/products/rodents-43-2.jpg",
+        "img/products/rodents-43-3.jpg",
+        "img/products/rodents-43-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie купалка для шиншил",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 299,
+      "description": "Ємність для купання в піску.",
+      "image": "img/products/rodents-44-1.webp",
+      "images": [
+        "img/products/rodents-44-1.webp",
+        "img/products/rodents-44-2.jpg",
+        "img/products/rodents-44-3.webp",
+        "img/products/rodents-44-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie шлейка з повідцем для кроликів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 279,
+      "description": "Для прогулянок з кроликом.",
+      "image": "img/products/rodents-45-1.webp",
+      "images": [
+        "img/products/rodents-45-1.webp",
+        "img/products/rodents-45-2.jpg",
+        "img/products/rodents-45-3.webp",
+        "img/products/rodents-45-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie тунель для гризунів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Ігровий тунель.",
+      "image": "img/products/rodents-46-1.jpg",
+      "images": [
+        "img/products/rodents-46-1.jpg",
+        "img/products/rodents-46-2.webp",
+        "img/products/rodents-46-3.webp",
+        "img/products/rodents-46-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Trixie клітка для хом'яків 49x33x39 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 1299,
+      "description": "Клітка з поверхами та аксесуарами.",
+      "image": "img/products/rodents-47-1.jpg",
+      "images": [
+        "img/products/rodents-47-1.jpg",
+        "img/products/rodents-47-2.jpg",
+        "img/products/rodents-47-3.jpg",
+        "img/products/rodents-47-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Ferplast Criceti 9 клітка",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 1999,
+      "description": "Клітка для хом'яків з аксесуарами.",
+      "image": "img/products/rodents-48-1.jpg",
+      "images": [
+        "img/products/rodents-48-1.jpg",
+        "img/products/rodents-48-2.jpg",
+        "img/products/rodents-48-3.webp",
+        "img/products/rodents-48-4.webp"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Ferplast Rabbit 100 клітка для кроликів",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 3999,
+      "description": "Простора клітка для кроликів.",
+      "image": "img/products/rodents-49-1.webp",
+      "images": [
+        "img/products/rodents-49-1.webp",
+        "img/products/rodents-49-2.jpg",
+        "img/products/rodents-49-3.jpg",
+        "img/products/rodents-49-4.jpg"
+      ]
+    },
+    {
+      "category": "rodents",
+      "name": "Ferplast кулька для прогулянок 18 см",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Прогулянкова кулька для хом'яків.",
+      "image": "img/products/rodents-50-1.webp",
+      "images": [
+        "img/products/rodents-50-1.webp",
+        "img/products/rodents-50-2.jpg",
+        "img/products/rodents-50-3.png",
+        "img/products/rodents-50-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа Папужка Енергія",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 55,
+      "description": "Корм для хвилястих папуг.",
+      "image": "img/products/birds-01-1.jpg",
+      "images": [
+        "img/products/birds-01-1.jpg",
+        "img/products/birds-01-2.webp",
+        "img/products/birds-01-3.webp",
+        "img/products/birds-01-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа Папужка + Йод та Ехінацея",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 59,
+      "description": "Корм для хвилястих папуг з йодом.",
+      "image": "img/products/birds-02-1.jpg",
+      "images": [
+        "img/products/birds-02-1.jpg",
+        "img/products/birds-02-2.jpg",
+        "img/products/birds-02-3.jpg",
+        "img/products/birds-02-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа корм для канарок",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 59,
+      "description": "Зернова суміш для канарок.",
+      "image": "img/products/birds-03-1.webp",
+      "images": [
+        "img/products/birds-03-1.webp",
+        "img/products/birds-03-2.jpg",
+        "img/products/birds-03-3.webp",
+        "img/products/birds-03-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа корм для середніх папуг",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 69,
+      "description": "Зернова суміш для середніх папуг.",
+      "image": "img/products/birds-04-1.webp",
+      "images": [
+        "img/products/birds-04-1.webp",
+        "img/products/birds-04-2.webp",
+        "img/products/birds-04-3.webp",
+        "img/products/birds-04-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа корм для великих папуг",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 79,
+      "description": "Зернова суміш для великих папуг.",
+      "image": "img/products/birds-05-1.jpg",
+      "images": [
+        "img/products/birds-05-1.jpg",
+        "img/products/birds-05-2.webp",
+        "img/products/birds-05-3.jpg",
+        "img/products/birds-05-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа Колосок горіховий",
+      "brand": "Природа",
+      "size": "140 г",
+      "price": 49,
+      "description": "Ласощі для хвилястих папуг, 2 шт.",
+      "image": "img/products/birds-06-1.webp",
+      "images": [
+        "img/products/birds-06-1.webp",
+        "img/products/birds-06-2.jpg",
+        "img/products/birds-06-3.jpg",
+        "img/products/birds-06-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа Колосок мультивітамін",
+      "brand": "Природа",
+      "size": "140 г",
+      "price": 49,
+      "description": "Ласощі для хвилястих папуг, 2 шт.",
+      "image": "img/products/birds-07-1.jpg",
+      "images": [
+        "img/products/birds-07-1.jpg",
+        "img/products/birds-07-2.jpg",
+        "img/products/birds-07-3.jpg",
+        "img/products/birds-07-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа Колосок медовий",
+      "brand": "Природа",
+      "size": "140 г",
+      "price": 49,
+      "description": "Ласощі для хвилястих папуг, 2 шт.",
+      "image": "img/products/birds-08-1.jpg",
+      "images": [
+        "img/products/birds-08-1.jpg",
+        "img/products/birds-08-2.jpg",
+        "img/products/birds-08-3.webp",
+        "img/products/birds-08-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа мінеральний камінь для птахів",
+      "brand": "Природа",
+      "size": "1 шт",
+      "price": 29,
+      "description": "Джерело кальцію та мінералів.",
+      "image": "img/products/birds-09-1.jpg",
+      "images": [
+        "img/products/birds-09-1.jpg",
+        "img/products/birds-09-2.jpg",
+        "img/products/birds-09-3.jpg",
+        "img/products/birds-09-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan Parrocchetti NaturalMix",
+      "brand": "Padovan",
+      "size": "850 г",
+      "price": 229,
+      "description": "Корм для середніх папуг.",
+      "image": "img/products/birds-10-1.jpg",
+      "images": [
+        "img/products/birds-10-1.jpg",
+        "img/products/birds-10-2.webp",
+        "img/products/birds-10-3.jpg",
+        "img/products/birds-10-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan Parrocchetti NaturalMix",
+      "brand": "Padovan",
+      "size": "4.5 кг",
+      "price": 882,
+      "description": "Корм для середніх папуг.",
+      "image": "img/products/birds-11-1.webp",
+      "images": [
+        "img/products/birds-11-1.webp",
+        "img/products/birds-11-2.webp",
+        "img/products/birds-11-3.jpg",
+        "img/products/birds-11-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan GrandMix Cocorite",
+      "brand": "Padovan",
+      "size": "1 кг",
+      "price": 199,
+      "description": "Комплексний корм для хвилястих папуг.",
+      "image": "img/products/birds-12-1.jpg",
+      "images": [
+        "img/products/birds-12-1.jpg",
+        "img/products/birds-12-2.jpg",
+        "img/products/birds-12-3.jpg",
+        "img/products/birds-12-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan GrandMix Canarini",
+      "brand": "Padovan",
+      "size": "1 кг",
+      "price": 219,
+      "description": "Комплексний корм для канарок.",
+      "image": "img/products/birds-13-1.jpg",
+      "images": [
+        "img/products/birds-13-1.jpg",
+        "img/products/birds-13-2.jpg",
+        "img/products/birds-13-3.jpg",
+        "img/products/birds-13-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan GrandMix Pappagalli",
+      "brand": "Padovan",
+      "size": "600 г",
+      "price": 199,
+      "description": "Комплексний корм для великих папуг.",
+      "image": "img/products/birds-14-1.jpg",
+      "images": [
+        "img/products/birds-14-1.jpg",
+        "img/products/birds-14-2.jpg",
+        "img/products/birds-14-3.jpg",
+        "img/products/birds-14-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan Granpatee Fruits",
+      "brand": "Padovan",
+      "size": "1 кг",
+      "price": 299,
+      "description": "Корм для комахоїдних птахів з фруктами.",
+      "image": "img/products/birds-15-1.jpg",
+      "images": [
+        "img/products/birds-15-1.jpg",
+        "img/products/birds-15-2.jpg",
+        "img/products/birds-15-3.jpg",
+        "img/products/birds-15-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Padovan Valman Black Pellets",
+      "brand": "Padovan",
+      "size": "1 кг",
+      "price": 349,
+      "description": "Гранули для комахоїдних птахів.",
+      "image": "img/products/birds-16-1.jpg",
+      "images": [
+        "img/products/birds-16-1.jpg",
+        "img/products/birds-16-2.jpg",
+        "img/products/birds-16-3.jpg",
+        "img/products/birds-16-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Budgies",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 199,
+      "description": "Зернова суміш для хвилястих папуг.",
+      "image": "img/products/birds-17-1.jpg",
+      "images": [
+        "img/products/birds-17-1.jpg",
+        "img/products/birds-17-2.png",
+        "img/products/birds-17-3.png",
+        "img/products/birds-17-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Budgies",
+      "brand": "Versele-Laga",
+      "size": "4 кг",
+      "price": 699,
+      "description": "Зернова суміш для хвилястих папуг.",
+      "image": "img/products/birds-18-1.jpg",
+      "images": [
+        "img/products/birds-18-1.jpg",
+        "img/products/birds-18-2.webp",
+        "img/products/birds-18-3.jpg",
+        "img/products/birds-18-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Canaries",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 305,
+      "description": "Зернова суміш для канарок.",
+      "image": "img/products/birds-19-1.png",
+      "images": [
+        "img/products/birds-19-1.png",
+        "img/products/birds-19-2.png",
+        "img/products/birds-19-3.jpg",
+        "img/products/birds-19-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Tropical Finches",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 267,
+      "description": "Для амадин і дрібних тропічних птахів.",
+      "image": "img/products/birds-20-1.jpg",
+      "images": [
+        "img/products/birds-20-1.jpg",
+        "img/products/birds-20-2.webp",
+        "img/products/birds-20-3.jpg",
+        "img/products/birds-20-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Big Parakeet",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 289,
+      "description": "Для середніх папуг.",
+      "image": "img/products/birds-21-1.jpg",
+      "images": [
+        "img/products/birds-21-1.jpg",
+        "img/products/birds-21-2.webp",
+        "img/products/birds-21-3.jpg",
+        "img/products/birds-21-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Lovebirds",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 279,
+      "description": "Для нерозлучників.",
+      "image": "img/products/birds-22-1.jpg",
+      "images": [
+        "img/products/birds-22-1.jpg",
+        "img/products/birds-22-2.jpg",
+        "img/products/birds-22-3.png",
+        "img/products/birds-22-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga Prestige Loro Parque Amazone Parrot Mix",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 389,
+      "description": "Для середніх та великих папуг.",
+      "image": "img/products/birds-23-1.jpg",
+      "images": [
+        "img/products/birds-23-1.jpg",
+        "img/products/birds-23-2.webp",
+        "img/products/birds-23-3.jpg",
+        "img/products/birds-23-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Versele-Laga NutriBird P15 Tropical",
+      "brand": "Versele-Laga",
+      "size": "1 кг",
+      "price": 499,
+      "description": "Гранульований корм для великих папуг.",
+      "image": "img/products/birds-24-1.jpg",
+      "images": [
+        "img/products/birds-24-1.jpg",
+        "img/products/birds-24-2.jpg",
+        "img/products/birds-24-3.jpg",
+        "img/products/birds-24-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Lolo Pets повсякденний для німф",
+      "brand": "Lolo Pets",
+      "size": "500 г",
+      "price": 99,
+      "description": "Корм для корел (німф).",
+      "image": "img/products/birds-25-1.webp",
+      "images": [
+        "img/products/birds-25-1.webp",
+        "img/products/birds-25-2.jpg",
+        "img/products/birds-25-3.jpg",
+        "img/products/birds-25-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Lolo Pets для хвилястих папуг",
+      "brand": "Lolo Pets",
+      "size": "500 г",
+      "price": 89,
+      "description": "Повсякденний корм.",
+      "image": "img/products/birds-26-1.jpg",
+      "images": [
+        "img/products/birds-26-1.jpg",
+        "img/products/birds-26-2.jpg",
+        "img/products/birds-26-3.jpg",
+        "img/products/birds-26-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Lolo Pets для канарок",
+      "brand": "Lolo Pets",
+      "size": "500 г",
+      "price": 89,
+      "description": "Повсякденний корм.",
+      "image": "img/products/birds-27-1.png",
+      "images": [
+        "img/products/birds-27-1.png",
+        "img/products/birds-27-2.jpg",
+        "img/products/birds-27-3.webp",
+        "img/products/birds-27-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Special One корм для канарок",
+      "brand": "Special One",
+      "size": "500 г",
+      "price": 143,
+      "description": "13 інгредієнтів для яскравого оперення.",
+      "image": "img/products/birds-28-1.webp",
+      "images": [
+        "img/products/birds-28-1.webp",
+        "img/products/birds-28-2.webp",
+        "img/products/birds-28-3.jpg",
+        "img/products/birds-28-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Special One корм для середніх папуг",
+      "brand": "Special One",
+      "size": "500 г",
+      "price": 179,
+      "description": "25 інгредієнтів, з фруктами та овочами.",
+      "image": "img/products/birds-29-1.jpg",
+      "images": [
+        "img/products/birds-29-1.jpg",
+        "img/products/birds-29-2.webp",
+        "img/products/birds-29-3.jpg",
+        "img/products/birds-29-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Vitakraft Menu Vital для хвилястих папуг",
+      "brand": "Vitakraft",
+      "size": "1 кг",
+      "price": 219,
+      "description": "Повнораціонний корм.",
+      "image": "img/products/birds-30-1.png",
+      "images": [
+        "img/products/birds-30-1.png",
+        "img/products/birds-30-2.jpg",
+        "img/products/birds-30-3.jpg",
+        "img/products/birds-30-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Vitakraft Kracker з медом для хвилястих",
+      "brand": "Vitakraft",
+      "size": "3 шт",
+      "price": 79,
+      "description": "Зернові палички-ласощі.",
+      "image": "img/products/birds-31-1.jpg",
+      "images": [
+        "img/products/birds-31-1.jpg",
+        "img/products/birds-31-2.jpg",
+        "img/products/birds-31-3.jpg",
+        "img/products/birds-31-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Vitakraft Kracker з фруктами для папуг",
+      "brand": "Vitakraft",
+      "size": "2 шт",
+      "price": 99,
+      "description": "Зернові палички-ласощі.",
+      "image": "img/products/birds-32-1.jpg",
+      "images": [
+        "img/products/birds-32-1.jpg",
+        "img/products/birds-32-2.jpg",
+        "img/products/birds-32-3.jpg",
+        "img/products/birds-32-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Vitakraft Kracker для канарок",
+      "brand": "Vitakraft",
+      "size": "2 шт",
+      "price": 89,
+      "description": "Зернові палички-ласощі.",
+      "image": "img/products/birds-33-1.jpg",
+      "images": [
+        "img/products/birds-33-1.jpg",
+        "img/products/birds-33-2.jpg",
+        "img/products/birds-33-3.jpg",
+        "img/products/birds-33-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Beaphar Vinka вітаміни для птахів",
+      "brand": "Beaphar",
+      "size": "50 мл",
+      "price": 189,
+      "description": "Мультивітамінні краплі.",
+      "image": "img/products/birds-34-1.jpg",
+      "images": [
+        "img/products/birds-34-1.jpg",
+        "img/products/birds-34-2.jpg",
+        "img/products/birds-34-3.webp",
+        "img/products/birds-34-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie сепія для птахів",
+      "brand": "Trixie",
+      "size": "2 шт",
+      "price": 59,
+      "description": "Натуральне джерело кальцію.",
+      "image": "img/products/birds-35-1.jpg",
+      "images": [
+        "img/products/birds-35-1.jpg",
+        "img/products/birds-35-2.jpg",
+        "img/products/birds-35-3.jpg",
+        "img/products/birds-35-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie пісок для птахів",
+      "brand": "Trixie",
+      "size": "2.5 кг",
+      "price": 119,
+      "description": "Пісок для дна клітки.",
+      "image": "img/products/birds-36-1.jpg",
+      "images": [
+        "img/products/birds-36-1.jpg",
+        "img/products/birds-36-2.webp",
+        "img/products/birds-36-3.webp",
+        "img/products/birds-36-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie підстилка-папір для клітки",
+      "brand": "Trixie",
+      "size": "1 уп",
+      "price": 99,
+      "description": "Гігієнічний папір для піддону.",
+      "image": "img/products/birds-37-1.jpg",
+      "images": [
+        "img/products/birds-37-1.jpg",
+        "img/products/birds-37-2.jpg",
+        "img/products/birds-37-3.jpg",
+        "img/products/birds-37-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie дзеркальце з дзвіночком",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 89,
+      "description": "Іграшка для папуг.",
+      "image": "img/products/birds-38-1.jpg",
+      "images": [
+        "img/products/birds-38-1.jpg",
+        "img/products/birds-38-2.jpg",
+        "img/products/birds-38-3.jpg",
+        "img/products/birds-38-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie гойдалка дерев'яна",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 99,
+      "description": "Гойдалка для клітки.",
+      "image": "img/products/birds-39-1.webp",
+      "images": [
+        "img/products/birds-39-1.webp",
+        "img/products/birds-39-2.jpg",
+        "img/products/birds-39-3.jpg",
+        "img/products/birds-39-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie жердинка натуральна 35 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 149,
+      "description": "Жердинка з натурального дерева.",
+      "image": "img/products/birds-40-1.jpg",
+      "images": [
+        "img/products/birds-40-1.jpg",
+        "img/products/birds-40-2.jpg",
+        "img/products/birds-40-3.png",
+        "img/products/birds-40-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie купалка для птахів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 129,
+      "description": "Навісна купалка.",
+      "image": "img/products/birds-41-1.jpg",
+      "images": [
+        "img/products/birds-41-1.jpg",
+        "img/products/birds-41-2.jpg",
+        "img/products/birds-41-3.jpg",
+        "img/products/birds-41-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie поїлка для птахів",
+      "brand": "Trixie",
+      "size": "100 мл",
+      "price": 59,
+      "description": "Пластикова поїлка.",
+      "image": "img/products/birds-42-1.jpg",
+      "images": [
+        "img/products/birds-42-1.jpg",
+        "img/products/birds-42-2.jpg",
+        "img/products/birds-42-3.webp",
+        "img/products/birds-42-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie годівничка для птахів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 89,
+      "description": "Навісна годівничка.",
+      "image": "img/products/birds-43-1.jpg",
+      "images": [
+        "img/products/birds-43-1.jpg",
+        "img/products/birds-43-2.jpg",
+        "img/products/birds-43-3.jpg",
+        "img/products/birds-43-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie драбинка дерев'яна",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 129,
+      "description": "Драбинка для клітки.",
+      "image": "img/products/birds-44-1.jpg",
+      "images": [
+        "img/products/birds-44-1.jpg",
+        "img/products/birds-44-2.jpg",
+        "img/products/birds-44-3.jpg",
+        "img/products/birds-44-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie іграшка з дзвіночком",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 79,
+      "description": "Яскрава іграшка для папуг.",
+      "image": "img/products/birds-45-1.webp",
+      "images": [
+        "img/products/birds-45-1.webp",
+        "img/products/birds-45-2.webp",
+        "img/products/birds-45-3.webp",
+        "img/products/birds-45-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie гніздо для хвилястих папуг",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Дерев'яний гніздовий будиночок.",
+      "image": "img/products/birds-46-1.webp",
+      "images": [
+        "img/products/birds-46-1.webp",
+        "img/products/birds-46-2.jpg",
+        "img/products/birds-46-3.webp",
+        "img/products/birds-46-4.webp"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Trixie клітка для хвилястих 30x30x43 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 999,
+      "description": "Клітка з аксесуарами.",
+      "image": "img/products/birds-47-1.webp",
+      "images": [
+        "img/products/birds-47-1.webp",
+        "img/products/birds-47-2.webp",
+        "img/products/birds-47-3.jpg",
+        "img/products/birds-47-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Ferplast Rekord 3 клітка",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 1599,
+      "description": "Клітка для дрібних птахів.",
+      "image": "img/products/birds-48-1.png",
+      "images": [
+        "img/products/birds-48-1.png",
+        "img/products/birds-48-2.png",
+        "img/products/birds-48-3.jpg",
+        "img/products/birds-48-4.png"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Ferplast Piano 6 клітка",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 2899,
+      "description": "Простора клітка для папуг.",
+      "image": "img/products/birds-49-1.webp",
+      "images": [
+        "img/products/birds-49-1.webp",
+        "img/products/birds-49-2.jpg",
+        "img/products/birds-49-3.webp",
+        "img/products/birds-49-4.jpg"
+      ]
+    },
+    {
+      "category": "birds",
+      "name": "Природа корм для нерозлучників",
+      "brand": "Природа",
+      "size": "500 г",
+      "price": 69,
+      "description": "Зернова суміш для нерозлучників.",
+      "image": "img/products/birds-50-1.webp",
+      "images": [
+        "img/products/birds-50-1.webp",
+        "img/products/birds-50-2.jpg",
+        "img/products/birds-50-3.webp",
+        "img/products/birds-50-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "WAUDOG Nylon нашийник, розмір S",
+      "brand": "WAUDOG",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Нейлоновий нашийник для собак.",
+      "image": "img/products/gear-01-1.jpg",
+      "images": [
+        "img/products/gear-01-1.jpg",
+        "img/products/gear-01-2.webp",
+        "img/products/gear-01-3.webp",
+        "img/products/gear-01-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "WAUDOG Nylon нашийник, розмір M",
+      "brand": "WAUDOG",
+      "size": "1 шт",
+      "price": 229,
+      "description": "Нейлоновий нашийник для собак.",
+      "image": "img/products/gear-02-1.jpg",
+      "images": [
+        "img/products/gear-02-1.jpg",
+        "img/products/gear-02-2.jpg",
+        "img/products/gear-02-3.jpg",
+        "img/products/gear-02-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "WAUDOG Nylon нашийник, розмір L",
+      "brand": "WAUDOG",
+      "size": "1 шт",
+      "price": 259,
+      "description": "Нейлоновий нашийник для собак.",
+      "image": "img/products/gear-03-1.jpg",
+      "images": [
+        "img/products/gear-03-1.jpg",
+        "img/products/gear-03-2.jpg",
+        "img/products/gear-03-3.jpg",
+        "img/products/gear-03-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "WAUDOG Nylon повідець 122 см",
+      "brand": "WAUDOG",
+      "size": "1 шт",
+      "price": 279,
+      "description": "Нейлоновий повідець.",
+      "image": "img/products/gear-04-1.jpg",
+      "images": [
+        "img/products/gear-04-1.jpg",
+        "img/products/gear-04-2.png",
+        "img/products/gear-04-3.jpg",
+        "img/products/gear-04-4.png"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "WAUDOG Nylon шлейка, розмір M",
+      "brand": "WAUDOG",
+      "size": "1 шт",
+      "price": 449,
+      "description": "Нейлонова шлейка для собак.",
+      "image": "img/products/gear-05-1.jpg",
+      "images": [
+        "img/products/gear-05-1.jpg",
+        "img/products/gear-05-2.jpg",
+        "img/products/gear-05-3.webp",
+        "img/products/gear-05-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "WAUDOG Soft нашийник шкіряний",
+      "brand": "WAUDOG",
+      "size": "1 шт",
+      "price": 349,
+      "description": "Шкіряний нашийник з м'якою підкладкою.",
+      "image": "img/products/gear-06-1.jpg",
+      "images": [
+        "img/products/gear-06-1.jpg",
+        "img/products/gear-06-2.jpg",
+        "img/products/gear-06-3.webp",
+        "img/products/gear-06-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Collar нашийник шкіряний 25 мм",
+      "brand": "Collar",
+      "size": "1 шт",
+      "price": 299,
+      "description": "Шкіряний нашийник.",
+      "image": "img/products/gear-07-1.webp",
+      "images": [
+        "img/products/gear-07-1.webp",
+        "img/products/gear-07-2.webp",
+        "img/products/gear-07-3.webp",
+        "img/products/gear-07-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Collar повідець брезентовий 5 м",
+      "brand": "Collar",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Брезентовий повідець для дресирування.",
+      "image": "img/products/gear-08-1.jpg",
+      "images": [
+        "img/products/gear-08-1.jpg",
+        "img/products/gear-08-2.webp",
+        "img/products/gear-08-3.jpg",
+        "img/products/gear-08-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie повідець-перестібка Silver Reflect 2 м",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 549,
+      "description": "Зі світловідбивачем.",
+      "image": "img/products/gear-09-1.jpg",
+      "images": [
+        "img/products/gear-09-1.jpg",
+        "img/products/gear-09-2.jpg",
+        "img/products/gear-09-3.jpg",
+        "img/products/gear-09-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie шлейка Premium H, розмір M",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 599,
+      "description": "Регульована шлейка.",
+      "image": "img/products/gear-10-1.jpg",
+      "images": [
+        "img/products/gear-10-1.jpg",
+        "img/products/gear-10-2.jpg",
+        "img/products/gear-10-3.webp",
+        "img/products/gear-10-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Flexi New Classic S, трос 5 м",
+      "brand": "Flexi",
+      "size": "1 шт",
+      "price": 549,
+      "description": "Повідець-рулетка для малих собак.",
+      "image": "img/products/gear-11-1.jpg",
+      "images": [
+        "img/products/gear-11-1.jpg",
+        "img/products/gear-11-2.jpg",
+        "img/products/gear-11-3.jpg",
+        "img/products/gear-11-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Flexi New Classic M, стрічка 5 м",
+      "brand": "Flexi",
+      "size": "1 шт",
+      "price": 699,
+      "description": "Повідець-рулетка для середніх собак.",
+      "image": "img/products/gear-12-1.jpg",
+      "images": [
+        "img/products/gear-12-1.jpg",
+        "img/products/gear-12-2.jpg",
+        "img/products/gear-12-3.webp",
+        "img/products/gear-12-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Flexi New Classic L, стрічка 8 м",
+      "brand": "Flexi",
+      "size": "1 шт",
+      "price": 899,
+      "description": "Повідець-рулетка для великих собак.",
+      "image": "img/products/gear-13-1.jpg",
+      "images": [
+        "img/products/gear-13-1.jpg",
+        "img/products/gear-13-2.webp",
+        "img/products/gear-13-3.jpg",
+        "img/products/gear-13-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie намордник пластиковий, розмір M",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Намордник-кошик.",
+      "image": "img/products/gear-14-1.jpg",
+      "images": [
+        "img/products/gear-14-1.jpg",
+        "img/products/gear-14-2.webp",
+        "img/products/gear-14-3.png",
+        "img/products/gear-14-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie нашийник для котів з дзвіночком",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 99,
+      "description": "Еластичний нашийник.",
+      "image": "img/products/gear-15-1.jpg",
+      "images": [
+        "img/products/gear-15-1.jpg",
+        "img/products/gear-15-2.jpg",
+        "img/products/gear-15-3.jpg",
+        "img/products/gear-15-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie шлейка з повідцем для котів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 299,
+      "description": "Для прогулянок з котом.",
+      "image": "img/products/gear-16-1.webp",
+      "images": [
+        "img/products/gear-16-1.webp",
+        "img/products/gear-16-2.jpg",
+        "img/products/gear-16-3.jpg",
+        "img/products/gear-16-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "AnimAll шлея HL-H-T001A, розмір S",
+      "brand": "AnimAll",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Нейлонова шлея, обхват 33–50 см.",
+      "image": "img/products/gear-17-1.jpg",
+      "images": [
+        "img/products/gear-17-1.jpg",
+        "img/products/gear-17-2.jpg",
+        "img/products/gear-17-3.webp",
+        "img/products/gear-17-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "AnimAll шлея HL-H-T001A, розмір L",
+      "brand": "AnimAll",
+      "size": "1 шт",
+      "price": 299,
+      "description": "Нейлонова шлея, обхват 50–78 см.",
+      "image": "img/products/gear-18-1.jpg",
+      "images": [
+        "img/products/gear-18-1.jpg",
+        "img/products/gear-18-2.jpg",
+        "img/products/gear-18-3.webp",
+        "img/products/gear-18-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "AnimAll повідець-шлея 1.2 м",
+      "brand": "AnimAll",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Комплект для прогулянок.",
+      "image": "img/products/gear-19-1.jpg",
+      "images": [
+        "img/products/gear-19-1.jpg",
+        "img/products/gear-19-2.jpg",
+        "img/products/gear-19-3.jpg",
+        "img/products/gear-19-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie переноска Capri 1",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 799,
+      "description": "Для котів і малих собак до 5 кг.",
+      "image": "img/products/gear-20-1.jpg",
+      "images": [
+        "img/products/gear-20-1.jpg",
+        "img/products/gear-20-2.jpg",
+        "img/products/gear-20-3.jpg",
+        "img/products/gear-20-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie переноска Capri 2",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 999,
+      "description": "Для котів і малих собак до 8 кг.",
+      "image": "img/products/gear-21-1.jpg",
+      "images": [
+        "img/products/gear-21-1.jpg",
+        "img/products/gear-21-2.webp",
+        "img/products/gear-21-3.jpg",
+        "img/products/gear-21-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Ferplast Atlas 10 переноска",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 1199,
+      "description": "Пластикова переноска.",
+      "image": "img/products/gear-22-1.jpg",
+      "images": [
+        "img/products/gear-22-1.jpg",
+        "img/products/gear-22-2.jpg",
+        "img/products/gear-22-3.jpg",
+        "img/products/gear-22-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Ferplast Atlas 20 переноска",
+      "brand": "Ferplast",
+      "size": "1 шт",
+      "price": 1599,
+      "description": "Пластикова переноска.",
+      "image": "img/products/gear-23-1.jpg",
+      "images": [
+        "img/products/gear-23-1.jpg",
+        "img/products/gear-23-2.jpg",
+        "img/products/gear-23-3.webp",
+        "img/products/gear-23-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie миска металева 0.45 л",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 129,
+      "description": "Миска з нержавіючої сталі.",
+      "image": "img/products/gear-24-1.jpg",
+      "images": [
+        "img/products/gear-24-1.jpg",
+        "img/products/gear-24-2.webp",
+        "img/products/gear-24-3.jpg",
+        "img/products/gear-24-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie миска металева 1.8 л",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Миска з нержавіючої сталі.",
+      "image": "img/products/gear-25-1.webp",
+      "images": [
+        "img/products/gear-25-1.webp",
+        "img/products/gear-25-2.webp",
+        "img/products/gear-25-3.jpg",
+        "img/products/gear-25-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie кігтеточка-стовпчик 62 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 599,
+      "description": "Кігтеточка з сизалю.",
+      "image": "img/products/gear-26-1.jpg",
+      "images": [
+        "img/products/gear-26-1.jpg",
+        "img/products/gear-26-2.jpg",
+        "img/products/gear-26-3.jpg",
+        "img/products/gear-26-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie ігровий комплекс для котів",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 1999,
+      "description": "Комплекс з кігтеточками та будиночком.",
+      "image": "img/products/gear-27-1.jpg",
+      "images": [
+        "img/products/gear-27-1.jpg",
+        "img/products/gear-27-2.jpg",
+        "img/products/gear-27-3.png",
+        "img/products/gear-27-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie лежак Bendson 60 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 899,
+      "description": "М'який лежак для собак.",
+      "image": "img/products/gear-28-1.jpg",
+      "images": [
+        "img/products/gear-28-1.jpg",
+        "img/products/gear-28-2.webp",
+        "img/products/gear-28-3.jpg",
+        "img/products/gear-28-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie лежанка для котів 45 см",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 549,
+      "description": "Кругла м'яка лежанка.",
+      "image": "img/products/gear-29-1.webp",
+      "images": [
+        "img/products/gear-29-1.webp",
+        "img/products/gear-29-2.jpg",
+        "img/products/gear-29-3.jpg",
+        "img/products/gear-29-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "AnimAll лежак Nena, розмір M",
+      "brand": "AnimAll",
+      "size": "1 шт",
+      "price": 699,
+      "description": "Лежак з бортиками.",
+      "image": "img/products/gear-30-1.jpg",
+      "images": [
+        "img/products/gear-30-1.jpg",
+        "img/products/gear-30-2.webp",
+        "img/products/gear-30-3.jpg",
+        "img/products/gear-30-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Kong Classic, розмір M",
+      "brand": "Kong",
+      "size": "1 шт",
+      "price": 449,
+      "description": "Міцна гумова іграшка для смаколиків.",
+      "image": "img/products/gear-31-1.jpg",
+      "images": [
+        "img/products/gear-31-1.jpg",
+        "img/products/gear-31-2.jpg",
+        "img/products/gear-31-3.jpg",
+        "img/products/gear-31-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Kong Classic, розмір L",
+      "brand": "Kong",
+      "size": "1 шт",
+      "price": 549,
+      "description": "Міцна гумова іграшка для смаколиків.",
+      "image": "img/products/gear-32-1.jpg",
+      "images": [
+        "img/products/gear-32-1.jpg",
+        "img/products/gear-32-2.jpg",
+        "img/products/gear-32-3.jpg",
+        "img/products/gear-32-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie м'ячик з канатом",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 129,
+      "description": "Іграшка для собак.",
+      "image": "img/products/gear-33-1.jpg",
+      "images": [
+        "img/products/gear-33-1.jpg",
+        "img/products/gear-33-2.jpg",
+        "img/products/gear-33-3.jpg",
+        "img/products/gear-33-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie канат-іграшка",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 149,
+      "description": "Канат для перетягування.",
+      "image": "img/products/gear-34-1.webp",
+      "images": [
+        "img/products/gear-34-1.webp",
+        "img/products/gear-34-2.webp",
+        "img/products/gear-34-3.jpg",
+        "img/products/gear-34-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie м'ячі тенісні",
+      "brand": "Trixie",
+      "size": "3 шт",
+      "price": 99,
+      "description": "Набір м'ячів для собак.",
+      "image": "img/products/gear-35-1.jpg",
+      "images": [
+        "img/products/gear-35-1.jpg",
+        "img/products/gear-35-2.jpg",
+        "img/products/gear-35-3.jpg",
+        "img/products/gear-35-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "GiGwi Ball м'яч 6 см",
+      "brand": "GiGwi",
+      "size": "1 шт",
+      "price": 149,
+      "description": "Іграшка для собак.",
+      "image": "img/products/gear-36-1.jpg",
+      "images": [
+        "img/products/gear-36-1.jpg",
+        "img/products/gear-36-2.jpg",
+        "img/products/gear-36-3.jpg",
+        "img/products/gear-36-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie вудочка-дражнилка з пір'ям",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 99,
+      "description": "Іграшка для котів.",
+      "image": "img/products/gear-37-1.jpg",
+      "images": [
+        "img/products/gear-37-1.jpg",
+        "img/products/gear-37-2.jpg",
+        "img/products/gear-37-3.jpg",
+        "img/products/gear-37-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie мишка з котячою м'ятою",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 49,
+      "description": "Іграшка для котів.",
+      "image": "img/products/gear-38-1.jpg",
+      "images": [
+        "img/products/gear-38-1.jpg",
+        "img/products/gear-38-2.webp",
+        "img/products/gear-38-3.jpg",
+        "img/products/gear-38-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie туалет для котів з бортиком",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Відкритий лоток.",
+      "image": "img/products/gear-39-1.jpg",
+      "images": [
+        "img/products/gear-39-1.jpg",
+        "img/products/gear-39-2.webp",
+        "img/products/gear-39-3.jpg",
+        "img/products/gear-39-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie туалет-будиночок Vico",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 1199,
+      "description": "Закритий туалет з дверцятами.",
+      "image": "img/products/gear-40-1.jpg",
+      "images": [
+        "img/products/gear-40-1.jpg",
+        "img/products/gear-40-2.webp",
+        "img/products/gear-40-3.webp",
+        "img/products/gear-40-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie совок для туалету",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 49,
+      "description": "Совок для наповнювача.",
+      "image": "img/products/gear-41-1.webp",
+      "images": [
+        "img/products/gear-41-1.webp",
+        "img/products/gear-41-2.jpg",
+        "img/products/gear-41-3.jpg",
+        "img/products/gear-41-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Kotix тофу наповнювач",
+      "brand": "Kotix",
+      "size": "6 л",
+      "price": 249,
+      "description": "Соєвий грудкуючий наповнювач.",
+      "image": "img/products/gear-42-1.jpg",
+      "images": [
+        "img/products/gear-42-1.jpg",
+        "img/products/gear-42-2.webp",
+        "img/products/gear-42-3.jpg",
+        "img/products/gear-42-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Природа бентонітовий наповнювач",
+      "brand": "Природа",
+      "size": "5 кг",
+      "price": 149,
+      "description": "Грудкуючий наповнювач.",
+      "image": "img/products/gear-43-1.jpg",
+      "images": [
+        "img/products/gear-43-1.jpg",
+        "img/products/gear-43-2.jpg",
+        "img/products/gear-43-3.jpg",
+        "img/products/gear-43-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Catsan гігієнічний наповнювач",
+      "brand": "Catsan",
+      "size": "5 л",
+      "price": 249,
+      "description": "Мінеральний наповнювач.",
+      "image": "img/products/gear-44-1.jpg",
+      "images": [
+        "img/products/gear-44-1.jpg",
+        "img/products/gear-44-2.webp",
+        "img/products/gear-44-3.webp",
+        "img/products/gear-44-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie щітка-пуходерка, розмір M",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 199,
+      "description": "Для вичісування шерсті.",
+      "image": "img/products/gear-45-1.webp",
+      "images": [
+        "img/products/gear-45-1.webp",
+        "img/products/gear-45-2.webp",
+        "img/products/gear-45-3.jpg",
+        "img/products/gear-45-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "FURminator для котів, розмір S",
+      "brand": "FURminator",
+      "size": "1 шт",
+      "price": 999,
+      "description": "Інструмент проти линяння.",
+      "image": "img/products/gear-46-1.webp",
+      "images": [
+        "img/products/gear-46-1.webp",
+        "img/products/gear-46-2.webp",
+        "img/products/gear-46-3.webp",
+        "img/products/gear-46-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie кігтеріз",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 149,
+      "description": "Для підстригання кігтів.",
+      "image": "img/products/gear-47-1.jpg",
+      "images": [
+        "img/products/gear-47-1.jpg",
+        "img/products/gear-47-2.jpg",
+        "img/products/gear-47-3.jpg",
+        "img/products/gear-47-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie дощовик для собак, розмір M",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 499,
+      "description": "Водонепроникний дощовик.",
+      "image": "img/products/gear-48-1.jpg",
+      "images": [
+        "img/products/gear-48-1.jpg",
+        "img/products/gear-48-2.jpg",
+        "img/products/gear-48-3.jpg",
+        "img/products/gear-48-4.webp"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie світловідбивний жилет, розмір M",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 299,
+      "description": "Для вечірніх прогулянок.",
+      "image": "img/products/gear-49-1.png",
+      "images": [
+        "img/products/gear-49-1.png",
+        "img/products/gear-49-2.jpg",
+        "img/products/gear-49-3.jpg",
+        "img/products/gear-49-4.jpg"
+      ]
+    },
+    {
+      "category": "gear",
+      "name": "Trixie сумочка для смаколиків",
+      "brand": "Trixie",
+      "size": "1 шт",
+      "price": 249,
+      "description": "Для дресирування.",
+      "image": "img/products/gear-50-1.jpg",
+      "images": [
+        "img/products/gear-50-1.jpg",
+        "img/products/gear-50-2.jpg",
+        "img/products/gear-50-3.jpg",
+        "img/products/gear-50-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "TiTBiT вухо яловиче",
+      "brand": "TiTBiT",
+      "size": "1 шт",
+      "price": 79,
+      "description": "Натуральні ласощі для собак.",
+      "image": "img/products/treats-01-1.png",
+      "images": [
+        "img/products/treats-01-1.png",
+        "img/products/treats-01-2.jpg",
+        "img/products/treats-01-3.jpg",
+        "img/products/treats-01-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "TiTBiT трахея яловича",
+      "brand": "TiTBiT",
+      "size": "1 шт",
+      "price": 49,
+      "description": "Натуральні ласощі для собак.",
+      "image": "img/products/treats-02-1.jpg",
+      "images": [
+        "img/products/treats-02-1.jpg",
+        "img/products/treats-02-2.jpg",
+        "img/products/treats-02-3.jpg",
+        "img/products/treats-02-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "TiTBiT рубець яловичий",
+      "brand": "TiTBiT",
+      "size": "50 г",
+      "price": 79,
+      "description": "Натуральні ласощі для собак.",
+      "image": "img/products/treats-03-1.jpg",
+      "images": [
+        "img/products/treats-03-1.jpg",
+        "img/products/treats-03-2.jpg",
+        "img/products/treats-03-3.jpg",
+        "img/products/treats-03-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "TiTBiT легеня яловича",
+      "brand": "TiTBiT",
+      "size": "50 г",
+      "price": 79,
+      "description": "Натуральні ласощі для собак.",
+      "image": "img/products/treats-04-1.jpg",
+      "images": [
+        "img/products/treats-04-1.jpg",
+        "img/products/treats-04-2.jpg",
+        "img/products/treats-04-3.jpg",
+        "img/products/treats-04-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "TiTBiT кістка жувальна 15 см",
+      "brand": "TiTBiT",
+      "size": "1 шт",
+      "price": 89,
+      "description": "Жувальні ласощі для собак.",
+      "image": "img/products/treats-05-1.jpg",
+      "images": [
+        "img/products/treats-05-1.jpg",
+        "img/products/treats-05-2.jpg",
+        "img/products/treats-05-3.jpg",
+        "img/products/treats-05-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "TiTBiT качина шийка сушена",
+      "brand": "TiTBiT",
+      "size": "50 г",
+      "price": 69,
+      "description": "Натуральні ласощі для собак.",
+      "image": "img/products/treats-06-1.jpg",
+      "images": [
+        "img/products/treats-06-1.jpg",
+        "img/products/treats-06-2.jpg",
+        "img/products/treats-06-3.jpg",
+        "img/products/treats-06-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Pedigree Denta Stix для малих порід",
+      "brand": "Pedigree",
+      "size": "7 шт",
+      "price": 89,
+      "description": "Палички для чищення зубів.",
+      "image": "img/products/treats-07-1.webp",
+      "images": [
+        "img/products/treats-07-1.webp",
+        "img/products/treats-07-2.png",
+        "img/products/treats-07-3.png",
+        "img/products/treats-07-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Pedigree Denta Stix для середніх порід",
+      "brand": "Pedigree",
+      "size": "7 шт",
+      "price": 99,
+      "description": "Палички для чищення зубів.",
+      "image": "img/products/treats-08-1.webp",
+      "images": [
+        "img/products/treats-08-1.webp",
+        "img/products/treats-08-2.jpg",
+        "img/products/treats-08-3.png",
+        "img/products/treats-08-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Pedigree Denta Stix для великих порід",
+      "brand": "Pedigree",
+      "size": "7 шт",
+      "price": 129,
+      "description": "Палички для чищення зубів.",
+      "image": "img/products/treats-09-1.jpg",
+      "images": [
+        "img/products/treats-09-1.jpg",
+        "img/products/treats-09-2.jpg",
+        "img/products/treats-09-3.webp",
+        "img/products/treats-09-4.png"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Pedigree Rodeo з яловичиною",
+      "brand": "Pedigree",
+      "size": "70 г",
+      "price": 59,
+      "description": "М'ясні косички для собак.",
+      "image": "img/products/treats-10-1.webp",
+      "images": [
+        "img/products/treats-10-1.webp",
+        "img/products/treats-10-2.jpg",
+        "img/products/treats-10-3.jpg",
+        "img/products/treats-10-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Pedigree Jumbone, розмір M",
+      "brand": "Pedigree",
+      "size": "2 шт",
+      "price": 79,
+      "description": "Жувальні кісточки.",
+      "image": "img/products/treats-11-1.jpg",
+      "images": [
+        "img/products/treats-11-1.jpg",
+        "img/products/treats-11-2.png",
+        "img/products/treats-11-3.jpg",
+        "img/products/treats-11-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Pedigree Markies",
+      "brand": "Pedigree",
+      "size": "500 г",
+      "price": 149,
+      "description": "Печиво з кістковим мозком.",
+      "image": "img/products/treats-12-1.jpg",
+      "images": [
+        "img/products/treats-12-1.jpg",
+        "img/products/treats-12-2.jpg",
+        "img/products/treats-12-3.jpg",
+        "img/products/treats-12-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Brit Jerky Snack Chicken Fillet",
+      "brand": "Brit",
+      "size": "80 г",
+      "price": 129,
+      "description": "Філе курки для собак.",
+      "image": "img/products/treats-13-1.png",
+      "images": [
+        "img/products/treats-13-1.png",
+        "img/products/treats-13-2.png",
+        "img/products/treats-13-3.png",
+        "img/products/treats-13-4.png"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Brit Care Dog Crunchy Cracker",
+      "brand": "Brit",
+      "size": "200 г",
+      "price": 149,
+      "description": "Хрусткі крекери для собак.",
+      "image": "img/products/treats-14-1.webp",
+      "images": [
+        "img/products/treats-14-1.webp",
+        "img/products/treats-14-2.webp",
+        "img/products/treats-14-3.png",
+        "img/products/treats-14-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Brit Dental Stick Teeth & Gums",
+      "brand": "Brit",
+      "size": "7 шт",
+      "price": 119,
+      "description": "Палички для здоров'я зубів.",
+      "image": "img/products/treats-15-1.webp",
+      "images": [
+        "img/products/treats-15-1.webp",
+        "img/products/treats-15-2.jpg",
+        "img/products/treats-15-3.webp",
+        "img/products/treats-15-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Trixie Premio Chicken Filets",
+      "brand": "Trixie",
+      "size": "100 г",
+      "price": 129,
+      "description": "Філе курки для собак.",
+      "image": "img/products/treats-16-1.jpg",
+      "images": [
+        "img/products/treats-16-1.jpg",
+        "img/products/treats-16-2.jpg",
+        "img/products/treats-16-3.jpg",
+        "img/products/treats-16-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Trixie Premio Duck Bites",
+      "brand": "Trixie",
+      "size": "100 г",
+      "price": 129,
+      "description": "Шматочки качки для собак.",
+      "image": "img/products/treats-17-1.jpg",
+      "images": [
+        "img/products/treats-17-1.jpg",
+        "img/products/treats-17-2.webp",
+        "img/products/treats-17-3.webp",
+        "img/products/treats-17-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Trixie Denta Fun жувальні палички",
+      "brand": "Trixie",
+      "size": "5 шт",
+      "price": 129,
+      "description": "Для чищення зубів.",
+      "image": "img/products/treats-18-1.jpg",
+      "images": [
+        "img/products/treats-18-1.jpg",
+        "img/products/treats-18-2.webp",
+        "img/products/treats-18-3.jpg",
+        "img/products/treats-18-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Adventuros з буйволом",
+      "brand": "Purina",
+      "size": "120 г",
+      "price": 79,
+      "description": "М'ясні ласощі для собак.",
+      "image": "img/products/treats-19-1.jpg",
+      "images": [
+        "img/products/treats-19-1.jpg",
+        "img/products/treats-19-2.jpg",
+        "img/products/treats-19-3.webp",
+        "img/products/treats-19-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Dentalife для малих порід",
+      "brand": "Purina",
+      "size": "7 шт",
+      "price": 99,
+      "description": "Палички для догляду за зубами.",
+      "image": "img/products/treats-20-1.jpg",
+      "images": [
+        "img/products/treats-20-1.jpg",
+        "img/products/treats-20-2.webp",
+        "img/products/treats-20-3.jpg",
+        "img/products/treats-20-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Kong Easy Treat паста",
+      "brand": "Kong",
+      "size": "236 мл",
+      "price": 399,
+      "description": "Паста-ласощі для іграшок Kong.",
+      "image": "img/products/treats-21-1.jpg",
+      "images": [
+        "img/products/treats-21-1.jpg",
+        "img/products/treats-21-2.jpg",
+        "img/products/treats-21-3.jpg",
+        "img/products/treats-21-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Trixie Soft Snack Kitty Stars",
+      "brand": "Trixie",
+      "size": "140 г",
+      "price": 89,
+      "description": "М'які ласощі для котів.",
+      "image": "img/products/treats-22-1.jpg",
+      "images": [
+        "img/products/treats-22-1.jpg",
+        "img/products/treats-22-2.jpg",
+        "img/products/treats-22-3.png",
+        "img/products/treats-22-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Lucky Star Calcium Bone Chicken",
+      "brand": "Lucky Star",
+      "size": "200 г",
+      "price": 99,
+      "description": "Кісточки з кальцієм для собак.",
+      "image": "img/products/treats-23-1.jpg",
+      "images": [
+        "img/products/treats-23-1.jpg",
+        "img/products/treats-23-2.webp",
+        "img/products/treats-23-3.jpg",
+        "img/products/treats-23-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Lucky Star Creamy Snack Meat",
+      "brand": "Lucky Star",
+      "size": "24 шт",
+      "price": 199,
+      "description": "Кремові ласощі для котів з м'ясом.",
+      "image": "img/products/treats-24-1.webp",
+      "images": [
+        "img/products/treats-24-1.webp",
+        "img/products/treats-24-2.jpg",
+        "img/products/treats-24-3.jpg",
+        "img/products/treats-24-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Lucky Star Creamy Snack Fish",
+      "brand": "Lucky Star",
+      "size": "24 шт",
+      "price": 199,
+      "description": "Кремові ласощі для котів з рибою.",
+      "image": "img/products/treats-25-1.jpg",
+      "images": [
+        "img/products/treats-25-1.jpg",
+        "img/products/treats-25-2.jpg",
+        "img/products/treats-25-3.jpg",
+        "img/products/treats-25-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Wanpy Creamy Treat Tuna/Scallop",
+      "brand": "Wanpy",
+      "size": "70 г",
+      "price": 59,
+      "description": "Кремові ласощі для котів.",
+      "image": "img/products/treats-26-1.jpg",
+      "images": [
+        "img/products/treats-26-1.jpg",
+        "img/products/treats-26-2.jpg",
+        "img/products/treats-26-3.png",
+        "img/products/treats-26-4.png"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Dreamies з куркою",
+      "brand": "Dreamies",
+      "size": "60 г",
+      "price": 49,
+      "description": "Хрусткі подушечки для котів.",
+      "image": "img/products/treats-27-1.webp",
+      "images": [
+        "img/products/treats-27-1.webp",
+        "img/products/treats-27-2.webp",
+        "img/products/treats-27-3.webp",
+        "img/products/treats-27-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Dreamies з сиром",
+      "brand": "Dreamies",
+      "size": "60 г",
+      "price": 49,
+      "description": "Хрусткі подушечки для котів.",
+      "image": "img/products/treats-28-1.jpg",
+      "images": [
+        "img/products/treats-28-1.jpg",
+        "img/products/treats-28-2.webp",
+        "img/products/treats-28-3.webp",
+        "img/products/treats-28-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Dreamies з лососем",
+      "brand": "Dreamies",
+      "size": "60 г",
+      "price": 49,
+      "description": "Хрусткі подушечки для котів.",
+      "image": "img/products/treats-29-1.jpg",
+      "images": [
+        "img/products/treats-29-1.jpg",
+        "img/products/treats-29-2.webp",
+        "img/products/treats-29-3.webp",
+        "img/products/treats-29-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Dreamies Mix з куркою та качкою",
+      "brand": "Dreamies",
+      "size": "60 г",
+      "price": 49,
+      "description": "Хрусткі подушечки для котів.",
+      "image": "img/products/treats-30-1.webp",
+      "images": [
+        "img/products/treats-30-1.webp",
+        "img/products/treats-30-2.jpg",
+        "img/products/treats-30-3.png",
+        "img/products/treats-30-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Whiskas Temptations з куркою",
+      "brand": "Whiskas",
+      "size": "60 г",
+      "price": 45,
+      "description": "Ласощі для котів.",
+      "image": "img/products/treats-31-1.jpg",
+      "images": [
+        "img/products/treats-31-1.jpg",
+        "img/products/treats-31-2.jpg",
+        "img/products/treats-31-3.png",
+        "img/products/treats-31-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Felix Party Mix Original",
+      "brand": "Felix",
+      "size": "60 г",
+      "price": 45,
+      "description": "Хрусткі ласощі для котів.",
+      "image": "img/products/treats-32-1.jpg",
+      "images": [
+        "img/products/treats-32-1.jpg",
+        "img/products/treats-32-2.webp",
+        "img/products/treats-32-3.jpg",
+        "img/products/treats-32-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Savory Soft Snacks Sterilized",
+      "brand": "Savory",
+      "size": "50 г",
+      "price": 79,
+      "description": "М'які ласощі для стерилізованих котів.",
+      "image": "img/products/treats-33-1.jpg",
+      "images": [
+        "img/products/treats-33-1.jpg",
+        "img/products/treats-33-2.jpg",
+        "img/products/treats-33-3.jpg",
+        "img/products/treats-33-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Savory Soft Snacks Digestion",
+      "brand": "Savory",
+      "size": "50 г",
+      "price": 79,
+      "description": "М'які ласощі для травлення.",
+      "image": "img/products/treats-34-1.webp",
+      "images": [
+        "img/products/treats-34-1.webp",
+        "img/products/treats-34-2.jpg",
+        "img/products/treats-34-3.jpg",
+        "img/products/treats-34-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Savory Snacks Pillows Sensitive",
+      "brand": "Savory",
+      "size": "60 г",
+      "price": 59,
+      "description": "Подушечки для чутливого травлення.",
+      "image": "img/products/treats-35-1.jpg",
+      "images": [
+        "img/products/treats-35-1.jpg",
+        "img/products/treats-35-2.jpg",
+        "img/products/treats-35-3.jpg",
+        "img/products/treats-35-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Carnilove Soft Snack Adult Turkey",
+      "brand": "Carnilove",
+      "size": "50 г",
+      "price": 89,
+      "description": "М'які ласощі для котів з індичкою.",
+      "image": "img/products/treats-36-1.jpg",
+      "images": [
+        "img/products/treats-36-1.jpg",
+        "img/products/treats-36-2.png",
+        "img/products/treats-36-3.jpg",
+        "img/products/treats-36-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Carnilove Soft Snack Adult Sardine",
+      "brand": "Carnilove",
+      "size": "50 г",
+      "price": 89,
+      "description": "М'які ласощі для котів з сардиною.",
+      "image": "img/products/treats-37-1.webp",
+      "images": [
+        "img/products/treats-37-1.webp",
+        "img/products/treats-37-2.png",
+        "img/products/treats-37-3.jpg",
+        "img/products/treats-37-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Nature's Protection Snacks Urinary Poultry",
+      "brand": "Nature's Protection",
+      "size": "75 г",
+      "price": 79,
+      "description": "Ласощі для підтримки сечовивідної системи.",
+      "image": "img/products/treats-38-1.jpg",
+      "images": [
+        "img/products/treats-38-1.jpg",
+        "img/products/treats-38-2.jpg",
+        "img/products/treats-38-3.jpg",
+        "img/products/treats-38-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Delickcious Soup Chicken/Ham",
+      "brand": "Delickcious",
+      "size": "80 г",
+      "price": 49,
+      "description": "Суп-ласощі для котів.",
+      "image": "img/products/treats-39-1.jpg",
+      "images": [
+        "img/products/treats-39-1.jpg",
+        "img/products/treats-39-2.jpg",
+        "img/products/treats-39-3.jpg",
+        "img/products/treats-39-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Delickcious Soup Shrimp/Sardine",
+      "brand": "Delickcious",
+      "size": "80 г",
+      "price": 49,
+      "description": "Суп-ласощі для котів.",
+      "image": "img/products/treats-40-1.jpg",
+      "images": [
+        "img/products/treats-40-1.jpg",
+        "img/products/treats-40-2.jpg",
+        "img/products/treats-40-3.png",
+        "img/products/treats-40-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "GimCat Malt-Soft Paste Extra",
+      "brand": "GimCat",
+      "size": "200 г",
+      "price": 299,
+      "description": "Паста для виведення шерсті.",
+      "image": "img/products/treats-41-1.jpg",
+      "images": [
+        "img/products/treats-41-1.jpg",
+        "img/products/treats-41-2.jpg",
+        "img/products/treats-41-3.jpg",
+        "img/products/treats-41-4.webp"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "GimCat Multi-Vitamin Paste",
+      "brand": "GimCat",
+      "size": "100 г",
+      "price": 199,
+      "description": "Мультивітамінна паста для котів.",
+      "image": "img/products/treats-42-1.jpg",
+      "images": [
+        "img/products/treats-42-1.jpg",
+        "img/products/treats-42-2.jpg",
+        "img/products/treats-42-3.jpg",
+        "img/products/treats-42-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Beaphar Kitty's Mix",
+      "brand": "Beaphar",
+      "size": "180 г",
+      "price": 129,
+      "description": "Вітамінізовані ласощі для котів.",
+      "image": "img/products/treats-43-1.jpg",
+      "images": [
+        "img/products/treats-43-1.jpg",
+        "img/products/treats-43-2.jpg",
+        "img/products/treats-43-3.jpg",
+        "img/products/treats-43-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Beaphar Laveta Super для котів",
+      "brand": "Beaphar",
+      "size": "50 мл",
+      "price": 239,
+      "description": "Вітаміни для шерсті.",
+      "image": "img/products/treats-44-1.jpg",
+      "images": [
+        "img/products/treats-44-1.jpg",
+        "img/products/treats-44-2.jpg",
+        "img/products/treats-44-3.jpg",
+        "img/products/treats-44-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Beaphar Top 10 для собак",
+      "brand": "Beaphar",
+      "size": "180 таб",
+      "price": 279,
+      "description": "Мультивітаміни для собак.",
+      "image": "img/products/treats-45-1.jpg",
+      "images": [
+        "img/products/treats-45-1.jpg",
+        "img/products/treats-45-2.jpg",
+        "img/products/treats-45-3.png",
+        "img/products/treats-45-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Canina Cat-Vitamin",
+      "brand": "Canina",
+      "size": "100 таб",
+      "price": 299,
+      "description": "Вітаміни для котів.",
+      "image": "img/products/treats-46-1.jpg",
+      "images": [
+        "img/products/treats-46-1.jpg",
+        "img/products/treats-46-2.png",
+        "img/products/treats-46-3.webp",
+        "img/products/treats-46-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "8in1 Excel Multi Vitamin Adult",
+      "brand": "8in1",
+      "size": "70 таб",
+      "price": 299,
+      "description": "Мультивітаміни для дорослих собак.",
+      "image": "img/products/treats-47-1.jpg",
+      "images": [
+        "img/products/treats-47-1.jpg",
+        "img/products/treats-47-2.jpg",
+        "img/products/treats-47-3.jpg",
+        "img/products/treats-47-4.png"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "8in1 Excel Calcium",
+      "brand": "8in1",
+      "size": "155 таб",
+      "price": 279,
+      "description": "Кальцій для собак.",
+      "image": "img/products/treats-48-1.jpg",
+      "images": [
+        "img/products/treats-48-1.jpg",
+        "img/products/treats-48-2.jpg",
+        "img/products/treats-48-3.jpg",
+        "img/products/treats-48-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "8in1 Excel Brewer's Yeast для котів",
+      "brand": "8in1",
+      "size": "140 таб",
+      "price": 199,
+      "description": "Пивні дріжджі з часником.",
+      "image": "img/products/treats-49-1.jpg",
+      "images": [
+        "img/products/treats-49-1.jpg",
+        "img/products/treats-49-2.webp",
+        "img/products/treats-49-3.jpg",
+        "img/products/treats-49-4.jpg"
+      ]
+    },
+    {
+      "category": "treats",
+      "name": "Vitomax вітаміни для котів з таурином",
+      "brand": "Vitomax",
+      "size": "100 таб",
+      "price": 129,
+      "description": "Вітамінні ласощі.",
+      "image": "img/products/treats-50-1.webp",
+      "images": [
+        "img/products/treats-50-1.webp",
+        "img/products/treats-50-2.webp",
+        "img/products/treats-50-3.webp",
+        "img/products/treats-50-4.webp"
+      ]
+    }
+  ]
+}
