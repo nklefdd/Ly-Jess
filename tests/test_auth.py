@@ -16,8 +16,8 @@ ME_URL = "/api/auth/me"
 
 def register_payload(**overrides):
     data = {
-        "username": "taras",
-        "email": "taras@example.com",
+        "first_name": "Тарас",
+        "last_name": "Шевчук",
         "phone": "+380501234567",
         "password": PASSWORD,
         "password_confirmation": PASSWORD,
@@ -32,10 +32,69 @@ class TestRegister:
 
         assert response.status_code == 201
         body = response.json()
-        assert body["username"] == "taras"
+        assert body["first_name"] == "Тарас"
+        assert body["phone"] == "+380501234567"
         assert body["role"] == "user"
         assert "password" not in body
-        assert User.objects.get(username="taras").check_password(PASSWORD)
+        assert User.objects.get(phone="+380501234567").check_password(PASSWORD)
+
+    def test_username_is_generated_from_phone(self, api_client):
+        response = api_client.post(REGISTER_URL, register_payload(), format="json")
+
+        assert response.json()["username"] == "user380501234567"
+
+    def test_email_is_not_needed(self, api_client):
+        response = api_client.post(REGISTER_URL, register_payload(), format="json")
+
+        assert response.status_code == 201
+        assert response.json()["email"] is None
+
+    def test_two_users_without_email(self, api_client):
+        api_client.post(REGISTER_URL, register_payload(), format="json")
+        response = api_client.post(
+            REGISTER_URL, register_payload(phone="+380509999999"), format="json"
+        )
+
+        assert response.status_code == 201
+        assert User.objects.filter(email__isnull=True).count() == 2
+
+    def test_last_name_is_optional(self, api_client):
+        payload = register_payload()
+        del payload["last_name"]
+
+        response = api_client.post(REGISTER_URL, payload, format="json")
+
+        assert response.status_code == 201
+
+    @pytest.mark.parametrize(
+        "raw", ["0501234567", "050 123 45 67", "380501234567", "+38 (050) 123-45-67"]
+    )
+    def test_phone_is_normalized(self, api_client, raw):
+        response = api_client.post(REGISTER_URL, register_payload(phone=raw), format="json")
+
+        assert response.status_code == 201
+        assert response.json()["phone"] == "+380501234567"
+
+    @pytest.mark.parametrize("raw", ["12345", "+48501234567", "05012345678"])
+    def test_invalid_phone(self, api_client, raw):
+        response = api_client.post(REGISTER_URL, register_payload(phone=raw), format="json")
+
+        assert response.status_code == 400
+        assert "phone" in response.json()["error"]["details"]
+
+    def test_phone_taken(self, api_client, user):
+        response = api_client.post(
+            REGISTER_URL, register_payload(phone="050 000 00 01"), format="json"
+        )
+
+        assert response.status_code == 400
+        assert "phone" in response.json()["error"]["details"]
+
+    def test_first_name_is_required(self, api_client):
+        response = api_client.post(REGISTER_URL, register_payload(first_name=""), format="json")
+
+        assert response.status_code == 400
+        assert "first_name" in response.json()["error"]["details"]
 
     def test_passwords_do_not_match(self, api_client):
         payload = register_payload(password_confirmation="Other!Pass123")
@@ -51,36 +110,12 @@ class TestRegister:
         assert response.status_code == 400
         assert "password" in response.json()["error"]["details"]
 
-    def test_username_taken(self, api_client, user):
-        response = api_client.post(
-            REGISTER_URL, register_payload(username=user.username), format="json"
-        )
-
-        assert response.status_code == 400
-        assert "username" in response.json()["error"]["details"]
-
-    def test_email_taken(self, api_client, user):
-        response = api_client.post(
-            REGISTER_URL, register_payload(email=user.email), format="json"
-        )
-
-        assert response.status_code == 400
-        assert "email" in response.json()["error"]["details"]
-
-    def test_invalid_phone(self, api_client):
-        response = api_client.post(
-            REGISTER_URL, register_payload(phone="0501234567"), format="json"
-        )
-
-        assert response.status_code == 400
-        assert "phone" in response.json()["error"]["details"]
-
     def test_missing_fields(self, api_client):
         response = api_client.post(REGISTER_URL, {}, format="json")
 
         assert response.status_code == 400
         details = response.json()["error"]["details"]
-        assert {"username", "email", "password"} <= set(details)
+        assert {"first_name", "phone", "password"} <= set(details)
 
     def test_cannot_register_as_admin(self, api_client):
         payload = register_payload(is_staff=True, role="admin")
@@ -88,32 +123,66 @@ class TestRegister:
 
         assert response.status_code == 201
         assert response.json()["role"] == "user"
-        assert not User.objects.get(username="taras").is_staff
+        assert not User.objects.get(phone="+380501234567").is_staff
 
 
 class TestLogin:
-    def test_success(self, api_client, user):
+    def test_success_with_phone(self, api_client, user):
         response = api_client.post(
-            LOGIN_URL, {"username": user.username, "password": PASSWORD}, format="json"
+            LOGIN_URL, {"phone": user.phone, "password": PASSWORD}, format="json"
         )
 
         assert response.status_code == 200
         assert {"access", "refresh"} <= set(response.json())
 
+    def test_phone_in_another_format(self, api_client, user):
+        response = api_client.post(
+            LOGIN_URL, {"phone": "050 000 00 01", "password": PASSWORD}, format="json"
+        )
+
+        assert response.status_code == 200
+
     def test_wrong_password(self, api_client, user):
         response = api_client.post(
-            LOGIN_URL, {"username": user.username, "password": "wrong-pass"}, format="json"
+            LOGIN_URL, {"phone": user.phone, "password": "wrong-pass"}, format="json"
         )
 
         assert response.status_code == 401
         assert response.json()["error"]["status"] == 401
+
+    def test_unknown_phone(self, api_client, user):
+        response = api_client.post(
+            LOGIN_URL, {"phone": "+380991112233", "password": PASSWORD}, format="json"
+        )
+
+        assert response.status_code == 401
+
+    def test_invalid_phone(self, api_client, user):
+        response = api_client.post(
+            LOGIN_URL, {"phone": "abc", "password": PASSWORD}, format="json"
+        )
+
+        assert response.status_code == 401
+
+    def test_without_phone(self, api_client, user):
+        response = api_client.post(LOGIN_URL, {"password": PASSWORD}, format="json")
+
+        assert response.status_code == 400
+        assert "phone" in response.json()["error"]["details"]
+
+    def test_old_login_by_username_still_works(self, api_client, user):
+        response = api_client.post(
+            LOGIN_URL, {"username": user.username, "password": PASSWORD}, format="json"
+        )
+
+        assert response.status_code == 200
 
     def test_blocked_user(self, api_client, user):
         user.is_active = False
         user.save()
 
         response = api_client.post(
-            LOGIN_URL, {"username": user.username, "password": PASSWORD}, format="json"
+            LOGIN_URL, {"phone": user.phone, "password": PASSWORD}, format="json"
         )
 
         assert response.status_code == 401
@@ -183,6 +252,29 @@ class TestMe:
         response = auth_client.patch(ME_URL, {"phone": "123"}, format="json")
 
         assert response.status_code == 400
+
+    def test_first_name_cannot_be_emptied(self, auth_client, user):
+        response = auth_client.patch(ME_URL, {"first_name": ""}, format="json")
+
+        assert response.status_code == 400
+        assert "first_name" in response.json()["error"]["details"]
+
+    def test_phone_taken_by_other_user(self, auth_client, admin):
+        response = auth_client.patch(ME_URL, {"phone": admin.phone}, format="json")
+
+        assert response.status_code == 400
+        assert "phone" in response.json()["error"]["details"]
+
+    def test_keep_own_phone(self, auth_client, user):
+        response = auth_client.patch(ME_URL, {"phone": user.phone}, format="json")
+
+        assert response.status_code == 200
+
+    def test_phone_cannot_be_emptied(self, auth_client, user):
+        response = auth_client.patch(ME_URL, {"phone": ""}, format="json")
+
+        assert response.status_code == 400
+        assert "phone" in response.json()["error"]["details"]
 
     def test_cannot_change_username(self, auth_client, user):
         auth_client.patch(ME_URL, {"username": "hacker"}, format="json")

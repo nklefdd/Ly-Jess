@@ -7,12 +7,15 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.views import TokenObtainPairView
 
 from core.permissions import IsAdmin
 
 from .models import User
 from .serializers import (
     AdminUserSerializer,
+    ChangePasswordSerializer,
+    LoginSerializer,
     LogoutSerializer,
     RegisterSerializer,
     UserSerializer,
@@ -33,6 +36,10 @@ class RegisterView(APIView):
         return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
 
 
+class LoginView(TokenObtainPairView):
+    serializer_class = LoginSerializer
+
+
 class LogoutView(APIView):
     """Додає refresh-токен до чорного списку, після чого його не можна використати."""
 
@@ -45,6 +52,17 @@ class LogoutView(APIView):
             RefreshToken(serializer.validated_data["refresh"]).blacklist()
         except TokenError:
             raise ValidationError({"refresh": ["Токен недійсний або вже використаний."]})
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ChangePasswordView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        serializer = ChangePasswordSerializer(data=request.data, context={"user": request.user})
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        logger.info("Користувач id=%s змінив пароль", request.user.pk)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
