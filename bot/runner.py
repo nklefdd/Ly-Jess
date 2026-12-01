@@ -14,6 +14,11 @@ NOT_LINKED = (
 )
 
 
+def account_name(user):
+    """Як показати акаунт у повідомленнях бота: ім'я або телефон."""
+    return user.get_full_name() or user.phone or user.username
+
+
 class LyJessBot(discord.Client):
     def __init__(self):
         super().__init__(intents=discord.Intents.default())
@@ -37,7 +42,7 @@ def register_commands(tree):
             await interaction.response.send_message(str(exc), ephemeral=True)
             return
         await interaction.response.send_message(
-            f"Готово! Discord прив'язано до акаунта **{user.username}**. "
+            f"Готово! Discord прив'язано до акаунта **{account_name(user)}**. "
             "Сюди приходитимуть сповіщення про ваші замовлення.",
             ephemeral=True,
         )
@@ -49,7 +54,7 @@ def register_commands(tree):
             await interaction.response.send_message(NOT_LINKED, ephemeral=True)
             return
         await interaction.response.send_message(
-            f"Акаунт: **{user.username}** ({user.email})", ephemeral=True
+            f"Акаунт: **{account_name(user)}**", ephemeral=True
         )
 
     @tree.command(name="unlink", description="Відв'язати Discord від акаунта Ly-Jess")

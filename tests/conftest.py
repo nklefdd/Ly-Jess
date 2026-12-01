@@ -15,14 +15,16 @@ def api_client():
 @pytest.fixture
 def user(db):
     return User.objects.create_user(
-        username="olena", email="olena@example.com", password=PASSWORD
+        username="olena", email="olena@example.com", phone="+380500000001",
+        password=PASSWORD,
     )
 
 
 @pytest.fixture
 def admin(db):
     return User.objects.create_user(
-        username="admin", email="admin@example.com", password=PASSWORD, is_staff=True
+        username="admin", email="admin@example.com", phone="+380500000002",
+        password=PASSWORD, is_staff=True,
     )
 
 
