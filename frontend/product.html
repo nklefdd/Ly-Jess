@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/purchase.css?v=1">
 </head>
 <body class="page-shop">
   <header class="site-header is-solid" data-header>
@@ -150,10 +151,7 @@
           <h1 class="item-name" data-name></h1>
           <p class="item-size" data-size></p>
           <p class="item-price" data-price></p>
-          <button class="btn btn-orange" type="button" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-            <span data-i18n="cart_soon">Кошик скоро</span>
-          </button>
+          <div data-product-purchase></div>
           <p class="item-desc" data-desc></p>
         </div>
       </article>
@@ -222,9 +220,10 @@
     </div>
   </footer>
   <script src="js/api.js?v=8"></script>
-  <script src="js/i18n-en.js?v=15"></script>
+  <script src="js/i18n-en.js?v=16"></script>
   <script src="js/layout.js?v=9"></script>
+  <script src="js/purchase.js?v=1"></script>
   <script src="js/shop.js?v=1"></script>
-  <script src="js/product.js?v=1"></script>
+  <script src="js/product.js?v=2"></script>
 </body>
 </html>

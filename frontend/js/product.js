@@ -43,6 +43,7 @@ function render() {
     )
     .join("");
   showPhoto(Math.min(current, Math.max(list.length - 1, 0)));
+  document.querySelector("[data-product-purchase]").replaceChildren(purchase.actions(product));
   item.hidden = false;
 }
 

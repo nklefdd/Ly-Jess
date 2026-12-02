@@ -1,5 +1,15 @@
 // Англійські переклади. Українські тексти беруться прямо з HTML.
 const EN = {
+  "purchase_checkout": "Checkout",
+  "purchase_name": "Full name",
+  "purchase_phone": "Phone number",
+  "purchase_delivery": "Delivery method",
+  "purchase_pickup": "Pickup",
+  "purchase_post": "Nova Poshta",
+  "purchase_city": "City",
+  "purchase_branch": "Nova Poshta branch",
+  "purchase_comment": "Comment",
+  "purchase_submit": "Place order",
   "stub_title": "The shop is opening soon",
   "stub_text": "We are working on the full online shop. Stay tuned for updates!",
   "nav_home": "Home",
