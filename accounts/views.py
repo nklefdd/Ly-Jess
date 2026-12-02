@@ -41,7 +41,6 @@ class LoginView(TokenObtainPairView):
 
 
 class LogoutView(APIView):
-    """Додає refresh-токен до чорного списку, після чого його не можна використати."""
 
     permission_classes = [IsAuthenticated]
 

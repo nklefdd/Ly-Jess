@@ -8,6 +8,11 @@ from django.core.management.base import CommandError
 from catalog.models import Category, Product
 
 
+@pytest.fixture(autouse=True)
+def local_photos(settings):
+    settings.IMAGE_BASE_URL = ""
+
+
 @pytest.fixture
 def dogs(db):
     return Category.objects.create(name="Собаки", slug="dogs")
@@ -64,7 +69,6 @@ def names(response):
     return [item["name"] for item in response.json()["results"]]
 
 
-# ---------- Категорії ----------
 def test_categories_are_public_and_count_active_products(api_client, catalog):
     response = api_client.get("/api/categories")
 
@@ -115,7 +119,6 @@ def test_empty_category_is_deleted(admin_client, db):
     assert not Category.objects.filter(pk=category.pk).exists()
 
 
-# ---------- Список товарів ----------
 def test_product_list_is_public_and_paginated(api_client, catalog):
     response = api_client.get("/api/products")
 
@@ -144,6 +147,51 @@ def test_product_contains_cover_image(api_client, catalog):
     assert body["image"] == "img/products/dogs-01.jpg"
     assert body["category"] == "dogs"
     assert body["category_name"] == "Собаки"
+
+
+def test_photos_get_cloud_url_when_base_is_set(api_client, catalog, settings):
+    settings.IMAGE_BASE_URL = "https://pub-test.r2.dev/"
+
+    body = api_client.get(f"/api/products/{catalog[0].pk}").json()
+
+    assert body["image"] == "https://pub-test.r2.dev/img/products/dogs-01.jpg"
+    assert body["images"] == ["https://pub-test.r2.dev/img/products/dogs-01.jpg"]
+
+
+def test_cloud_url_is_used_in_product_list(api_client, catalog, settings):
+    settings.IMAGE_BASE_URL = "https://pub-test.r2.dev"
+
+    results = api_client.get("/api/products?search=royal").json()["results"]
+
+    assert results[0]["image"] == "https://pub-test.r2.dev/img/products/dogs-01.jpg"
+
+
+def test_absolute_photo_url_is_not_changed(admin_client, dogs, settings):
+    settings.IMAGE_BASE_URL = "https://pub-test.r2.dev"
+    payload = product_payload(images=["https://example.com/photo.jpg"])
+
+    response = admin_client.post("/api/products", payload, format="json")
+
+    assert response.status_code == 201
+    assert response.json()["image"] == "https://example.com/photo.jpg"
+    assert Product.objects.get(sku="dogs-99").images == ["https://example.com/photo.jpg"]
+
+
+def test_product_without_photos_has_no_image_with_cloud_base(api_client, catalog, settings):
+    settings.IMAGE_BASE_URL = "https://pub-test.r2.dev"
+
+    body = api_client.get(f"/api/products/{catalog[1].pk}").json()
+
+    assert body["image"] is None
+    assert body["images"] == []
+
+
+def test_photos_stay_relative_without_base(api_client, catalog, settings):
+    settings.IMAGE_BASE_URL = ""
+
+    body = api_client.get(f"/api/products/{catalog[0].pk}").json()
+
+    assert body["image"] == "img/products/dogs-01.jpg"
 
 
 def test_filter_by_category(api_client, catalog):
@@ -237,7 +285,6 @@ def test_page_out_of_range_returns_404(api_client, catalog):
     assert response.status_code == 404
 
 
-# ---------- Один товар ----------
 def test_product_detail(api_client, catalog):
     response = api_client.get(f"/api/products/{catalog[0].pk}")
 
@@ -258,7 +305,6 @@ def test_missing_product_returns_404(api_client, db):
     assert response.json()["error"]["status"] == 404
 
 
-# ---------- Керування товарами ----------
 def test_admin_creates_product(admin_client, dogs):
     response = admin_client.post("/api/products", product_payload(), format="json")
 
@@ -348,7 +394,6 @@ def test_user_cannot_delete_product(auth_client, catalog):
     assert response.status_code == 403
 
 
-# ---------- Команда seed_products ----------
 @pytest.fixture
 def products_file(tmp_path):
     data = {

@@ -4,7 +4,6 @@ from rest_framework.views import APIView
 
 
 class HealthView(APIView):
-    """Перевірка, що API запущене та відповідає."""
 
     permission_classes = [AllowAny]
     authentication_classes = []

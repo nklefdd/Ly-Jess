@@ -10,7 +10,6 @@ from .models import User
 
 
 def normalize_phone(value):
-    """Приводить номер до формату +380XXXXXXXXX: 050 123 45 67 -> +380501234567."""
     digits = re.sub(r"\D", "", value or "")
     if len(digits) == 10 and digits.startswith("0"):
         digits = "38" + digits
@@ -20,7 +19,6 @@ def normalize_phone(value):
 
 
 def make_username(phone):
-    """Технічне ім'я користувача з телефону: +380501234567 -> user380501234567."""
     base = "user" + re.sub(r"\D", "", phone)
     username, number = base, 1
     while User.objects.filter(username__iexact=username).exists():
@@ -38,7 +36,6 @@ def check_phone_free(phone, instance=None):
 
 
 def clean_email(value, instance=None):
-    """Email необов'язковий; якщо вказаний - унікальний без урахування регістру."""
     value = (value or "").strip().lower()
     if not value:
         return None
@@ -122,7 +119,6 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 
 class LoginSerializer(TokenObtainPairSerializer):
-    """Вхід за телефоном і паролем. Старий вхід за username чи email теж працює."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -145,7 +141,6 @@ class LoginSerializer(TokenObtainPairSerializer):
             if not phone and not email:
                 raise serializers.ValidationError({"phone": ["Вкажіть номер телефону."]})
             user = self.find_user(phone, email)
-            # Якщо користувача не знайдено, автентифікація просто не пройде (401).
             attrs[self.username_field] = user.username if user else (phone or email)
         return super().validate(attrs)
 
@@ -187,7 +182,6 @@ class LogoutSerializer(serializers.Serializer):
 
 
 class AdminUserSerializer(serializers.ModelSerializer):
-    """Дані користувача для адміністратора: можна змінити роль та активність."""
 
     role = serializers.ChoiceField(choices=["user", "admin"], required=False)
 

@@ -10,7 +10,6 @@ let currentUser = null;
 
 if (!tokens.access) window.location.replace("login.html");
 
-// ---------- Вкладки ----------
 
 function showTab(name, { updateHash = true } = {}) {
   if (!TAB_NAMES.includes(name)) name = "orders";
@@ -18,7 +17,6 @@ function showTab(name, { updateHash = true } = {}) {
     const active = tab.dataset.tab === name;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
-    // На телефоні вкладки гортаються вбік: підкручуємо до активної.
     if (active) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
   panels.forEach((panel) => {
@@ -34,7 +32,6 @@ tabs.forEach((tab) => {
 window.addEventListener("hashchange", () => showTab(location.hash.slice(1), { updateHash: false }));
 showTab(location.hash.slice(1), { updateHash: false });
 
-// ---------- Дані користувача ----------
 
 function renderUser() {
   if (!currentUser) return;
@@ -76,7 +73,6 @@ profileForm.addEventListener("submit", async (event) => {
   }
 });
 
-// ---------- Зміна пароля ----------
 
 passwordForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -91,7 +87,6 @@ passwordForm.addEventListener("submit", async (event) => {
   }
 });
 
-// ---------- Вихід ----------
 
 document.getElementById("logout").addEventListener("click", async () => {
   try {

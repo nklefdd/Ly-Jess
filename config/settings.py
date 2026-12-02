@@ -127,3 +127,5 @@ LOGGING = {
 
 DISCORD_BOT_TOKEN = config("DISCORD_BOT_TOKEN", default="")
 DISCORD_INVITE_URL = config("DISCORD_INVITE_URL", default="")
+
+IMAGE_BASE_URL = config("IMAGE_BASE_URL", default="")

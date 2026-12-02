@@ -14,7 +14,6 @@ class DiscordError(Exception):
 
 
 class DiscordClient:
-    """Надсилає особисті повідомлення через Discord REST API."""
 
     def __init__(self, token=None):
         self.token = token or settings.DISCORD_BOT_TOKEN

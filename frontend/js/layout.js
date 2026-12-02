@@ -1,9 +1,7 @@
 const header = document.querySelector("[data-header]");
 const LANG_KEY = "lyjess-lang";
 
-// ---------- Хедер ----------
 
-// На головній хедер прозорий над банером і стає білим після прокрутки.
 function updateHeader() {
   header.classList.toggle("is-scrolled", window.scrollY > 40);
 }
@@ -13,7 +11,6 @@ if (!header.classList.contains("is-solid")) {
   window.addEventListener("scroll", updateHeader, { passive: true });
 }
 
-// ---------- Бокові панелі: меню, обране, кошик ----------
 
 let openPanel = null;
 
@@ -46,7 +43,6 @@ document.querySelectorAll(".drawer-nav a").forEach((link) => {
   link.addEventListener("click", () => setPanel(null));
 });
 
-// Гість бачить у панелях пропозицію увійти, користувач - порожній стан.
 document.querySelectorAll("[data-guest]").forEach((el) => {
   el.hidden = Boolean(tokens.access);
 });
@@ -63,7 +59,6 @@ if (tokens.access) {
   });
 }
 
-// ---------- Мова ----------
 
 function getLang() {
   try {
@@ -73,7 +68,6 @@ function getLang() {
   }
 }
 
-// Повертає текст поточною мовою: t("Привіт", "Hello").
 function t(uk, en) {
   return getLang() === "en" ? en : uk;
 }
@@ -141,7 +135,6 @@ document.querySelectorAll("[data-lang]").forEach((menu) => {
       try {
         localStorage.setItem(LANG_KEY, lang);
       } catch {
-        // Без localStorage мова просто не запам'ятається між сторінками.
       }
       applyLang(lang);
       closeLangMenus();
@@ -157,9 +150,7 @@ document.addEventListener("keydown", (event) => {
   setPanel(null);
 });
 
-// ---------- Карта у футері ----------
 
-// Карта Google вантажиться лише після натискання, щоб сторінка відкривалася швидше.
 const mapBox = document.querySelector("[data-map]");
 if (mapBox) {
   mapBox.querySelector("[data-map-show]").addEventListener("click", () => {
@@ -172,9 +163,7 @@ if (mapBox) {
   });
 }
 
-// ---------- Графік роботи ----------
 
-// Підсвічуємо сьогоднішній день.
 const todayIndex = (new Date().getDay() + 6) % 7;
 document.querySelectorAll(`[data-day="${todayIndex}"]`).forEach((row) => row.classList.add("is-today"));
 

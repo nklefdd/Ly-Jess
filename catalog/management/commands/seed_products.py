@@ -17,7 +17,6 @@ ANIMAL_BY_CATEGORY = {
 
 
 def stock_for(number):
-    """Детермінований залишок, кожен 13-й товар - немає в наявності."""
     return 0 if number % 13 == 0 else 5 + (number * 7) % 30
 
 

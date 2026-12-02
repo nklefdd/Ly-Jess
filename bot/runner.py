@@ -15,7 +15,6 @@ NOT_LINKED = (
 
 
 def account_name(user):
-    """Як показати акаунт у повідомленнях бота: ім'я або телефон."""
     return user.get_full_name() or user.phone or user.username
 
 

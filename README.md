@@ -44,6 +44,26 @@ API працює за адресою `http://127.0.0.1:8000/api`. Команда
 
 Відкрий `http://127.0.0.1:5500/index.html`. Якщо каталог повертає помилку `no such table`, перевір, що `migrate` виконано саме в копії репозиторію, з якої запущено Django. Кожна копія має свою SQLite-базу.
 
+## Фото товарів (Cloudflare R2)
+
+Фото товарів не зберігаються в Git. Вони лежать у публічному бакеті Cloudflare R2, а API віддає повні посилання на них, якщо в `.env` задано `IMAGE_BASE_URL`:
+
+```
+IMAGE_BASE_URL=https://pub-xxxx.r2.dev
+```
+
+Якщо змінна порожня, API повертає відносні шляхи `img/products/...`, і фото беруться з локальної папки `frontend/img/products/`.
+
+Заливка фото в бакет (потрібні ключі `R2_*` у `.env`):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install boto3
+.\.venv\Scripts\python.exe tools/upload_images.py --dry-run
+.\.venv\Scripts\python.exe tools/upload_images.py
+```
+
+Скрипт пропускає файли, які вже є в бакеті, тому його можна запускати повторно.
+
 ## Discord-бот
 
 Задай `DISCORD_BOT_TOKEN` і `DISCORD_INVITE_URL` у локальному `.env` та запусти бота в окремому терміналі:

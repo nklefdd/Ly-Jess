@@ -1,17 +1,3 @@
-"""Download product photos for data/products.json.
-
-Usage (from the project root):
-    pip install ddgs
-    python tools/fetch_images.py
-
-For every product the script saves up to MAX_PHOTOS different photos to
-frontend/img/products/ and fills two fields:
-    "images" - list of all photos, the first one is the cover
-    "image"  - the cover photo (same as images[0])
-
-Products that already have photos are skipped, so the script can be re-run
-after an interruption.
-"""
 import hashlib
 import json
 import time
@@ -54,12 +40,11 @@ def search(ddgs, query):
 
 
 def collect_photos(ddgs, product, seen, limit):
-    """Return up to `limit` (content, ext) photos not in `seen`, cover first."""
     name = product["name"]
     queries = [
-        f"{name} {product['size']}",        # cover: front of the package
-        f"{name} склад упаковка",           # back of the package
-        f"{name} {product['brand']}",       # other angles
+        f"{name} {product['size']}",
+        f"{name} склад упаковка",
+        f"{name} {product['brand']}",
     ]
     photos = []
     for query in queries:
@@ -98,7 +83,6 @@ def main():
             stem = f"{cat}-{counters[cat]:02d}"
             print(f"{stem}: {product['name']} {product['size']}")
 
-            # Keep a cover downloaded earlier and only add extra photos.
             paths, seen = [], set()
             cover = product.get("image")
             if cover and (ROOT / "frontend" / cover).is_file():

@@ -1,3 +1,4 @@
+from django.conf import settings
 from rest_framework import serializers
 
 from .models import Category, Product
@@ -9,6 +10,13 @@ class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
         fields = ["id", "name", "slug", "products_count"]
+
+
+def photo_url(path):
+    base = settings.IMAGE_BASE_URL
+    if not path or not base or path.startswith(("http://", "https://")):
+        return path
+    return f"{base.rstrip('/')}/{path.lstrip('/')}"
 
 
 class ProductSerializer(serializers.ModelSerializer):
@@ -27,3 +35,9 @@ class ProductSerializer(serializers.ModelSerializer):
             "is_active", "updated_at",
         ]
         read_only_fields = ["updated_at"]
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        data["image"] = photo_url(data["image"])
+        data["images"] = [photo_url(path) for path in data["images"]]
+        return data

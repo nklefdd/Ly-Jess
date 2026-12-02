@@ -1,4 +1,3 @@
-// Англійські переклади. Українські тексти беруться прямо з HTML.
 const EN = {
   "home_categories": "Categories",
   "home_products": "Featured products",

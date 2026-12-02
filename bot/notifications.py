@@ -7,11 +7,6 @@ logger = logging.getLogger(__name__)
 
 
 def notify_user(user, text):
-    """Надсилає користувачу повідомлення в Discord, якщо акаунт прив'язаний.
-
-    Помилка Discord не повинна ламати основну дію (наприклад, зміну статусу
-    замовлення), тому вона лише логується.
-    """
     account = DiscordAccount.objects.filter(user=user, discord_id__isnull=False).first()
     if account is None:
         return False
