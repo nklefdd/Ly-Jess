@@ -1,5 +1,13 @@
 // Англійські переклади. Українські тексти беруться прямо з HTML.
 const EN = {
+  "home_categories": "Categories",
+  "home_products": "Featured products",
+  "home_all_products": "All products",
+  "home_about_text": "Ly-Jess is a pet shop in Chaiky. We stock food, treats, and accessories for your pets.",
+  "home_visit": "Find us",
+  "home_shop_cta": "Browse the catalog",
+  "home_animals_cta": "Visit our shop",
+  "home_food_cta": "Browse treats",
   "purchase_checkout": "Checkout",
   "purchase_name": "Full name",
   "purchase_phone": "Phone number",
@@ -10,8 +18,6 @@ const EN = {
   "purchase_branch": "Nova Poshta branch",
   "purchase_comment": "Comment",
   "purchase_submit": "Place order",
-  "stub_title": "The shop is opening soon",
-  "stub_text": "We are working on the full online shop. Stay tuned for updates!",
   "nav_home": "Home",
   "nav_products": "Products",
   "nav_about": "About us",

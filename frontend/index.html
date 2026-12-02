@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=24">
   <link rel="stylesheet" href="css/purchase.css?v=1">
 </head>
 <body class="page-home">
@@ -141,18 +141,21 @@
         <div class="slide-text">
           <h2 data-i18n="s1_t">Усе для ваших улюбленців</h2>
           <p data-i18n="s1_d">Корми, амуніція та маленькі улюбленці</p>
+          <a href="catalog.html" class="btn btn-white" data-i18n="home_shop_cta">Перейти до каталогу</a>
         </div>
       </div>
-      <div class="slide" data-photo="img/slide-2.jpg" data-slide>
+      <div class="slide" data-photo="img/slide-2.jpg" data-slide inert>
         <div class="slide-text">
           <h2 data-i18n="s2_t">Хом'ячки, кролики й папуги</h2>
           <p data-i18n="s2_d">Приходьте познайомитися з нашими малюками</p>
+          <a href="about.html#visit" class="btn btn-white" data-i18n="home_animals_cta">Завітати в магазин</a>
         </div>
       </div>
-      <div class="slide" data-photo="img/slide-3.jpg" data-slide>
+      <div class="slide" data-photo="img/slide-3.jpg" data-slide inert>
         <div class="slide-text">
           <h2 data-i18n="s3_t">Корми та смаколики</h2>
           <p data-i18n="s3_d">Для собак, котів, птахів і гризунів</p>
+          <a href="catalog.html?cat=treats" class="btn btn-white" data-i18n="home_food_cta">Переглянути ласощі</a>
         </div>
       </div>
       <button class="hero-arrow hero-prev" type="button" data-prev aria-label="Попередній слайд"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -165,11 +168,26 @@
       </div>
     </section>
 
-    <section class="stub" id="info">
-      <div class="stub-content">
-        <svg class="stub-paw" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.3c1-.4 1.7-.8 2.5-.8s1.5.4 2.5.8A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/></svg>
-        <h2 data-i18n="stub_title">Сайт скоро запрацює</h2>
-        <p data-i18n="stub_text">Ми працюємо над повною версією магазину. Слідкуйте за оновленнями!</p>
+    <section class="wrap home-section" id="info" aria-labelledby="home-categories-title">
+      <h2 id="home-categories-title" data-i18n="home_categories">Категорії</h2>
+      <p data-home-category-status role="status"></p>
+      <div class="home-categories" data-home-categories></div>
+    </section>
+
+    <section class="wrap home-section" aria-labelledby="home-products-title">
+      <div class="home-section-heading">
+        <h2 id="home-products-title" data-i18n="home_products">Рекомендовані товари</h2>
+        <a href="catalog.html" class="btn btn-orange" data-i18n="home_all_products">Усі товари</a>
+      </div>
+      <p data-home-product-status role="status"></p>
+      <div class="home-products" data-home-products></div>
+    </section>
+
+    <section class="wrap home-section" aria-labelledby="home-about-title">
+      <div class="home-about">
+        <h2 id="home-about-title" data-i18n="nav_about">Про нас</h2>
+        <p data-i18n="home_about_text">Ly-Jess — зоомагазин у Чайках. У нас є корми, ласощі й аксесуари для ваших улюбленців.</p>
+        <a href="about.html" class="btn btn-orange" data-i18n="home_visit">Як нас знайти</a>
       </div>
     </section>
   </main>
@@ -236,9 +254,10 @@
   </footer>
 
   <script src="js/api.js?v=8"></script>
-  <script src="js/i18n-en.js?v=16"></script>
+  <script src="js/i18n-en.js?v=17"></script>
   <script src="js/layout.js?v=9"></script>
   <script src="js/purchase.js?v=1"></script>
-  <script src="js/home.js?v=8"></script>
+  <script src="js/shop.js?v=2"></script>
+  <script src="js/home.js?v=9"></script>
 </body>
 </html>

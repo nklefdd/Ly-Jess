@@ -65,3 +65,23 @@ function escapeHtml(text) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[ch]);
 }
+
+function cardHtml(p) {
+  return `<a class="shop-card" href="product.html?id=${p.id}">
+    <div class="shop-card-img">${photoHtml(p.image, p.category, p.name)}</div>
+    <span class="shop-card-brand">${escapeHtml(p.brand)}</span>
+    <h3>${escapeHtml(p.name)}</h3>
+    <span class="shop-card-size">${escapeHtml(p.size)}</span>
+    <strong class="shop-card-price">${formatPrice(p.price)}</strong>
+  </a>`;
+}
+
+function renderShopCards(container, products) {
+  container.innerHTML = products.map(cardHtml).join("");
+  [...container.children].forEach((card, i) => {
+    const group = document.createElement("div");
+    group.className = "purchase-card";
+    card.replaceWith(group);
+    group.append(card, purchase.actions(products[i]));
+  });
+}
