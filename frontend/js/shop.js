@@ -1,4 +1,3 @@
-// Спільне для каталогу і сторінки товару. Дані беруться з API бекенду.
 
 const CATEGORY_EN = {
   dogs: "Dogs",
@@ -43,7 +42,6 @@ function iconSvg(slug) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="stroke">${CATEGORY_ICONS[slug] || ""}</svg>`;
 }
 
-// Фото товару; якщо фото немає або воно не завантажилось - іконка категорії.
 function photoHtml(src, slug, alt, lazy = true) {
   if (!src) return `<span class="photo-fallback">${iconSvg(slug)}</span>`;
   return `<img src="${src}" alt="${escapeHtml(alt)}"${lazy ? ' loading="lazy"' : ""} data-fallback="${slug}">`;

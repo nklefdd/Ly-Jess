@@ -39,7 +39,6 @@ dots.forEach((dot) => {
   });
 });
 
-// Фото підставляються, лише якщо файл існує. Інакше лишається фірмовий фон.
 document.querySelectorAll("[data-photo]").forEach((element) => {
   const img = new Image();
   img.onload = () => {
@@ -53,7 +52,6 @@ slider.addEventListener("focusin", restartAutoplay);
 slider.addEventListener("focusout", () => requestAnimationFrame(restartAutoplay));
 restartAutoplay();
 
-// Показуємо графік на сьогодні і чи відкритий магазин зараз.
 const todayRow = document.querySelector(".hours .is-today");
 const todayValue = document.querySelector("[data-today]");
 const openStatus = document.querySelector("[data-open-status] span");

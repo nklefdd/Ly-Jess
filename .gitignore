@@ -18,5 +18,4 @@ db.sqlite3-journal
 htmlcov/
 coverage.xml
 
-# Фото товарів, скачані скриптом tools/fetch_images.py (чужі фото, великий обсяг)
 frontend/img/products/

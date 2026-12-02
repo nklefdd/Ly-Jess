@@ -30,7 +30,6 @@ def create_link_code(user):
 
 
 def link_discord(code, discord_id):
-    """Прив'язує Discord-користувача до акаунта за одноразовим кодом."""
     code = code.strip().upper()
     discord_id = str(discord_id)
     try:

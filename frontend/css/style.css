@@ -99,7 +99,6 @@ svg.stroke {
   margin: 0 auto;
 }
 
-/* ---------- Кнопки ---------- */
 
 .btn {
   display: inline-flex;
@@ -148,7 +147,6 @@ svg.stroke {
   box-shadow: none;
 }
 
-/* ---------- Хедер ---------- */
 
 .site-header {
   position: fixed;
@@ -299,7 +297,6 @@ svg.stroke {
   transform: scaleX(1);
 }
 
-/* ---------- Вибір мови ---------- */
 
 .lang {
   position: relative;
@@ -435,7 +432,6 @@ svg.stroke {
   visibility: visible;
 }
 
-/* ---------- Бокове меню ---------- */
 
 .drawer-overlay {
   position: fixed;
@@ -475,7 +471,6 @@ svg.stroke {
   visibility: visible;
 }
 
-/* ---------- Панелі обраного і кошика ---------- */
 
 .panel-head {
   display: flex;
@@ -693,7 +688,6 @@ svg.stroke {
   background: var(--muted-bg);
 }
 
-/* ---------- Банер-слайдер ---------- */
 
 .hero {
   position: relative;
@@ -874,7 +868,6 @@ svg.stroke {
   }
 }
 
-/* ---------- Адреса і сайт ---------- */
 
 .info {
   display: flex;
@@ -927,7 +920,6 @@ svg.stroke {
   color: var(--orange);
 }
 
-/* ---------- Блоки ---------- */
 
 .block {
   padding: 56px 0;
@@ -1028,7 +1020,6 @@ svg.stroke {
   display: none;
 }
 
-/* ---------- Футер ---------- */
 
 .site-footer {
   margin-top: 40px;
@@ -1294,7 +1285,6 @@ svg.stroke {
   gap: 16px;
 }
 
-/* ---------- Заглушка ---------- */
 
 .home-section {
   margin-block: clamp(42px, 7vw, 82px);
@@ -1394,7 +1384,6 @@ svg.stroke {
   height: 22px;
 }
 
-/* ---------- Каталог і сторінка товару ---------- */
 
 .shop-main {
   min-height: 70vh;
@@ -1704,7 +1693,6 @@ svg.stroke {
   }
 }
 
-/* ---------- Сторінка «Про магазин» ---------- */
 
 .about-main {
   padding: calc(var(--header-h) + 56px) 0 80px;
@@ -1859,7 +1847,6 @@ svg.stroke {
   }
 }
 
-/* ---------- Правові сторінки ---------- */
 
 .legal-main {
   min-height: 70vh;
@@ -2131,7 +2118,6 @@ label.check a {
   }
 }
 
-/* ---------- Особистий кабінет ---------- */
 
 .account-main {
   min-height: 75vh;
@@ -2409,7 +2395,6 @@ label.check a {
   }
 }
 
-/* ---------- Сторінки входу, реєстрації, профілю ---------- */
 
 .auth-main {
   min-height: 70vh;
@@ -2546,7 +2531,6 @@ input:focus {
   border-radius: 10px;
 }
 
-/* ---------- Мобільна версія ---------- */
 
 @media (max-width: 860px) {
   :root {

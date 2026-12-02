@@ -10,7 +10,6 @@ class ConflictError(APIException):
 
 
 def custom_exception_handler(exc, context):
-    """Повертає всі помилки API в єдиному форматі {"error": {...}}."""
     response = exception_handler(exc, context)
     if response is None:
         return None

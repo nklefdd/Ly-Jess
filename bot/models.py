@@ -3,7 +3,6 @@ from django.db import models
 
 
 class DiscordAccount(models.Model):
-    """Зв'язок акаунта магазину з користувачем Discord."""
 
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="discord"

@@ -36,12 +36,9 @@ class Product(models.Model):
     )
     stock = models.PositiveIntegerField(default=0)
     animal = models.CharField(max_length=10, choices=Animal.choices, default=Animal.OTHER)
-    # Шляхи до фото відносно папки frontend, перше фото - титульне.
     images = models.JSONField(default=list, blank=True)
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
-    # Назва, бренд і опис у нижньому регістрі для пошуку: SQLite не вміє
-    # шукати без урахування регістру по кирилиці.
     search_text = models.TextField(blank=True, editable=False)
 
     class Meta:

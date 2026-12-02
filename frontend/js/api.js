@@ -50,7 +50,6 @@ async function refreshAccess() {
   return true;
 }
 
-// Виконує запит до API. Якщо access-токен прострочений, оновлює його і повторює запит.
 async function api(path, { method = "GET", body, auth = true } = {}) {
   const send = () => {
     const headers = { "Content-Type": "application/json" };
