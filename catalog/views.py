@@ -1,6 +1,7 @@
 from decimal import Decimal, InvalidOperation
 
 from django.db.models import Count, Q
+from django.db.models.deletion import ProtectedError
 from rest_framework import viewsets
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
@@ -61,6 +62,12 @@ class ProductViewSet(viewsets.ModelViewSet):
         if self.action == "list":
             queryset = self.filter_list(queryset, self.request.query_params)
         return queryset
+
+    def perform_destroy(self, instance):
+        try:
+            instance.delete()
+        except ProtectedError as exc:
+            raise ConflictError("Товар є в замовленні. Його можна деактивувати.") from exc
 
     def filter_list(self, queryset, params):
         if params.get("category"):

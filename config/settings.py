@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "core",
     "accounts",
     "bot",
+    "orders",
     "catalog",
     "cart",
     "favorites",
