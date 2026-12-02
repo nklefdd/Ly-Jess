@@ -7,7 +7,7 @@ registerForm.addEventListener("submit", async (event) => {
     await api("/auth/register", { method: "POST", body, auth: false });
     const data = await api("/auth/login", {
       method: "POST",
-      body: { username: body.username, password: body.password },
+      body: { phone: body.phone, password: body.password },
       auth: false,
     });
     tokens.save(data);
