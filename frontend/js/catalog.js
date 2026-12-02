@@ -46,6 +46,12 @@ function renderCount() {
 
 function renderGrid() {
   grid.innerHTML = products.map(cardHtml).join("");
+  [...grid.children].forEach((card, i) => {
+    const group = document.createElement("div");
+    group.className = "purchase-card";
+    card.replaceWith(group);
+    group.append(card, purchase.actions(products[i]));
+  });
   empty.hidden = products.length > 0;
   moreButton.hidden = products.length >= total;
   renderCount();
