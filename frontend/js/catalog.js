@@ -16,16 +16,6 @@ let products = [];
 let requestId = 0;
 search.value = params.get("q") || "";
 
-function cardHtml(p) {
-  return `<a class="shop-card" href="product.html?id=${p.id}">
-    <div class="shop-card-img">${photoHtml(p.image, p.category, p.name)}</div>
-    <span class="shop-card-brand">${escapeHtml(p.brand)}</span>
-    <h3>${escapeHtml(p.name)}</h3>
-    <span class="shop-card-size">${escapeHtml(p.size)}</span>
-    <strong class="shop-card-price">${formatPrice(p.price)}</strong>
-  </a>`;
-}
-
 function renderChips() {
   const all = categories.reduce((sum, c) => sum + c.products_count, 0);
   const items = [{ slug: "all", label: t("Усі", "All"), count: all }].concat(
@@ -45,13 +35,7 @@ function renderCount() {
 }
 
 function renderGrid() {
-  grid.innerHTML = products.map(cardHtml).join("");
-  [...grid.children].forEach((card, i) => {
-    const group = document.createElement("div");
-    group.className = "purchase-card";
-    card.replaceWith(group);
-    group.append(card, purchase.actions(products[i]));
-  });
+  renderShopCards(grid, products);
   empty.hidden = products.length > 0;
   moreButton.hidden = products.length >= total;
   renderCount();
