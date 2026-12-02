@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "bot",
     "catalog",
     "cart",
+    "favorites",
 ]
 
 MIDDLEWARE = [
