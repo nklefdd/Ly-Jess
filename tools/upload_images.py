@@ -52,7 +52,7 @@ def upload(client, bucket, path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description="Upload catalog photos to Cloudflare R2")
     parser.add_argument("--dry-run", action="store_true", help="only show the plan")
     parser.add_argument("--force", action="store_true", help="re-upload existing files")
     parser.add_argument("--workers", type=int, default=8)
