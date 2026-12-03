@@ -35,7 +35,7 @@ function categoryName(category) {
 }
 
 function formatPrice(price) {
-  return `${Number(price).toLocaleString("uk-UA")} ₴`;
+  return `${Number(price).toLocaleString(getLocale())} ₴`;
 }
 
 function iconSvg(slug) {
@@ -43,8 +43,14 @@ function iconSvg(slug) {
 }
 
 function photoHtml(src, slug, alt, lazy = true) {
-  if (!src) return `<span class="photo-fallback">${iconSvg(slug)}</span>`;
-  return `<img src="${src}" alt="${escapeHtml(alt)}"${lazy ? ' loading="lazy"' : ""} data-fallback="${slug}">`;
+  try {
+    const address = src && new URL(src, document.baseURI);
+    if (address && (address.protocol === "https:" || address.protocol === "http:")) {
+      const loading = lazy ? ' loading="lazy"' : "";
+      return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}"${loading} data-fallback="${escapeHtml(slug)}">`;
+    }
+  } catch {}
+  return `<span class="photo-fallback">${iconSvg(slug)}</span>`;
 }
 
 document.addEventListener(
