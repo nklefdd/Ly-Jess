@@ -232,6 +232,18 @@ def test_invalid_price_filter_returns_400(api_client, catalog):
     assert "min_price" in response.json()["error"]["details"]
 
 
+@pytest.mark.parametrize("field,value", [
+    ("min_price", "NaN"),
+    ("max_price", "Infinity"),
+    ("max_price", "-Infinity"),
+])
+def test_nonfinite_price_filter_returns_400(api_client, catalog, field, value):
+    response = api_client.get("/api/products", {field: value})
+
+    assert response.status_code == 400
+    assert field in response.json()["error"]["details"]
+
+
 def test_negative_price_filter_returns_400(api_client, catalog):
     response = api_client.get("/api/products", {"max_price": "-5"})
 
@@ -459,3 +471,21 @@ def test_seed_with_unknown_category_fails_without_changes(db, tmp_path):
         call_command("seed_products", file=str(path))
 
     assert not Category.objects.exists()
+
+
+def test_seed_explicit_stock_preserves_existing_inventory_unless_reset(db, products_file):
+    data = json.loads(products_file.read_text(encoding="utf-8"))
+    data["products"][0].update(sku="demo-dog", stock=112)
+    products_file.write_text(json.dumps(data), encoding="utf-8")
+    call_command("seed_products", file=str(products_file))
+
+    product = Product.objects.get(sku="demo-dog")
+    assert product.stock == 112
+    Product.objects.filter(pk=product.pk).update(stock=49)
+    call_command("seed_products", file=str(products_file))
+    product.refresh_from_db()
+    assert product.stock == 49
+
+    call_command("seed_products", file=str(products_file), reset_stock=True)
+    product.refresh_from_db()
+    assert product.stock == 112

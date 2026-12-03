@@ -29,6 +29,8 @@ def parse_price(params, name):
         price = Decimal(value)
     except InvalidOperation:
         raise ValidationError({name: ["Має бути числом."]})
+    if not price.is_finite():
+        raise ValidationError({name: ["Введіть скінченне число."]})
     if price < 0:
         raise ValidationError({name: ["Не може бути від'ємною."]})
     return price

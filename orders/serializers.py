@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from accounts.serializers import normalize_phone
+from catalog.serializers import photo_url
 
 from .models import Order, OrderItem
 
@@ -28,9 +29,15 @@ class CheckoutSerializer(serializers.ModelSerializer):
 
 
 class OrderItemSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+    size = serializers.CharField(source="product.size", read_only=True)
+
     class Meta:
         model = OrderItem
-        fields = ["product", "name", "price", "quantity"]
+        fields = ["product", "name", "price", "quantity", "image", "size"]
+
+    def get_image(self, item):
+        return photo_url(item.product.image)
 
 
 class OrderSerializer(serializers.ModelSerializer):

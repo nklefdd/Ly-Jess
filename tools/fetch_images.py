@@ -1,6 +1,8 @@
+from collections import Counter
 import hashlib
 import json
 import time
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 
 import requests
@@ -64,48 +66,68 @@ def collect_photos(ddgs, product, seen, limit):
 
 
 def save(data):
-    DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=DATA.parent, delete=False) as output:
+        json.dump(data, output, ensure_ascii=False, indent=2)
+        output.write("\n")
+        temporary = Path(output.name)
+    temporary.replace(DATA)
+
+
+def gallery(product):
+    photos = product.get("images") or ([product["image"]] if product.get("image") else [])
+    return list(dict.fromkeys(photos))
 
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     IMG_DIR.mkdir(parents=True, exist_ok=True)
-    counters = {}
-    ok = failed = 0
+    counters = Counter()
+    products = {}
+    for product in data["products"]:
+        cat = product["category"]
+        counters[cat] += 1
+        sku = product.get("sku") or f"{cat}-{counters[cat]:02d}"
+        products[sku] = product
 
+    inherited = downloaded = incomplete = 0
     with DDGS() as ddgs:
-        for product in data["products"]:
-            cat = product["category"]
-            counters[cat] = counters.get(cat, 0) + 1
-            if product.get("images"):
+        for sku, product in products.items():
+            paths = gallery(product)
+            if len(paths) >= 3:
                 continue
 
-            stem = f"{cat}-{counters[cat]:02d}"
-            print(f"{stem}: {product['name']} {product['size']}")
+            source_sku = product.get("photo_source_sku")
+            if source_sku in products:
+                inherited_paths = gallery(products[source_sku])
+                if inherited_paths:
+                    paths = list(dict.fromkeys([*paths, *inherited_paths]))[:MAX_PHOTOS]
+                    inherited += 1
 
-            paths, seen = [], set()
-            cover = product.get("image")
-            if cover and (ROOT / "frontend" / cover).is_file():
-                paths.append(cover)
-                seen.add(hashlib.md5((ROOT / "frontend" / cover).read_bytes()).hexdigest())
+            if len(paths) < 3:
+                print(f"{sku}: {product['name']} {product['size']}", flush=True)
+                seen = set()
+                for path in paths:
+                    local = ROOT / "frontend" / path
+                    if local.is_file():
+                        seen.add(hashlib.md5(local.read_bytes()).hexdigest())
+                photos = collect_photos(ddgs, product, seen, MAX_PHOTOS - len(paths))
+                for n, (content, ext) in enumerate(photos, start=len(paths) + 1):
+                    filename = f"{sku}-{n}{ext}"
+                    (IMG_DIR / filename).write_bytes(content)
+                    paths.append(f"img/products/{filename}")
+                    downloaded += 1
 
-            photos = collect_photos(ddgs, product, seen, MAX_PHOTOS - len(paths))
-            for n, (content, ext) in enumerate(photos, start=len(paths) + 1):
-                filename = f"{stem}-{n}{ext}"
-                (IMG_DIR / filename).write_bytes(content)
-                paths.append(f"img/products/{filename}")
+            if len(paths) < 3:
+                incomplete += 1
+            if paths and paths != gallery(product):
+                product["images"] = paths
+                product["image"] = paths[0]
+                if not source_sku:
+                    save(data)
 
-            if not paths:
-                print("  not found")
-                failed += 1
-                continue
-            product["images"] = paths
-            product["image"] = paths[0]
-            print(f"  {len(paths)} photo(s)")
-            ok += 1
-            save(data)
-
-    print(f"\nDone: {ok} products with photos, {failed} not found.")
+    save(data)
+    print(f"Done: {inherited} galleries reused, {downloaded} files downloaded, "
+          f"{incomplete} products with fewer than 3 photos.")
 
 
 if __name__ == "__main__":

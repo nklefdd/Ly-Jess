@@ -13,8 +13,10 @@ if (!header.classList.contains("is-solid")) {
 
 
 let openPanel = null;
+let panelTrigger = null;
 
 function setPanel(name) {
+  if (name && !openPanel) panelTrigger = document.activeElement;
   if (openPanel) {
     openPanel.classList.remove("is-open");
     openPanel.setAttribute("aria-hidden", "true");
@@ -25,10 +27,14 @@ function setPanel(name) {
 
   openPanel = name ? document.querySelector(`[data-panel="${name}"]`) : null;
   document.body.classList.toggle("drawer-open", Boolean(openPanel));
-  if (!openPanel) return;
+  if (!openPanel) {
+    panelTrigger?.focus({ preventScroll: true });
+    panelTrigger = null;
+    return;
+  }
   openPanel.classList.add("is-open");
   openPanel.setAttribute("aria-hidden", "false");
-  openPanel.querySelector("a, button").focus();
+  openPanel.querySelector("a, button")?.focus({ preventScroll: true });
 }
 
 document.querySelectorAll("[data-panel-open]").forEach((button) => {
@@ -62,14 +68,23 @@ if (tokens.access) {
 
 function getLang() {
   try {
-    return localStorage.getItem(LANG_KEY) || "uk";
+    const lang = localStorage.getItem(LANG_KEY);
+    return ["uk", "en", "zh-CN"].includes(lang) ? lang : "uk";
   } catch {
     return "uk";
   }
 }
 
-function t(uk, en) {
-  return getLang() === "en" ? en : uk;
+const zhLabels = Object.fromEntries(Object.entries(EN).map(([key, text]) => [text, ZH[key]]));
+
+function t(uk, en, zh) {
+  const lang = getLang();
+  if (lang === "zh-CN") return zh ?? ZH_TEXT[en] ?? zhLabels[en] ?? en;
+  return lang === "en" ? en : uk;
+}
+
+function getLocale() {
+  return {"uk": "uk-UA", "en": "en-GB", "zh-CN": "zh-CN"}[getLang()];
 }
 
 function applyLang(lang) {
@@ -77,10 +92,11 @@ function applyLang(lang) {
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     if (element.dataset.uk === undefined) element.dataset.uk = element.textContent;
     const key = element.dataset.i18n;
-    element.textContent = lang === "en" && EN[key] ? EN[key] : element.dataset.uk;
+    element.textContent = lang === "zh-CN" ? ZH[key] ?? EN[key] ?? element.dataset.uk
+      : lang === "en" ? EN[key] ?? element.dataset.uk : element.dataset.uk;
   });
   document.querySelectorAll("[data-lang-code]").forEach((code) => {
-    code.textContent = lang === "en" ? "EN" : "UK";
+    code.textContent = {"uk": "UK", "en": "EN", "zh-CN": "中文"}[lang];
   });
   document.querySelectorAll("[data-lang-option]").forEach((option) => {
     option.classList.toggle("is-selected", option.dataset.langOption === lang);
@@ -88,12 +104,24 @@ function applyLang(lang) {
   });
   document.querySelectorAll("[data-lang-search]").forEach((input) => {
     input.placeholder = t("Пошук мови", "Search language");
+    input.setAttribute("aria-label", input.placeholder);
   });
   if (tokens.access) {
     document.querySelectorAll('[data-i18n="drawer_login"]').forEach((label) => {
       label.textContent = t("Мій профіль", "My profile");
     });
   }
+  const label = t("Мова", "Language");
+  document.querySelectorAll("[data-lang-toggle]").forEach(button => button.setAttribute("aria-label", label));
+  const headerLabels = {
+    "[data-panel-open=menu]": t("Меню", "Menu"),
+    "[data-panel-open=favorites]": t("Обране", "Favorites"),
+    "[data-panel-open=cart]": t("Кошик", "Cart"),
+    "[data-drawer-close]:is(button)": t("Закрити", "Close"),
+  };
+  Object.entries(headerLabels).forEach(([selector, name]) => {
+    document.querySelectorAll(selector).forEach(button => button.setAttribute("aria-label", name));
+  });
   document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
 }
 
@@ -109,7 +137,7 @@ document.querySelectorAll("[data-lang]").forEach((menu) => {
   const toggle = menu.querySelector("[data-lang-toggle]");
   const search = menu.querySelector("[data-lang-search]");
   const options = [...menu.querySelectorAll("[data-lang-option]")];
-  const aliases = { uk: "українська ukrainian укр ukr uk", en: "english англійська eng en" };
+  const aliases = { uk: "українська ukrainian укр ukr uk", en: "english англійська eng en", "zh-CN": "简体中文 中文 chinese mandarin китайська zh cn" };
 
   toggle.addEventListener("click", (event) => {
     event.stopPropagation();

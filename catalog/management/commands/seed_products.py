@@ -24,6 +24,8 @@ class Command(BaseCommand):
     help = "Завантажує категорії й товари з data/products.json у базу даних."
 
     def add_arguments(self, parser):
+        parser.add_argument("--reset-stock", action="store_true",
+                            help="Оновити залишки вже існуючих товарів.")
         parser.add_argument(
             "--file",
             default=str(Path(settings.BASE_DIR) / "data" / "products.json"),
@@ -54,19 +56,25 @@ class Command(BaseCommand):
                 number = counters[slug]
 
                 images = item.get("images") or ([item["image"]] if item.get("image") else [])
+                sku = item.get("sku") or f"{slug}-{number:02d}"
+                stock = item.get("stock", stock_for(number))
+                if type(stock) is not int or not 0 <= stock <= 2_147_483_647:
+                    raise CommandError(f"{sku}: некоректний "
+                                       "залишок.")
+                defaults = {
+                    "category": categories[slug],
+                    "name": item["name"],
+                    "brand": item.get("brand", ""),
+                    "size": item.get("size", ""),
+                    "description": item.get("description", ""),
+                    "price": Decimal(str(item["price"])),
+                    "animal": ANIMAL_BY_CATEGORY.get(slug, Product.Animal.OTHER),
+                    "images": images,
+                }
+                if options["reset_stock"]:
+                    defaults["stock"] = stock
                 _, is_new = Product.objects.update_or_create(
-                    sku=f"{slug}-{number:02d}",
-                    defaults={
-                        "category": categories[slug],
-                        "name": item["name"],
-                        "brand": item.get("brand", ""),
-                        "size": item.get("size", ""),
-                        "description": item.get("description", ""),
-                        "price": Decimal(str(item["price"])),
-                        "stock": stock_for(number),
-                        "animal": ANIMAL_BY_CATEGORY.get(slug, Product.Animal.OTHER),
-                        "images": images,
-                    },
+                    sku=sku, defaults=defaults, create_defaults={**defaults, "stock": stock}
                 )
                 if is_new:
                     created += 1
