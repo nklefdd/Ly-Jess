@@ -22,7 +22,8 @@ def payload(**changes):
 def order_product(db):
     category = Category.objects.create(name="Коти", slug="cats")
     return Product.objects.create(
-        category=category, sku="cats-01", name="Корм", price=Decimal("19.95"), stock=5
+        category=category, sku="cats-01",
+        size="2 kg", images=["img/product.webp"], name="Корм", price=Decimal("19.95"), stock=5
     )
 
 
@@ -47,7 +48,10 @@ def test_orders_require_authentication(method, path, api_client):
     assert getattr(api_client, method)(path).status_code == 401
 
 
-def test_checkout_records_snapshot_and_clears_cart(auth_client, order_cart, order_product):
+def test_checkout_records_snapshot_and_clears_cart(
+    auth_client, order_cart, order_product, settings
+):
+    settings.IMAGE_BASE_URL = "https://images.example.test"
     response = auth_client.post(URL, payload(city="ignored"), format="json")
 
     assert response.status_code == 201
@@ -57,7 +61,8 @@ def test_checkout_records_snapshot_and_clears_cart(auth_client, order_cart, orde
     assert data["city"] == ""
     assert data["total"] == "39.90"
     assert data["items"] == [
-        {"product": order_product.pk, "name": "Корм", "price": "19.95", "quantity": 2}
+        {"product": order_product.pk, "name": "Корм", "price": "19.95", "quantity": 2,
+         "image": "https://images.example.test/img/product.webp", "size": "2 kg"}
     ]
     assert not order_cart.items.exists()
     order_product.refresh_from_db()
