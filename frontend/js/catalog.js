@@ -1,6 +1,7 @@
 const grid = document.querySelector("[data-grid]");
 const chips = document.querySelector("[data-chips]");
 const search = document.querySelector("[data-search]");
+const sort = document.querySelector("[data-sort]");
 const countLabel = document.querySelector("[data-count]");
 const empty = document.querySelector("[data-empty]");
 const moreButton = document.querySelector("[data-more]");
@@ -14,7 +15,10 @@ let page = 1;
 let total = 0;
 let products = [];
 let requestId = 0;
+let searchTimer;
 search.value = params.get("q") || "";
+const sortParam = params.get("ordering");
+sort.value = ["price", "-price"].includes(sortParam) ? sortParam : "";
 
 function renderChips() {
   const all = categories.reduce((sum, c) => sum + c.products_count, 0);
@@ -31,7 +35,7 @@ function renderChips() {
 }
 
 function renderCount() {
-  countLabel.textContent = t(`Знайдено товарів: ${total}`, `Products found: ${total}`);
+  countLabel.textContent = t(`Знайдено товарів: ${total}`, `Products found: ${total}`, `找到 ${total} 件商品`);
 }
 
 function renderGrid() {
@@ -56,6 +60,7 @@ async function loadProducts({ append = false } = {}) {
   const query = { page, page_size: PAGE_SIZE };
   if (activeCategory !== "all") query.category = activeCategory;
   if (search.value.trim()) query.search = search.value.trim();
+  if (sort.value) query.ordering = sort.value;
 
   moreButton.disabled = true;
   try {
@@ -67,7 +72,7 @@ async function loadProducts({ append = false } = {}) {
   } catch {
     if (id === requestId) showError();
   } finally {
-    moreButton.disabled = false;
+    if (id === requestId) moreButton.disabled = false;
   }
 }
 
@@ -75,11 +80,13 @@ function updateUrl() {
   const next = new URLSearchParams();
   if (activeCategory !== "all") next.set("cat", activeCategory);
   if (search.value.trim()) next.set("q", search.value.trim());
+  if (sort.value) next.set("ordering", sort.value);
   const query = next.toString();
   history.replaceState(null, "", query ? `?${query}` : location.pathname);
 }
 
 function reload() {
+  clearTimeout(searchTimer);
   page = 1;
   updateUrl();
   loadProducts();
@@ -93,7 +100,8 @@ chips.addEventListener("click", (event) => {
   reload();
 });
 
-let searchTimer;
+sort.addEventListener("change", reload);
+
 search.addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(reload, 300);
@@ -104,14 +112,20 @@ moreButton.addEventListener("click", () => {
   loadProducts({ append: true });
 });
 
-document.addEventListener("langchange", () => {
+function localizeControls() {
   search.placeholder = t("Пошук товарів", "Search products");
+  search.setAttribute("aria-label", search.placeholder);
+  sort.setAttribute("aria-label", t("Сортувати за ціною", "Sort by price", "按价格排序"));
+}
+
+document.addEventListener("langchange", () => {
+  localizeControls();
   if (categories.length) renderChips();
-  if (total || products.length) renderCount();
+  if (total || products.length) renderGrid();
 });
 
 async function init() {
-  search.placeholder = t("Пошук товарів", "Search products");
+  localizeControls();
   try {
     categories = await fetchCategories();
   } catch {
