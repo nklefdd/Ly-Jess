@@ -119,6 +119,23 @@ def test_empty_category_is_deleted(admin_client, db):
     assert not Category.objects.filter(pk=category.pk).exists()
 
 
+def test_brand_directory_counts_active_products_and_groups_case_variants(api_client, catalog, dogs):
+    make_product(dogs, "dogs-03", brand="royal canin")
+    make_product(dogs, "dogs-04", brand="", name="Royal Canin comparison")
+
+    response = api_client.get("/api/brands")
+    assert response.status_code == 200
+    brands = response.json()
+    assert [(brand["name"], brand["products_count"]) for brand in brands] == [
+        ("Royal Canin", 2), ("Whiskas", 1), ("Природа", 1),
+    ]
+    assert brands[0]["image"] == brands[0]["image_path"] == "img/brands/royal-canin.webp"
+
+    response = api_client.get("/api/products", {"brand": "Royal Canin"})
+    assert response.status_code == 200
+    assert response.json()["count"] == 2
+
+
 def test_product_list_is_public_and_paginated(api_client, catalog):
     response = api_client.get("/api/products")
 

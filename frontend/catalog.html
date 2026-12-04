@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=32">
-  <link rel="stylesheet" href="css/purchase.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=42">
+  <link rel="stylesheet" href="css/purchase.css?v=15">
 </head>
 <body class="page-shop">
   <header class="site-header is-solid" data-header>
@@ -54,6 +54,7 @@
     <nav class="main-nav wrap" data-nav>
         <a href="index.html" data-i18n="nav_home">Головна</a>
         <a href="catalog.html" class="active" data-i18n="nav_products">Товари</a>
+        <a href="brands.html" data-i18n="nav_brands">Бренди</a>
         <a href="about.html" data-i18n="nav_about">Про нас</a>
     </nav>
   </header>
@@ -82,6 +83,7 @@
     </div>
     <nav class="drawer-nav">
       <a href="catalog.html" data-i18n="nav_products">Товари</a>
+      <a href="brands.html" data-i18n="nav_brands">Бренди</a>
       <a href="about.html" data-i18n="nav_about">Про нас</a>
     </nav>
     <div class="drawer-card">
@@ -147,8 +149,9 @@
         <div class="shop-heading">
           <h1 class="shop-title" data-i18n="catalog_h">Каталог</h1>
           <div class="shop-filters">
-            <select class="shop-sort" data-sort aria-label="Сортувати за ціною">
+            <select class="shop-sort" data-sort aria-label="Сортувати товари">
               <option value="" data-i18n="catalog_sort">Сортування</option>
+              <option value="-id" data-i18n="catalog_newest">Спочатку нові</option>
               <option value="price" data-i18n="catalog_price_asc">Ціна ↑ Від дешевих</option>
               <option value="-price" data-i18n="catalog_price_desc">Ціна ↓ Від дорогих</option>
             </select>
@@ -159,8 +162,12 @@
           </div>
         </div>
         <div class="chips" data-chips></div>
+        <div class="catalog-brand-filter" data-brand-filter hidden>
+          <button type="button" class="chip is-active" data-clear-brand><span data-brand-value></span><span aria-hidden="true">×</span></button>
+          <a href="brands.html" data-i18n="catalog_all_brands">Усі бренди</a>
+        </div>
       </div>
-      <p class="shop-count" data-count></p>
+      <p class="shop-count catalog-status" data-catalog-status role="status"></p>
       <div class="shop-grid" data-grid></div>
       <button class="btn btn-white btn-center" type="button" data-more hidden data-i18n="show_more_products">Показати ще</button>
       <p class="shop-empty" data-empty hidden data-i18n="nothing_found">Нічого не знайдено. Спробуйте інший запит.</p>
@@ -227,12 +234,12 @@
       </div>
     </div>
   </footer>
-  <script src="js/api.js?v=9"></script>
-  <script src="js/i18n-en.js?v=22"></script>
-  <script src="js/i18n-zh.js?v=4"></script>
+  <script src="js/api.js?v=10"></script>
+  <script src="js/i18n-en.js?v=25"></script>
+  <script src="js/i18n-zh.js?v=7"></script>
   <script src="js/layout.js?v=12"></script>
-  <script src="js/purchase.js?v=11"></script>
+  <script src="js/purchase.js?v=14"></script>
   <script src="js/shop.js?v=5"></script>
-  <script src="js/catalog.js?v=7"></script>
+  <script src="js/catalog.js?v=10"></script>
 </body>
 </html>

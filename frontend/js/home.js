@@ -1,133 +1,134 @@
-const slider = document.querySelector("[data-slider]");
-const slides = [...slider.querySelectorAll("[data-slide]")];
-const dots = [...slider.querySelectorAll("[data-dot]")];
-const AUTOPLAY_MS = 6000;
-let current = 0;
-let timer;
-
-function show(index) {
-  current = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    slide.classList.toggle("is-active", i === current);
-    slide.inert = i !== current;
-  });
-  dots.forEach((dot, i) => dot.classList.toggle("is-active", i === current));
-}
-
-function restartAutoplay() {
-  clearInterval(timer);
-  if (slider.contains(document.activeElement)) return;
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    timer = setInterval(() => show(current + 1), AUTOPLAY_MS);
-  }
-}
-
-slider.querySelector("[data-prev]").addEventListener("click", () => {
-  show(current - 1);
-  restartAutoplay();
-});
-
-slider.querySelector("[data-next]").addEventListener("click", () => {
-  show(current + 1);
-  restartAutoplay();
-});
-
-dots.forEach((dot) => {
-  dot.addEventListener("click", () => {
-    show(Number(dot.dataset.dot));
-    restartAutoplay();
-  });
-});
-
-document.querySelectorAll("[data-photo]").forEach((element) => {
-  const img = new Image();
-  img.onload = () => {
-    element.style.backgroundImage = `url("${img.src}")`;
-    element.classList.add("has-photo");
-  };
-  img.src = element.dataset.photo;
-});
-
-slider.addEventListener("focusin", restartAutoplay);
-slider.addEventListener("focusout", () => requestAnimationFrame(restartAutoplay));
-restartAutoplay();
-
-const todayRow = document.querySelector(".hours .is-today");
-const todayValue = document.querySelector("[data-today]");
-const openStatus = document.querySelector("[data-open-status] span");
-
-function renderOpenStatus() {
-  if (!todayRow || !todayValue) return;
-  const hours = todayRow.lastElementChild.textContent;
-  const [from, to] = hours.split(" - ").map((time) => {
-    const [h, m] = time.split(":").map(Number);
-    return h * 60 + m;
-  });
-  const now = new Date();
-  const minutes = now.getHours() * 60 + now.getMinutes();
-  const isOpen = minutes >= from && minutes < to;
-  todayValue.textContent = hours;
-  openStatus.textContent = isOpen ? t("Зараз відчинено", "Open now") : t("Зараз зачинено", "Closed now");
-  openStatus.parentElement.classList.toggle("is-closed", !isOpen);
-}
-
-renderOpenStatus();
-document.addEventListener("langchange", renderOpenStatus);
-
 const homeCategories = document.querySelector("[data-home-categories]");
 const homeProducts = document.querySelector("[data-home-products]");
+const homeFilters = document.querySelector("[data-home-filters]");
 const homeCategoryStatus = document.querySelector("[data-home-category-status]");
 const homeProductStatus = document.querySelector("[data-home-product-status]");
-
+const homeCatalogLink = document.querySelector("[data-home-catalog-link]");
+const homeProductsCache = new Map();
+const homeCategoryOrder = new Map(["dogs", "cats", "birds", "rodents", "gear", "treats"].map((slug, i) => [slug, i]));
 let homeCategoryData = null;
+let homeActiveCategory = "all";
 let homeProductData = null;
 
-function renderHomeCatalog() {
-  if (Array.isArray(homeCategoryData)) {
-    homeCategoryStatus.textContent = homeCategoryData.length
-      ? "" : t("Категорій поки немає.", "No categories yet.");
-    homeCategories.innerHTML = homeCategoryData.map((category) =>
-      `<a class="home-category" href="catalog.html?cat=${encodeURIComponent(category.slug)}">
-        ${iconSvg(category.slug)}
-        <span>${escapeHtml(categoryName(category))}</span>
-      </a>`
-    ).join("");
-  } else {
+function renderHomeCategories() {
+  if (!Array.isArray(homeCategoryData)) {
     homeCategoryStatus.textContent = homeCategoryData === null
-      ? t("Завантажуємо категорії…", "Loading categories…")
-      : t("Не вдалося завантажити категорії.", "Could not load categories.");
+      ? t("Завантажуємо категорії…", "Loading categories…", "正在加载分类…")
+      : t("Не вдалося завантажити категорії.", "Could not load categories.", "无法加载分类。");
+    return;
   }
 
-  if (Array.isArray(homeProductData)) {
-    homeProductStatus.textContent = homeProductData.length
-      ? "" : t("Наразі немає товарів у наявності.", "No products in stock right now.");
-    renderShopCards(homeProducts, homeProductData);
-  } else {
-    homeProductStatus.textContent = homeProductData === null
-      ? t("Завантажуємо товари…", "Loading products…")
-      : t("Не вдалося завантажити товари.", "Could not load products.");
-  }
+  homeCategoryStatus.textContent = homeCategoryData.length
+    ? "" : t("Категорій поки немає.", "No categories yet.", "暂无分类。");
+  homeCategories.innerHTML = homeCategoryData.map(category => {
+    const slug = encodeURIComponent(category.slug);
+    const art = homeCategoryOrder.has(category.slug)
+      ? `<img src="img/home-category-${slug}.webp" alt="" width="440" height="440" loading="lazy" decoding="async">`
+      : iconSvg(category.slug);
+    return `<a class="home-category" href="catalog.html?cat=${slug}">
+      <span class="home-category-art">${art}</span>
+      <span class="home-category-info">
+        <strong>${escapeHtml(categoryName(category))}</strong>
+        <span class="home-category-arrow" aria-hidden="true">↗</span>
+      </span>
+    </a>`;
+  }).join("");
+
+  const filters = [
+    {slug: "all", name: t("Усі", "All", "全部")},
+    ...homeCategoryData.map(category => ({slug: category.slug, name: categoryName(category)})),
+  ];
+  homeFilters.innerHTML = filters.map(({slug, name}) =>
+    `<button class="chip" type="button" data-home-category="${escapeHtml(slug)}"
+      aria-pressed="${slug === homeActiveCategory}">${escapeHtml(name)}</button>`
+  ).join("");
 }
+
+function renderHomeProducts() {
+  if (!Array.isArray(homeProductData)) {
+    const loading = homeProductData === null;
+    homeProducts.replaceChildren();
+    homeProducts.setAttribute("aria-busy", String(loading));
+    homeProductStatus.textContent = loading
+      ? t("Завантажуємо товари…", "Loading products…", "正在加载商品…")
+      : t("Не вдалося завантажити товари.", "Could not load products.", "无法加载商品。");
+    return;
+  }
+
+  homeProducts.setAttribute("aria-busy", "false");
+  homeProductStatus.textContent = homeProductData.length
+    ? "" : t("Товарів поки немає.", "No products yet.", "暂无商品。");
+  renderShopCards(homeProducts, homeProductData);
+  if (homeProductData.length < 2) return;
+
+  const card = homeProducts.lastElementChild;
+  const preview = document.createElement("div");
+  preview.className = "home-product-preview";
+  card.replaceWith(preview);
+  card.inert = true;
+  const label = t("Переглянути нові товари в каталозі", "See recently added products in the catalog", "在商品目录中查看新品");
+  homeCatalogLink.setAttribute("aria-label", label);
+  homeCatalogLink.title = label;
+  homeCatalogLink.hidden = false;
+  preview.append(card, homeCatalogLink);
+}
+
+async function selectHomeCategory(slug) {
+  homeActiveCategory = slug;
+  homeFilters.querySelectorAll("[data-home-category]").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.homeCategory === slug))
+  );
+  const query = {ordering: "-id"};
+  if (slug !== "all") query.cat = slug;
+  homeCatalogLink.href = `catalog.html?${new URLSearchParams(query)}`;
+  if (!homeProductsCache.has(slug)) {
+    const filters = {ordering: query.ordering, page_size: 6};
+    if (query.cat) filters.category = query.cat;
+    const request = fetchProducts(filters).then(response => response.results);
+    homeProductsCache.set(slug, request);
+  }
+
+  homeProductData = null;
+  renderHomeProducts();
+  let products;
+  try {
+    products = await homeProductsCache.get(slug);
+  } catch {
+    homeProductsCache.delete(slug);
+    products = false;
+  }
+  if (homeActiveCategory !== slug) return;
+  homeProductData = products;
+  renderHomeProducts();
+}
+
+homeFilters.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-home-category]");
+  if (!button || (button.dataset.homeCategory === homeActiveCategory && homeProductData !== false)) return;
+  selectHomeCategory(button.dataset.homeCategory);
+});
 
 async function loadHomeCatalog() {
   try {
     homeCategoryData = await fetchCategories();
-    renderHomeCatalog();
-    const responses = await Promise.allSettled(homeCategoryData.map(({ slug }) =>
-      fetchProducts({ category: slug, in_stock: true, page_size: 1, ordering: "id" })
-    ));
-    const products = responses.flatMap((response) =>
-      response.status === "fulfilled" ? response.value.results : []
-    );
-    homeProductData = products.length || responses.every((r) => r.status === "fulfilled")
-      ? products : false;
+    const rank = slug => homeCategoryOrder.get(slug) ?? homeCategoryOrder.size;
+    homeCategoryData.sort((a, b) => rank(a.slug) - rank(b.slug));
   } catch {
     homeCategoryData = false;
-    homeProductData = false;
   }
-  renderHomeCatalog();
+  renderHomeCategories();
+  if (homeCategoryData === false) {
+    homeProductData = false;
+    renderHomeProducts();
+    return;
+  }
+  selectHomeCategory("all");
 }
 
-document.addEventListener("langchange", renderHomeCatalog);
-renderHomeCatalog();
+document.addEventListener("langchange", () => {
+  renderHomeCategories();
+  renderHomeProducts();
+});
+renderHomeCategories();
+renderHomeProducts();
 loadHomeCatalog();

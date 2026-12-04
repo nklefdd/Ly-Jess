@@ -30,7 +30,7 @@ def notify_order_status(sender, instance, created, raw, using, **kwargs):
     if raw or created or not previous or previous == instance.status or not instance.user_id:
         return
 
-    text = f"Замовлення №{instance.pk}: {instance.get_status_display().lower()}"
+    text = f"Замовлення №{instance.number}: {instance.get_status_display().lower()}"
     user_id = instance.user_id
 
     def send():

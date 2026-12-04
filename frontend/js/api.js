@@ -42,11 +42,11 @@ async function refreshAccess() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refresh: tokens.refresh }),
   });
-  if (!response.ok) {
+  if ([400, 401, 403].includes(response.status)) {
     tokens.clear();
     return false;
   }
-  tokens.save(await response.json());
+  tokens.save(await parseResponse(response));
   return true;
 }
 

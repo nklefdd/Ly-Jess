@@ -64,22 +64,51 @@ function render() {
   item.hidden = false;
 }
 
+const SHELF_LIMIT = 6;
+const relatedShelf = document.querySelector("[data-product-related]");
+const recommendationsShelf = document.querySelector("[data-product-recommendations]");
 let relatedProducts = [];
+let recommendedProducts = [];
 
-function renderRelated() {
-  const section = document.querySelector("[data-product-related]");
-  section.hidden = !relatedProducts.length;
-  if (relatedProducts.length) renderShopCards(section.querySelector("[data-related-grid]"), relatedProducts);
+function selectShelf(candidates, excluded) {
+  const names = new Set(excluded.map(item => item.name.trim().toLowerCase()));
+  const chosen = [];
+  for (const candidate of candidates) {
+    const name = candidate.name.trim().toLowerCase();
+    if (names.has(name)) continue;
+    names.add(name);
+    chosen.push(candidate);
+    if (chosen.length === SHELF_LIMIT) break;
+  }
+  return chosen;
 }
 
-async function loadRelated() {
-  try {
-    const response = await fetchProducts({ category: product.category, in_stock: true, page_size: 5 });
-    relatedProducts = response.results.filter(candidate => candidate.id !== product.id).slice(0, 4);
-    renderRelated();
-  } catch {
-    relatedProducts = [];
-  }
+function renderShelves() {
+  [[relatedShelf, relatedProducts], [recommendationsShelf, recommendedProducts]].forEach(([section, entries]) => {
+    section.hidden = !entries.length;
+    if (entries.length) renderShopCards(section.querySelector(".product-shelf-grid"), entries);
+  });
+}
+
+async function loadShelves() {
+  const query = {in_stock: true, page_size: 36};
+  const categories = ["gear", "treats"].filter(category => category !== product.category);
+  const extras = categories.map(category => fetchProducts({
+    ...query, category, ...(product.animal !== "other" ? {animal: product.animal} : {}),
+  }));
+  const [similar, ...accessories] = await Promise.allSettled([
+    fetchProducts({...query, category: product.category}),
+    ...extras,
+  ]);
+  const rows = result => result.status === "fulfilled" ? result.value.results : [];
+  const nearby = rows(similar);
+  const extraRows = accessories.map(rows);
+  const preferred = extraRows.flatMap(items => items.slice(0, 3));
+  const remaining = extraRows.flatMap(items => items.slice(3));
+
+  relatedProducts = selectShelf(nearby, [product]);
+  recommendedProducts = selectShelf([...preferred, ...remaining, ...nearby], [product, ...relatedProducts]);
+  renderShelves();
 }
 
 thumbs.addEventListener("click", (event) => {
@@ -90,7 +119,7 @@ thumbs.addEventListener("click", (event) => {
 document.addEventListener("langchange", () => {
   if (product) {
     render();
-    renderRelated();
+    renderShelves();
   }
 });
 
@@ -104,7 +133,7 @@ if (Number.isInteger(productId) && productId > 0) {
     .then((data) => {
       product = data;
       render();
-      loadRelated();
+      loadShelves();
     })
     .catch(showMissing);
 } else {

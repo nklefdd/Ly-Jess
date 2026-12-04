@@ -1,16 +1,21 @@
+import json
 from decimal import Decimal, InvalidOperation
 
-from django.db.models import Count, Q
+from django.conf import settings
+from django.db.models import Count, Min, Q
 from django.db.models.deletion import ProtectedError
+from django.db.models.functions import Lower
 from rest_framework import viewsets
 from rest_framework.exceptions import ValidationError
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from core.exceptions import ConflictError
 from core.permissions import IsAdminOrReadOnly
 
 from .models import Category, Product
-from .serializers import CategorySerializer, ProductSerializer
+from .serializers import CategorySerializer, ProductSerializer, photo_url
 
 ORDERING_FIELDS = {"price", "-price", "name", "-name", "id", "-id"}
 
@@ -50,6 +55,27 @@ class CategoryViewSet(viewsets.ModelViewSet):
         if instance.products.exists():
             raise ConflictError("Категорію з товарами видалити не можна.")
         instance.delete()
+
+
+class BrandListView(APIView):
+    permission_classes = [IsAdminOrReadOnly]
+
+    def get(self, request):
+        brands = (
+            Product.objects.filter(is_active=True)
+            .exclude(brand="")
+            .values(brand_key=Lower("brand"))
+            .annotate(name=Min("brand"), products_count=Count("pk"))
+            .order_by("brand_key")
+            .values("name", "products_count")
+        )
+        image_file = settings.BASE_DIR / "data" / "brand_images.json"
+        images = json.loads(image_file.read_text(encoding="utf-8"))
+        for brand in brands:
+            image_path = images.get(brand["name"])
+            brand["image"] = photo_url(image_path)
+            brand["image_path"] = image_path
+        return Response(brands)
 
 
 class ProductViewSet(viewsets.ModelViewSet):

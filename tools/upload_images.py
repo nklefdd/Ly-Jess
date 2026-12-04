@@ -12,8 +12,7 @@ except ImportError:
     sys.exit("boto3 is not installed: pip install boto3")
 
 ROOT = Path(__file__).resolve().parent.parent
-IMG_DIR = ROOT / "frontend" / "img" / "products"
-PREFIX = "img/products/"
+IMAGE_GROUPS = ("products", "brands")
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 CACHE_CONTROL = "public, max-age=604800"
 
@@ -33,39 +32,42 @@ def make_client():
     )
 
 
-def existing_keys(client, bucket):
+def existing_keys(client, bucket, prefix):
     keys = set()
     paginator = client.get_paginator("list_objects_v2")
-    for page in paginator.paginate(Bucket=bucket, Prefix=PREFIX):
+    for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
         keys.update(item["Key"] for item in page.get("Contents", []))
     return keys
 
 
-def upload(client, bucket, path):
+def upload(client, bucket, prefix, path):
     content_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     client.upload_file(
         str(path),
         bucket,
-        PREFIX + path.name,
+        prefix + path.name,
         ExtraArgs={"ContentType": content_type, "CacheControl": CACHE_CONTROL},
     )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Upload catalog photos to Cloudflare R2")
+    parser = argparse.ArgumentParser(description="Upload storefront images to Cloudflare R2")
+    parser.add_argument("--group", choices=IMAGE_GROUPS, default="products")
     parser.add_argument("--dry-run", action="store_true", help="only show the plan")
     parser.add_argument("--force", action="store_true", help="re-upload existing files")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
 
-    if not IMG_DIR.is_dir():
-        sys.exit(f"Folder not found: {IMG_DIR}")
-    files = sorted(p for p in IMG_DIR.iterdir() if p.suffix.lower() in EXTENSIONS)
+    prefix = f"img/{args.group}/"
+    directory = ROOT / "frontend" / prefix
+    if not directory.is_dir():
+        sys.exit(f"Folder not found: {directory}")
+    files = sorted(p for p in directory.iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONS)
 
     bucket = config("R2_BUCKET", default="ly-jess-photos")
     client = make_client()
-    done = set() if args.force else existing_keys(client, bucket)
-    todo = [p for p in files if PREFIX + p.name not in done]
+    done = set() if args.force else existing_keys(client, bucket, prefix)
+    todo = [p for p in files if prefix + p.name not in done]
     size_mb = sum(p.stat().st_size for p in todo) / 1024 / 1024
 
     print(f"Local photos: {len(files)}, already in bucket: {len(files) - len(todo)}")
@@ -75,7 +77,7 @@ def main():
 
     failed = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(upload, client, bucket, p): p for p in todo}
+        futures = {pool.submit(upload, client, bucket, prefix, p): p for p in todo}
         for i, future in enumerate(as_completed(futures), 1):
             path = futures[future]
             try:

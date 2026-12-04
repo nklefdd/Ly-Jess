@@ -18,11 +18,11 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ["id", "full_name", "status", "total", "delivery_method", "created_at"]
+    list_display = ["number", "full_name", "status", "total", "delivery_method", "created_at"]
     list_filter = ["status", "delivery_method"]
-    search_fields = ["full_name", "phone"]
+    search_fields = ["full_name", "phone", "=number"]
     readonly_fields = [
-        "user", "status", "full_name", "phone", "delivery_method",
+        "number", "user", "status", "full_name", "phone", "delivery_method",
         "city", "np_branch", "comment", "total", "created_at",
     ]
     inlines = [OrderItemInline]
@@ -35,13 +35,13 @@ class OrderAdmin(admin.ModelAdmin):
         return False
 
     def apply_status(self, request, queryset, target=None):
-        for order_id in queryset.values_list("pk", flat=True):
+        for order_id, number in queryset.values_list("pk", "number"):
             try:
                 change_status(request.user, order_id, target)
             except APIException as exc:
-                self.message_user(request, f"№{order_id}: {exc.detail}", messages.WARNING)
+                self.message_user(request, f"№{number}: {exc.detail}", messages.WARNING)
             else:
-                self.message_user(request, f"Замовлення №{order_id} оновлено.", messages.SUCCESS)
+                self.message_user(request, f"Замовлення №{number} оновлено.", messages.SUCCESS)
 
     @admin.action(description="Перевести вибрані замовлення до наступного статусу")
     def advance_orders(self, request, queryset):

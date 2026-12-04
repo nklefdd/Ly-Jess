@@ -86,3 +86,44 @@ def test_missing_fields(auth_client, user):
     assert response.status_code == 400
     details = response.json()["error"]["details"]
     assert {"old_password", "new_password", "new_password_confirmation"} <= details.keys()
+
+
+def test_password_change_revokes_sessions_on_other_devices(auth_client, api_client, user):
+    credentials = {"username": user.username, "password": PASSWORD}
+    first = api_client.post("/api/auth/login", credentials, format="json").json()
+    second = api_client.post("/api/auth/login", credentials, format="json").json()
+
+    assert auth_client.post(URL, payload(), format="json").status_code == 204
+
+    for session in (first, second):
+        api_client.credentials(HTTP_AUTHORIZATION=f'Bearer {session["access"]}')
+        assert api_client.get("/api/auth/me").status_code == 401
+        api_client.credentials()
+        refresh = api_client.post(
+            "/api/auth/refresh", {"refresh": session["refresh"]}, format="json"
+        )
+        assert refresh.status_code == 401
+
+    credentials["password"] = NEW_PASSWORD
+    login = api_client.post("/api/auth/login", credentials, format="json")
+    assert login.status_code == 200
+    refresh = api_client.post(
+        "/api/auth/refresh", {"refresh": login.json()["refresh"]}, format="json"
+    )
+    assert refresh.status_code == 200
+    api_client.credentials(HTTP_AUTHORIZATION=f'Bearer {refresh.json()["access"]}')
+    assert api_client.get("/api/auth/me").status_code == 200
+
+
+def test_rejected_password_change_keeps_sessions_valid(auth_client, api_client, user):
+    credentials = {"phone": user.phone, "password": PASSWORD}
+    login = api_client.post("/api/auth/login", credentials, format="json")
+    assert login.status_code == 200
+    assert auth_client.post(URL, payload(old_password="wrong"), format="json").status_code == 400
+
+    api_client.credentials(HTTP_AUTHORIZATION=f'Bearer {login.json()["access"]}')
+    assert api_client.get("/api/auth/me").status_code == 200
+    refresh = api_client.post(
+        "/api/auth/refresh", {"refresh": login.json()["refresh"]}, format="json"
+    )
+    assert refresh.status_code == 200
