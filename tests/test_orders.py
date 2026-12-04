@@ -1,11 +1,6 @@
 from decimal import Decimal
-from importlib import import_module
-from types import SimpleNamespace
-from uuid import uuid4
 
 import pytest
-from django.apps import apps
-from django.db import connection
 
 from cart.models import Cart
 from catalog.models import Category, Product
@@ -305,28 +300,3 @@ def test_unavailable_payment_method_preserves_cart(auth_client, order_cart, orde
     assert not Order.objects.exists()
     order_product.refresh_from_db()
     assert order_product.stock == 5
-
-
-def test_retired_payment_migration_restores_reservation_once(
-    auth_client, order_cart, order_product,
-):
-    response = auth_client.post(URL, payload(), format="json")
-    assert response.status_code == 201
-    pending = Order.objects.get(pk=response.json()["id"])
-    pending.payment_status = Order.Payment.PENDING
-    pending.payment_reference = uuid4()
-    pending.save(update_fields=["payment_status", "payment_reference"])
-    order_cart.items.create(product=order_product, quantity=1)
-
-    migration = import_module("orders.migrations.0005_release_unpaid_orders")
-    editor = SimpleNamespace(connection=connection)
-    migration.release_unpaid_orders(apps, editor)
-    migration.release_unpaid_orders(apps, editor)
-
-    pending.refresh_from_db()
-    order_product.refresh_from_db()
-    assert pending.status == Order.Status.CANCELLED
-    assert pending.payment_status == Order.Payment.FAILED
-    assert pending.payment_reference is not None
-    assert order_product.stock == 5
-    assert order_cart.items.get().quantity == 3

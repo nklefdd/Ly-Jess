@@ -77,7 +77,7 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             "id", "number", "user", "status", "full_name", "phone", "delivery_method", "city",
-            "np_branch", "comment", "total", "created_at", "items", "payment_status",
+            "np_branch", "comment", "total", "created_at", "items",
         ]
 
 

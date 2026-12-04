@@ -54,6 +54,8 @@ class LyJessBot(discord.Client):
 
 def register_commands(tree):
     @tree.command(name="link", description="Прив'язати акаунт Ly-Jess за кодом із сайту")
+    @app_commands.allowed_installs(guilds=True, users=True)
+    @app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
     @app_commands.describe(code="Код із профілю на сайті")
     async def link(interaction: discord.Interaction, code: str):
         try:
@@ -68,6 +70,8 @@ def register_commands(tree):
         )
 
     @tree.command(name="me", description="Показати прив'язаний акаунт Ly-Jess")
+    @app_commands.allowed_installs(guilds=True, users=True)
+    @app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
     async def me(interaction: discord.Interaction):
         user = await sync_to_async(get_user_by_discord_id)(interaction.user.id)
         if user is None:
@@ -78,6 +82,8 @@ def register_commands(tree):
         )
 
     @tree.command(name="unlink", description="Відв'язати Discord від акаунта Ly-Jess")
+    @app_commands.allowed_installs(guilds=True, users=True)
+    @app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
     async def unlink(interaction: discord.Interaction):
         user = await sync_to_async(get_user_by_discord_id)(interaction.user.id)
         if user is None:

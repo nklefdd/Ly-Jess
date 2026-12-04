@@ -64,7 +64,7 @@ def main():
         sys.exit(f"Folder not found: {directory}")
     files = sorted(p for p in directory.iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONS)
 
-    bucket = config("R2_BUCKET", default="ly-jess-photos")
+    bucket = config("R2_BUCKET", default="ly-jess-images")
     client = make_client()
     done = set() if args.force else existing_keys(client, bucket, prefix)
     todo = [p for p in files if prefix + p.name not in done]

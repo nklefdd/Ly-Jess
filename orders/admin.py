@@ -19,11 +19,11 @@ class OrderItemInline(admin.TabularInline):
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
     list_display = ["number", "full_name", "status", "total", "delivery_method", "created_at"]
-    list_filter = ["status", "delivery_method", "payment_status"]
+    list_filter = ["status", "delivery_method"]
     search_fields = ["full_name", "phone", "=number"]
     readonly_fields = [
         "number", "user", "status", "full_name", "phone", "delivery_method",
-        "city", "np_branch", "comment", "total", "created_at", "payment_status",
+        "city", "np_branch", "comment", "total", "created_at",
     ]
     inlines = [OrderItemInline]
     actions = ["advance_orders", "cancel_orders"]

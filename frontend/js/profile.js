@@ -41,8 +41,12 @@ function renderUser() {
   document.querySelector("[data-user-name]").textContent = shownName;
   document.querySelector("[data-user-email]").textContent = currentUser.phone || "";
   document.querySelector("[data-avatar]").textContent = shownName.trim().charAt(0).toUpperCase() || "?";
+  const roles = {
+    admin: t("Адміністратор", "Administrator"),
+    manager: t("Менеджер", "Manager", "经理"),
+  };
   document.querySelector("[data-user-role]").textContent =
-    currentUser.role === "admin" ? t("Адміністратор", "Administrator") : t("Покупець", "Customer");
+    roles[currentUser.role] || t("Покупець", "Customer");
 }
 
 function fillProfile(user) {

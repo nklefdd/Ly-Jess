@@ -12,7 +12,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.exceptions import ConflictError
-from core.permissions import IsAdminOrReadOnly
+from core.permissions import CanEditProducts, IsAdminOrReadOnly, is_manager_or_admin
 
 from .models import Category, Product
 from .serializers import CategorySerializer, ProductSerializer, photo_url
@@ -80,12 +80,12 @@ class BrandListView(APIView):
 
 class ProductViewSet(viewsets.ModelViewSet):
     serializer_class = ProductSerializer
-    permission_classes = [IsAdminOrReadOnly]
+    permission_classes = [CanEditProducts]
     pagination_class = CatalogPagination
 
     def get_queryset(self):
         queryset = Product.objects.select_related("category")
-        if not self.request.user.is_staff:
+        if not is_manager_or_admin(self.request.user):
             queryset = queryset.filter(is_active=True)
         if self.action == "list":
             queryset = self.filter_list(queryset, self.request.query_params)

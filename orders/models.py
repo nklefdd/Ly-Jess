@@ -20,21 +20,11 @@ class Order(models.Model):
         PICKUP = "pickup", "Самовивіз"
         NOVA_POSHTA = "nova_poshta", "Нова пошта"
 
-    class Payment(models.TextChoices):
-        ON_RECEIPT = "on_receipt", "При отриманні"
-        PENDING = "pending", "Очікує оплати"
-        PAID = "paid", "Оплату підтверджено"
-        FAILED = "failed", "Оплату не завершено"
-
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="orders"
     )
     number = models.PositiveIntegerField(unique=True, default=generate_order_number, editable=False)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.NEW)
-    payment_status = models.CharField(
-        max_length=12, choices=Payment.choices, default=Payment.ON_RECEIPT,
-    )
-    payment_reference = models.UUIDField(null=True, unique=True, editable=False)
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=13)
     delivery_method = models.CharField(max_length=12, choices=Delivery.choices)

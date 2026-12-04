@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "corsheaders",
+    "drf_spectacular",
     "rest_framework_simplejwt.token_blacklist",
     "core",
     "accounts",
@@ -92,6 +93,15 @@ REST_FRAMEWORK = {
         "rest_framework_simplejwt.authentication.JWTAuthentication",
     ],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Ly-Jess API",
+    "DESCRIPTION": "REST API зоомагазину Ly-Jess: каталог, кошик, обране, замовлення, Discord.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
 }
 
 SIMPLE_JWT = {
@@ -132,3 +142,13 @@ NOVA_POSHTA_API_KEY = config("NOVA_POSHTA_API_KEY", default="")
 DISCORD_INVITE_URL = config("DISCORD_INVITE_URL", default="")
 
 IMAGE_BASE_URL = config("IMAGE_BASE_URL", default="")
+
+USE_HTTPS = config("USE_HTTPS", default=False, cast=bool)
+if USE_HTTPS:
+    SECURE_SSL_REDIRECT = True
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_HSTS_SECONDS = 60 * 60 * 24 * 365
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
