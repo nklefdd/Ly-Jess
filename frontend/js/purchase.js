@@ -25,6 +25,7 @@ const purchase = (() => {
   let favorites = null;
   let orders = null;
   let cancelledOrderNumber = null;
+  let celebrated = false;
   const expandedOrders = new Set(placedOrderId ? [placedOrderId] : []);
   let busy = false;
   const errors = {};
@@ -280,6 +281,24 @@ const purchase = (() => {
 
   const orderNumber = order => order.number ?? order.id;
 
+  function celebrate(confirmation) {
+    if (celebrated || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    celebrated = true;
+    const confetti = make("span", "", "order-confetti");
+    confetti.setAttribute("aria-hidden", "true");
+    const colors = ["#e97413", "#f7bd43", "#61c896", "#708cdd", "#ef8d95"];
+    for (let index = 0; index < 28; index += 1) {
+      const piece = make("span");
+      piece.style.left = (index / 28 * 100) + "%";
+      piece.style.backgroundColor = colors[index % colors.length];
+      piece.style.setProperty("--drift", (Math.random() * 76 - 38) + "px");
+      piece.style.animationDelay = (Math.random() * .4) + "s";
+      confetti.append(piece);
+    }
+    confirmation.append(confetti);
+    setTimeout(() => confetti.remove(), 2200);
+  }
+
   function renderOrders() {
     if (!orderPanel) return;
     const numberFormatter = new Intl.NumberFormat(getLocale());
@@ -344,9 +363,11 @@ const purchase = (() => {
       if (!pickup) {
         const address = make("dl", "", "order-delivery");
         const branch = order.np_branch.trim();
+        const locker = /^поштомат/iu.test(branch);
+        const pointLabel = locker ? t("Поштомат", "Parcel locker", "自提柜") : t("Відділення", "Branch", "网点");
         const destination = [
           [t("Місто", "City", "城市"), order.city],
-          [t("Відділення", "Branch", "网点"), /^\d+$/.test(branch) ? `№${branch}` : branch],
+          [pointLabel, /^\d+$/.test(branch) ? `№${branch}` : branch],
         ];
         destination.forEach(([label, value]) => {
           if (!value) return;
@@ -376,10 +397,14 @@ const purchase = (() => {
       const message = cancelledOrderNumber !== null
         ? t(`Замовлення №${cancelledOrderNumber} скасовано.`, `Order #${cancelledOrderNumber} was cancelled.`,
           `订单 #${cancelledOrderNumber} 已取消。`)
-        : t(`Замовлення №${orderNumber(placedOrder)} оформлено.`, `Order #${orderNumber(placedOrder)} placed.`,
-          `订单 #${orderNumber(placedOrder)} 已提交。`);
+        : t(`Дякуємо за замовлення №${orderNumber(placedOrder)}!`,
+          `Thanks for order #${orderNumber(placedOrder)}!`, `感谢您的订单 #${orderNumber(placedOrder)}！`);
       const confirmation = make("p", message, "success");
       confirmation.setAttribute("role", "status");
+      if (cancelledOrderNumber === null) {
+        confirmation.classList.add("order-confirmation");
+        celebrate(confirmation);
+      }
       rows.unshift(confirmation);
     }
     mount(orderPanel, "orders", rows);
@@ -552,6 +577,12 @@ const purchase = (() => {
 
   if (checkoutForm) {
     if (!signedIn()) location.replace("login.html");
+    window.addEventListener("pageshow", event => {
+      if (!event.persisted) return;
+      busy = false;
+      checkoutForm.querySelector('[type="submit"]').removeAttribute("aria-busy");
+      load("cart");
+    });
     const delivery = checkoutForm.elements.delivery_method;
     const shipping = checkoutForm.querySelector("[data-shipping-fields]");
     const updateShipping = () => {
@@ -580,19 +611,23 @@ const purchase = (() => {
       const submit = checkoutForm.querySelector('[type="submit"]');
       submit.disabled = true;
       submit.setAttribute("aria-busy", "true");
+      let leaving = false;
       try {
         const order = await api("/orders", {method: "POST", body: formData(checkoutForm)});
         try {
           sessionStorage.setItem(placedOrderKey, String(order.id));
         } catch {}
         location.href = "profile.html#orders";
+        leaving = true;
       } catch (error) {
         showErrors(checkoutForm, error);
         if (error.status === 409) await load("cart");
       } finally {
-        busy = false;
-        submit.removeAttribute("aria-busy");
-        updateCheckoutSubmit();
+        if (!leaving) {
+          busy = false;
+          submit.removeAttribute("aria-busy");
+          updateCheckoutSubmit();
+        }
       }
     });
   }

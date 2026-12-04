@@ -1,10 +1,20 @@
 import pytest
+from django.db import connections
 from rest_framework.test import APIClient
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from accounts.models import User
 
 PASSWORD = "River!Amber872"
+
+
+@pytest.fixture(scope="session")
+def django_db_modify_db_settings(
+    django_db_modify_db_settings_parallel_suffix, request, tmp_path_factory,
+):
+    if any(item.get_closest_marker("browser") for item in request.session.items):
+        test_database = tmp_path_factory.mktemp("browser-db") / "storefront.sqlite3"
+        connections["default"].settings_dict["TEST"]["NAME"] = str(test_database)
 
 
 @pytest.fixture

@@ -68,6 +68,13 @@ def checkout(user, fields):
     return order
 
 
+def cancel_order(order):
+    for item in order.items.order_by("product_id"):
+        Product.objects.filter(pk=item.product_id).update(stock=F("stock") + item.quantity)
+    order.status = Order.Status.CANCELLED
+    order.save(update_fields=["status"])
+
+
 @transaction.atomic
 def change_status(user, order_id, target=None):
     order = get_object_or_404(orders_for(user).select_for_update(), pk=order_id)
@@ -84,9 +91,9 @@ def change_status(user, order_id, target=None):
     if target == Order.Status.CANCELLED:
         if order.status not in CANCELLABLE:
             raise ConflictError("Скасувати можна лише замовлення, яке ще не відправили.")
-        for item in order.items.order_by("product_id"):
-            Product.objects.filter(pk=item.product_id).update(stock=F("stock") + item.quantity)
-    elif target != next_status:
+        cancel_order(order)
+        return order
+    if target != next_status:
         raise ConflictError("Потрібно перейти до наступного статусу замовлення.")
 
     order.status = target

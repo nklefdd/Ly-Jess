@@ -1,12 +1,19 @@
 from decimal import Decimal
+from importlib import import_module
+from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
+from django.apps import apps
+from django.db import connection
 
 from cart.models import Cart
 from catalog.models import Category, Product
 from orders.models import Order
+from orders.nova_poshta import city_selection
 
 URL = "/api/orders"
+KYIV_ID = "8d5a980d-391c-11dd-90d9-001a92567626"
 
 
 def payload(**changes):
@@ -97,8 +104,17 @@ def test_delivery_requires_city_and_branch(auth_client, order_cart):
     response = auth_client.post(URL, payload(delivery_method="nova_poshta"), format="json")
     assert response.status_code == 400
     assert set(response.json()["error"]["details"]) == {"city", "np_branch"}
+    manual = payload(delivery_method="nova_poshta", city="Київ", np_branch="12")
+    response = auth_client.post(URL, manual, format="json")
+    assert response.status_code == 400
+    assert set(response.json()["error"]["details"]) == {"city"}
+    manual["city_selection"] = city_selection(KYIV_ID, "Інший населений пункт")
+    response = auth_client.post(URL, manual, format="json")
+    assert response.status_code == 400
+    assert set(response.json()["error"]["details"]) == {"city"}
+    manual["city_selection"] = city_selection(KYIV_ID, "Київ")
     response = auth_client.post(
-        URL, payload(delivery_method="nova_poshta", city="Київ", np_branch="12"), format="json"
+        URL, manual, format="json",
     )
     assert response.status_code == 201
     assert response.json()["np_branch"] == "12"
@@ -251,7 +267,9 @@ def test_invalid_delivery_details_leave_cart_unchanged(
     city, branch, missing, auth_client, order_cart, order_product
 ):
     response = auth_client.post(
-        URL, payload(delivery_method="nova_poshta", city=city, np_branch=branch), format="json",
+        URL, payload(delivery_method="nova_poshta", city=city, np_branch=branch,
+                     city_selection=city_selection(KYIV_ID, "Київ") if city.strip() else ""),
+        format="json",
     )
     assert response.status_code == 400
     assert set(response.json()["error"]["details"]) == missing
@@ -277,3 +295,38 @@ def test_checkout_keeps_cart_when_no_order_number_can_be_reserved(
     assert order_cart.items.get().quantity == 1
     order_product.refresh_from_db()
     assert order_product.stock == 3
+
+
+def test_unavailable_payment_method_preserves_cart(auth_client, order_cart, order_product):
+    response = auth_client.post(URL, payload(payment_method="online"), format="json")
+    assert response.status_code == 400
+    assert set(response.json()["error"]["details"]) == {"payment_method"}
+    assert order_cart.items.get().quantity == 2
+    assert not Order.objects.exists()
+    order_product.refresh_from_db()
+    assert order_product.stock == 5
+
+
+def test_retired_payment_migration_restores_reservation_once(
+    auth_client, order_cart, order_product,
+):
+    response = auth_client.post(URL, payload(), format="json")
+    assert response.status_code == 201
+    pending = Order.objects.get(pk=response.json()["id"])
+    pending.payment_status = Order.Payment.PENDING
+    pending.payment_reference = uuid4()
+    pending.save(update_fields=["payment_status", "payment_reference"])
+    order_cart.items.create(product=order_product, quantity=1)
+
+    migration = import_module("orders.migrations.0005_release_unpaid_orders")
+    editor = SimpleNamespace(connection=connection)
+    migration.release_unpaid_orders(apps, editor)
+    migration.release_unpaid_orders(apps, editor)
+
+    pending.refresh_from_db()
+    order_product.refresh_from_db()
+    assert pending.status == Order.Status.CANCELLED
+    assert pending.payment_status == Order.Payment.FAILED
+    assert pending.payment_reference is not None
+    assert order_product.stock == 5
+    assert order_cart.items.get().quantity == 3

@@ -150,8 +150,9 @@
 }
 
 .order-header {
+  --order-thumb-size: 36px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(10ch, auto) 32px;
+  grid-template-columns: minmax(0, 1fr) calc(3 * var(--order-thumb-size) + 12px + 4ch) 15ch 32px;
   grid-template-areas: "identity preview total toggle";
   align-items: center;
   gap: 8px 14px;
@@ -228,19 +229,21 @@
 
 .order-preview {
   grid-area: preview;
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, var(--order-thumb-size)) minmax(0, 1fr);
   align-items: center;
   gap: 4px;
 }
 
 .order-preview .purchase-thumb {
   display: grid;
-  width: 36px;
+  width: var(--order-thumb-size);
   border: 1px solid var(--line);
   border-radius: 6px;
 }
 
 .order-preview-more {
+  grid-column: 4;
   color: var(--muted);
   font-size: .75rem;
   white-space: nowrap;
@@ -251,7 +254,9 @@
   justify-self: end;
   font-size: .92rem;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: end;
 }
 
 .order-chevron {
@@ -393,14 +398,11 @@
 
 @container (max-width: 500px) {
   .order-header {
+    --order-thumb-size: 27px;
     grid-template-columns: minmax(0, 1fr) auto 32px;
     grid-template-areas: "identity identity toggle" "preview total toggle";
     gap: 6px 8px;
     padding-inline: 10px;
-  }
-
-  .order-preview .purchase-thumb {
-    width: 27px;
   }
 
   .order-total {
@@ -423,6 +425,13 @@
 
   .order-item-subtotal {
     font-size: .78rem;
+  }
+}
+
+@container (max-width: 310px) {
+  .order-header {
+    --order-thumb-size: 23px;
+    grid-template-columns: minmax(105px, 1fr) minmax(0, auto) 32px;
   }
 }
 
@@ -774,6 +783,47 @@
 .checkout-total {
   margin: 14px 0 0;
   font-weight: 700;
+}
+
+.checkout-receipt,
+.order-confirmation {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.checkout-receipt {
+  margin: 0 0 10px;
+}
+
+.order-confirmation {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--success);
+}
+
+.order-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.order-confetti > span {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  animation: order-confetti-fall 1.7s ease-out both;
+}
+
+@keyframes order-confetti-fall {
+  to {
+    transform: translate(var(--drift), 100px) rotate(410deg);
+    opacity: 0;
+  }
 }
 
 @media (max-width: 720px) {

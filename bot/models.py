@@ -22,3 +22,14 @@ class DiscordAccount(models.Model):
     @property
     def is_linked(self):
         return self.discord_id is not None
+
+
+class StockAlert(models.Model):
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    product = models.ForeignKey("catalog.Product", on_delete=models.CASCADE)
+    last_attempt_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "product"], name="unique_user_stock_alert"),
+        ]

@@ -10,8 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=42">
-  <link rel="stylesheet" href="css/purchase.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/purchase.css?v=16">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/checkout-delivery.css?v=4">
 </head>
 <body class="page-shop">
   <header class="site-header is-solid" data-header>
@@ -162,24 +164,56 @@
           <input name="phone" type="tel" autocomplete="tel" required maxlength="32">
         </label>
         <p class="field-error" data-error-for="phone"></p>
-        <h2 data-i18n="checkout_delivery_title">Доставка</h2>
-        <label><span data-i18n="purchase_delivery">Спосіб доставки</span>
-          <select name="delivery_method">
-            <option value="pickup" data-i18n="purchase_pickup">Самовивіз</option>
-            <option value="nova_poshta" data-i18n="purchase_post">Нова пошта</option>
-          </select>
-        </label>
-        <p class="field-error" data-error-for="delivery_method"></p>
-        <fieldset data-shipping-fields hidden>
-          <label><span data-i18n="purchase_city">Місто</span>
-            <input name="city" autocomplete="address-level2" maxlength="100">
+        <section class="checkout-delivery" aria-labelledby="checkout-delivery-title">
+          <h2 id="checkout-delivery-title" data-i18n="checkout_delivery_title">Доставка</h2>
+          <label><span data-i18n="purchase_delivery">Спосіб доставки</span>
+            <span class="checkout-select">
+              <select name="delivery_method">
+                <option value="pickup" data-i18n="purchase_pickup">Самовивіз</option>
+                <option value="nova_poshta" data-i18n="purchase_post">Нова пошта</option>
+              </select>
+            </span>
           </label>
-          <p class="field-error" data-error-for="city"></p>
-          <label><span data-i18n="purchase_branch">Відділення Нової пошти</span>
-            <input name="np_branch" maxlength="120">
-          </label>
-          <p class="field-error" data-error-for="np_branch"></p>
-        </fieldset>
+          <p class="field-error" data-error-for="delivery_method"></p>
+          <fieldset class="checkout-shipping" data-shipping-fields hidden>
+            <legend data-i18n="checkout_point_kind">Де забрати замовлення</legend>
+            <div class="checkout-point-options">
+              <label><input type="radio" name="nova_poshta_kind" value="branch" checked>
+                <span data-i18n="checkout_point_branch">Відділення</span>
+              </label>
+              <label><input type="radio" name="nova_poshta_kind" value="locker">
+                <span data-i18n="checkout_point_locker">Поштомат</span>
+              </label>
+            </div>
+            <p class="delivery-directory-status" data-map-city-help hidden data-i18n="checkout_map_city">
+              Оберіть місто зі списку, щоб відкрити карту поштоматів.
+            </p>
+            <p class="field-error" data-error-for="nova_poshta_kind"></p>
+            <label><span data-i18n="purchase_city">Місто</span>
+              <input name="city" autocomplete="off" maxlength="100" placeholder="Почніть вводити назву міста"
+                aria-describedby="city-directory-status" aria-controls="city-suggestions">
+            </label>
+            <input type="hidden" name="city_selection">
+            <div id="city-suggestions" class="delivery-suggestions" data-city-suggestions hidden></div>
+            <p class="delivery-directory-status" id="city-directory-status" role="status" hidden></p>
+            <p class="field-error" data-error-for="city"></p>
+            <button class="btn btn-white checkout-map-toggle" type="button" data-point-map-toggle hidden
+              aria-expanded="false" aria-controls="delivery-map"><span>Показати поштомати на карті</span></button>
+            <div id="delivery-map" class="checkout-point-map" data-point-map hidden>
+              <div data-map-canvas class="checkout-point-map-canvas" role="region" aria-label="Карта поштоматів" hidden></div>
+              <p data-map-status role="status"></p>
+            </div>
+            <label><span data-point-label>Відділення Нової пошти</span>
+              <input name="np_branch" maxlength="120" autocomplete="off" placeholder="Номер або адреса відділення"
+                aria-describedby="branch-directory-status">
+            </label>
+            <div class="delivery-suggestions" data-branch-suggestions hidden></div>
+            <p class="checkout-selected-point" data-selected-point role="status" hidden></p>
+            <p class="delivery-directory-status" id="branch-directory-status" role="status" hidden></p>
+            <p class="field-error" data-error-for="np_branch"></p>
+          </fieldset>
+        </section>
+        <p class="checkout-receipt" data-i18n="checkout_payment_receipt">Оплата при отриманні</p>
         <label><span data-i18n="purchase_comment">Коментар</span>
           <textarea name="comment" rows="4" maxlength="2000"></textarea>
         </label>
@@ -252,9 +286,11 @@
     </div>
   </footer>
   <script src="js/api.js?v=10"></script>
-  <script src="js/i18n-en.js?v=25"></script>
-  <script src="js/i18n-zh.js?v=7"></script>
+  <script src="js/i18n-en.js?v=31"></script>
+  <script src="js/i18n-zh.js?v=13"></script>
   <script src="js/layout.js?v=12"></script>
-  <script src="js/purchase.js?v=14"></script>
+  <script src="js/purchase.js?v=17"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/delivery-search.js?v=6"></script>
 </body>
 </html>

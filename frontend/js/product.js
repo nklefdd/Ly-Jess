@@ -67,8 +67,78 @@ function render() {
 const SHELF_LIMIT = 6;
 const relatedShelf = document.querySelector("[data-product-related]");
 const recommendationsShelf = document.querySelector("[data-product-recommendations]");
+const recentShelf = document.querySelector("[data-product-recent]");
+const alertSection = document.querySelector("[data-stock-alert]");
+const alertButton = alertSection.querySelector("[data-stock-toggle]");
+const alertFeedback = alertSection.querySelector("[data-stock-feedback]");
+const recentKey = "lyjess-recent-products";
+const alertPath = "/products/" + productId + "/stock-alert";
 let relatedProducts = [];
 let recommendedProducts = [];
+let recentProducts = [];
+let alertState = null;
+let alertBusy = false;
+let alertFailed = false;
+
+function renderStockAlert() {
+  alertSection.hidden = product.stock > 0;
+  if (alertSection.hidden) return;
+  alertSection.querySelector("[data-stock-login]").hidden = Boolean(tokens.access);
+  alertSection.querySelector("[data-stock-link]").hidden = alertState?.linked !== false;
+  alertButton.hidden = !alertState?.linked && !alertState?.subscribed && !alertFailed;
+  alertButton.disabled = alertBusy;
+  alertButton.textContent = alertFailed && !alertState
+    ? t("Повторити спробу", "Try again", "重试")
+    : alertState?.subscribed
+      ? t("Скасувати сповіщення", "Cancel alert", "取消提醒")
+      : t("Сповістити, коли з’явиться", "Notify me when available", "有货时通知我");
+  alertButton.setAttribute("aria-pressed", String(Boolean(alertState?.subscribed)));
+  alertFeedback.textContent = alertFailed
+    ? t("Не вдалося оновити сповіщення.", "Could not update the alert.", "无法更新提醒。")
+    : alertState?.subscribed
+      ? t("Напишемо в Discord, коли товар з’явиться.", "We’ll message you on Discord when it returns.", "补货后我们会在 Discord 通知你。")
+      : "";
+}
+
+async function updateStockAlert(method) {
+  alertBusy = true;
+  alertFailed = false;
+  renderStockAlert();
+  try {
+    const result = await api(alertPath, {method});
+    alertState = method === "GET"
+      ? result
+      : {...alertState, subscribed: method === "POST"};
+  } catch (error) {
+    if (error.status === 409) {
+      try { alertState = await api(alertPath); } catch {}
+    }
+    alertFailed = true;
+  } finally {
+    alertBusy = false;
+    renderStockAlert();
+  }
+}
+
+alertButton.addEventListener("click", () => {
+  updateStockAlert(!alertState ? "GET" : alertState.subscribed ? "DELETE" : "POST");
+});
+
+async function loadRecentProducts() {
+  let ids = [];
+  try {
+    const previous = JSON.parse(localStorage.getItem(recentKey) || "[]");
+    if (Array.isArray(previous)) {
+      ids = [...new Set(previous)].filter(id => Number.isSafeInteger(id) && id > 0
+        && id !== product.id).slice(0, SHELF_LIMIT);
+    }
+  } catch {}
+  try { localStorage.setItem(recentKey, JSON.stringify([product.id, ...ids])); } catch {}
+
+  const results = await Promise.allSettled(ids.map(fetchProduct));
+  recentProducts = results.filter(result => result.status === "fulfilled").map(result => result.value);
+  renderShelves();
+}
 
 function selectShelf(candidates, excluded) {
   const names = new Set(excluded.map(item => item.name.trim().toLowerCase()));
@@ -84,7 +154,11 @@ function selectShelf(candidates, excluded) {
 }
 
 function renderShelves() {
-  [[relatedShelf, relatedProducts], [recommendationsShelf, recommendedProducts]].forEach(([section, entries]) => {
+  [
+    [relatedShelf, relatedProducts],
+    [recommendationsShelf, recommendedProducts],
+    [recentShelf, recentProducts],
+  ].forEach(([section, entries]) => {
     section.hidden = !entries.length;
     if (entries.length) renderShopCards(section.querySelector(".product-shelf-grid"), entries);
   });
@@ -120,6 +194,7 @@ document.addEventListener("langchange", () => {
   if (product) {
     render();
     renderShelves();
+    renderStockAlert();
   }
 });
 
@@ -133,7 +208,10 @@ if (Number.isInteger(productId) && productId > 0) {
     .then((data) => {
       product = data;
       render();
+      renderStockAlert();
+      if (product.stock === 0 && tokens.access) updateStockAlert("GET");
       loadShelves();
+      loadRecentProducts();
     })
     .catch(showMissing);
 } else {
