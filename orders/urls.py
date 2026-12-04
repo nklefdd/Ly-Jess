@@ -1,9 +1,12 @@
 from django.urls import path
 
-from .views import OrdersView, OrderStatusView, OrderView
+from . import views
 
 urlpatterns = [
-    path("orders", OrdersView.as_view()),
-    path("orders/<int:pk>", OrderView.as_view()),
-    path("orders/<int:pk>/status", OrderStatusView.as_view()),
+    path("delivery/cities", views.DeliveryCitiesView.as_view()),
+    path("delivery/branches", views.DeliveryBranchesView.as_view()),
+    path("delivery/lockers", views.DeliveryLockerMapView.as_view()),
+    path("orders", views.OrdersView.as_view()),
+    path("orders/<int:pk>", views.OrderView.as_view()),
+    path("orders/<int:pk>/status", views.OrderStatusView.as_view()),
 ]
