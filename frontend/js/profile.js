@@ -1,7 +1,8 @@
 const profileForm = document.getElementById("profile-form");
 const passwordForm = document.getElementById("password-form");
 const savedMessage = document.getElementById("saved");
-const passwordSaved = document.getElementById("password-saved");
+const profileError = document.querySelector("[data-profile-error]");
+const retryProfile = document.querySelector("[data-profile-retry]");
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const panels = [...document.querySelectorAll("[data-panel-tab]")];
 const TAB_NAMES = tabs.map((tab) => tab.dataset.tab);
@@ -55,11 +56,17 @@ function fillProfile(user) {
 async function loadProfile() {
   try {
     fillProfile(await api("/auth/me"));
-  } catch {
-    tokens.clear();
-    window.location.href = "login.html";
+  } catch (error) {
+    if (error.status === 401) {
+      tokens.clear();
+      window.location.replace("login.html");
+      return;
+    }
+    profileError.hidden = false;
   }
 }
+
+retryProfile.addEventListener("click", () => window.location.reload());
 
 profileForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -76,12 +83,10 @@ profileForm.addEventListener("submit", async (event) => {
 
 passwordForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  passwordSaved.textContent = "";
   try {
     await api("/auth/change-password", { method: "POST", body: formData(passwordForm) });
-    showErrors(passwordForm, { message: "", details: {} });
-    passwordForm.reset();
-    passwordSaved.textContent = t("Пароль змінено.", "Password changed.");
+    tokens.clear();
+    window.location.href = "login.html?password_changed=1";
   } catch (error) {
     showErrors(passwordForm, error);
   }

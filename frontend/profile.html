@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=32">
-  <link rel="stylesheet" href="css/purchase.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=42">
+  <link rel="stylesheet" href="css/purchase.css?v=15">
 </head>
 <body class="page-account">
   <header class="site-header is-solid" data-header>
@@ -54,6 +54,7 @@
     <nav class="main-nav wrap" data-nav>
         <a href="index.html" data-i18n="nav_home">Головна</a>
         <a href="catalog.html" data-i18n="nav_products">Товари</a>
+        <a href="brands.html" data-i18n="nav_brands">Бренди</a>
         <a href="about.html" data-i18n="nav_about">Про нас</a>
     </nav>
   </header>
@@ -82,6 +83,7 @@
     </div>
     <nav class="drawer-nav">
       <a href="catalog.html" data-i18n="nav_products">Товари</a>
+      <a href="brands.html" data-i18n="nav_brands">Бренди</a>
       <a href="about.html" data-i18n="nav_about">Про нас</a>
     </nav>
     <div class="drawer-card">
@@ -163,8 +165,16 @@
       </aside>
 
       <div class="account-content">
+        <div data-profile-error hidden>
+          <p class="form-error" role="alert" data-i18n="profile_load_failed">Не вдалося завантажити профіль. Спробуйте ще раз.</p>
+          <button class="btn btn-white" type="button" data-profile-retry data-i18n="profile_retry">Спробувати ще раз</button>
+        </div>
         <section class="account-panel" role="tabpanel" data-panel-tab="orders" hidden>
           <h1 data-i18n="acc_orders">Мої замовлення</h1>
+          <label class="shop-search orders-search" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" data-order-search placeholder="Пошук номера або товару" aria-label="Пошук номера або товару">
+          </label>
           <div class="account-empty">
             <span class="panel-icon"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z"/><path d="M4 7.5L12 11l8-3.5M12 11v9"/></svg></span>
             <h3 data-i18n="acc_orders_empty">У вас ще немає замовлень</h3>
@@ -251,7 +261,6 @@
             </label>
             <p class="field-error" data-error-for="new_password_confirmation"></p>
             <p class="form-error"></p>
-            <p id="password-saved" class="success"></p>
             <button class="btn btn-orange" type="submit" data-i18n="acc_change_pw_btn">Змінити пароль</button>
           </form>
         </section>
@@ -329,12 +338,12 @@
       </div>
     </form>
   </dialog>
-  <script src="js/api.js?v=9"></script>
-  <script src="js/i18n-en.js?v=20"></script>
-  <script src="js/i18n-zh.js?v=2"></script>
+  <script src="js/api.js?v=10"></script>
+  <script src="js/i18n-en.js?v=27"></script>
+  <script src="js/i18n-zh.js?v=9"></script>
   <script src="js/layout.js?v=12"></script>
-  <script src="js/purchase.js?v=11"></script>
-  <script src="js/profile.js?v=12"></script>
+  <script src="js/purchase.js?v=14"></script>
+  <script src="js/profile.js?v=13"></script>
   <script src="js/discord.js?v=9"></script>
 </body>
 </html>
