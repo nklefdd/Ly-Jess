@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=42">
+  <link rel="stylesheet" href="css/style.css?v=43">
   <link rel="stylesheet" href="css/purchase.css?v=15">
 </head>
 <body class="page-shop">
@@ -165,6 +165,12 @@
             <span class="item-availability" data-stock-status></span>
             <span data-sku></span>
           </div>
+          <div class="stock-alert-controls" data-stock-alert hidden>
+            <a class="btn btn-white" href="login.html" data-stock-login hidden data-i18n="stock_login">Увійти для сповіщення</a>
+            <a class="btn btn-white" href="profile.html#discord" data-stock-link hidden data-i18n="stock_link">Прив’язати Discord</a>
+            <button class="btn btn-white" type="button" data-stock-toggle hidden></button>
+            <p data-stock-feedback role="status"></p>
+          </div>
           <h2 class="item-section-title" data-i18n="product_description">Опис товару</h2>
           <p class="item-desc" data-desc></p>
           <dl class="item-specs">
@@ -181,6 +187,10 @@
       </section>
       <section class="product-shelf" data-product-recommendations aria-labelledby="recommendations-title" hidden>
         <h2 id="recommendations-title" data-i18n="product_recommendations">Рекомендуємо</h2>
+        <div class="product-shelf-grid"></div>
+      </section>
+      <section class="product-shelf" data-product-recent aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title" data-i18n="product_recent">Нещодавно переглянуті</h2>
         <div class="product-shelf-grid"></div>
       </section>
       <p class="shop-empty" data-missing hidden data-i18n="no_product">Товар не знайдено.</p>
@@ -248,11 +258,11 @@
     </div>
   </footer>
   <script src="js/api.js?v=10"></script>
-  <script src="js/i18n-en.js?v=26"></script>
-  <script src="js/i18n-zh.js?v=8"></script>
+  <script src="js/i18n-en.js?v=28"></script>
+  <script src="js/i18n-zh.js?v=10"></script>
   <script src="js/layout.js?v=12"></script>
   <script src="js/purchase.js?v=14"></script>
   <script src="js/shop.js?v=5"></script>
-  <script src="js/product.js?v=5"></script>
+  <script src="js/product.js?v=6"></script>
 </body>
 </html>
