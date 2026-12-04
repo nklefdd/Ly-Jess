@@ -4,6 +4,11 @@ const brandFilter = document.querySelector("[data-brand-filter]");
 const clearBrand = brandFilter.querySelector("[data-clear-brand]");
 const search = document.querySelector("[data-search]");
 const sort = document.querySelector("[data-sort]");
+const filterForm = document.querySelector("[data-catalog-filters]");
+const filterError = filterForm.querySelector("[data-filter-error]");
+const minimum = filterForm.elements.min_price;
+const maximum = filterForm.elements.max_price;
+const inStock = filterForm.elements.in_stock;
 const catalogStatus = document.querySelector("[data-catalog-status]");
 const empty = document.querySelector("[data-empty]");
 const moreButton = document.querySelector("[data-more]");
@@ -22,6 +27,24 @@ let searchTimer;
 search.value = params.get("q") || "";
 const sortParam = params.get("ordering");
 sort.value = ["price", "-price", "-id"].includes(sortParam) ? sortParam : "";
+minimum.value = params.get("min_price") || "";
+maximum.value = params.get("max_price") || "";
+inStock.checked = params.get("in_stock") === "true";
+if (!validPriceRange()) minimum.value = maximum.value = "";
+let appliedFilters = stockAndPriceFilters();
+
+function validPriceRange() {
+  return minimum.validity.valid && maximum.validity.valid
+    && (!minimum.value || !maximum.value || minimum.valueAsNumber <= maximum.valueAsNumber);
+}
+
+function stockAndPriceFilters() {
+  return Object.fromEntries([
+    ["in_stock", inStock.checked ? "true" : ""],
+    ["min_price", minimum.value],
+    ["max_price", maximum.value],
+  ].filter(([, value]) => value !== ""));
+}
 
 function renderChips() {
   const items = [{slug: "all", label: t("Усі", "All", "全部")}].concat(
@@ -55,7 +78,7 @@ function showError() {
 
 async function loadProducts({ append = false } = {}) {
   const id = ++requestId;
-  const query = { page, page_size: PAGE_SIZE };
+  const query = { page, page_size: PAGE_SIZE, ...appliedFilters };
   if (activeCategory !== "all") query.category = activeCategory;
   if (activeBrand) query.brand = activeBrand;
   if (search.value.trim()) query.search = search.value.trim();
@@ -76,7 +99,7 @@ async function loadProducts({ append = false } = {}) {
 }
 
 function updateUrl() {
-  const next = new URLSearchParams();
+  const next = new URLSearchParams(appliedFilters);
   if (activeCategory !== "all") next.set("cat", activeCategory);
   if (activeBrand) next.set("brand", activeBrand);
   if (search.value.trim()) next.set("q", search.value.trim());
@@ -109,6 +132,19 @@ clearBrand.addEventListener("click", () => {
 });
 
 sort.addEventListener("change", reload);
+filterForm.addEventListener("submit", event => {
+  event.preventDefault();
+  filterError.hidden = validPriceRange();
+  if (!filterError.hidden) return;
+  appliedFilters = stockAndPriceFilters();
+  reload();
+});
+filterForm.addEventListener("input", () => { filterError.hidden = true; });
+filterForm.addEventListener("reset", () => {
+  filterError.hidden = true;
+  appliedFilters = {};
+  reload();
+});
 
 search.addEventListener("input", () => {
   clearTimeout(searchTimer);
@@ -128,6 +164,8 @@ function localizeControls() {
   search.placeholder = t("Пошук товарів", "Search products");
   search.setAttribute("aria-label", search.placeholder);
   sort.setAttribute("aria-label", t("Сортувати товари", "Sort products", "商品排序"));
+  filterError.textContent = t("Ціна від має бути меншою або рівною ціні до.",
+    "The minimum price must be less than or equal to the maximum price.", "最低价格不能高于最高价格。");
 }
 
 document.addEventListener("langchange", () => {

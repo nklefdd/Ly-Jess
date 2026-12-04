@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=42">
+  <link rel="stylesheet" href="css/style.css?v=43">
   <link rel="stylesheet" href="css/purchase.css?v=15">
 </head>
 <body class="page-shop">
@@ -162,6 +162,18 @@
           </div>
         </div>
         <div class="chips" data-chips></div>
+        <form class="catalog-availability" data-catalog-filters>
+          <label><input type="checkbox" name="in_stock"> <span data-i18n="catalog_in_stock">Лише в наявності</span></label>
+          <label><span data-i18n="catalog_min_price">Ціна від, ₴</span>
+            <input type="number" name="min_price" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+          </label>
+          <label><span data-i18n="catalog_max_price">Ціна до, ₴</span>
+            <input type="number" name="max_price" min="0" max="99999999.99" step="0.01" inputmode="decimal">
+          </label>
+          <button class="btn btn-orange" type="submit" data-i18n="catalog_apply">Застосувати</button>
+          <button class="btn btn-white" type="reset" data-i18n="catalog_reset">Скинути</button>
+          <p class="field-error" data-filter-error role="status" hidden></p>
+        </form>
         <div class="catalog-brand-filter" data-brand-filter hidden>
           <button type="button" class="chip is-active" data-clear-brand><span data-brand-value></span><span aria-hidden="true">×</span></button>
           <a href="brands.html" data-i18n="catalog_all_brands">Усі бренди</a>
@@ -235,11 +247,11 @@
     </div>
   </footer>
   <script src="js/api.js?v=10"></script>
-  <script src="js/i18n-en.js?v=25"></script>
-  <script src="js/i18n-zh.js?v=7"></script>
+  <script src="js/i18n-en.js?v=28"></script>
+  <script src="js/i18n-zh.js?v=10"></script>
   <script src="js/layout.js?v=12"></script>
   <script src="js/purchase.js?v=14"></script>
   <script src="js/shop.js?v=5"></script>
-  <script src="js/catalog.js?v=10"></script>
+  <script src="js/catalog.js?v=11"></script>
 </body>
 </html>
