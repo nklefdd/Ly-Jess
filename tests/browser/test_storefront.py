@@ -7,8 +7,9 @@ from threading import Thread
 import pytest
 from django.contrib.auth import get_user_model
 
+from bot.models import DiscordAccount
 from catalog.models import Category, Product
-from orders.models import Order
+from orders.models import Order, OrderItem
 
 expect = pytest.importorskip("playwright.sync_api").expect
 pytestmark = pytest.mark.browser
@@ -93,12 +94,41 @@ def sign_in(page, storefront, password=PASSWORD):
     form.locator("[name=password]").fill(password)
     form.locator("[type=submit]").click()
     expect(page).to_have_url(f"{storefront}/profile.html")
+    expect(page.locator("[data-user-name]")).to_have_text("Олена Коваль")
 
 
 def add_to_cart(page, storefront, product):
     page.goto(f"{storefront}/product.html?id={product.pk}")
     page.locator("[data-product-purchase] [data-purchase-action=add]").click()
     expect(page.locator("[data-cart-summary] a")).to_be_visible()
+
+
+def test_order_thumbnails_start_in_the_same_column(page, storefront, buyer, store_products):
+    for count, total in enumerate(["95.00", "18094.38", "8396.00", "94530.00"], start=1):
+        order = Order.objects.create(
+            user=buyer, full_name="Олена Коваль", phone=buyer.phone, delivery_method="pickup",
+            total=total,
+        )
+        for position in range(count):
+            product = store_products[position % len(store_products)]
+            OrderItem.objects.create(
+                order=order, product=product, name=product.name, price=product.price, quantity=1,
+            )
+
+    sign_in(page, storefront)
+    previews = page.locator(".order-preview")
+    expect(previews).to_have_count(4)
+    expect(page.locator(".order-preview-more")).to_have_text("+1")
+    for width in (1280, 390, 320):
+        page.set_viewport_size({"width": width, "height": 850})
+        positions = [
+            preview.locator(".purchase-thumb").first.bounding_box()["x"]
+            for preview in previews.all()
+        ]
+        assert max(positions) - min(positions) < 1
+        assert page.locator(".order-header").evaluate_all(
+            "(rows) => rows.every(row => row.scrollWidth <= row.clientWidth)"
+        )
 
 
 def test_buyer_journey_from_registration_to_cancellation(page, storefront, store_products):
@@ -112,6 +142,7 @@ def test_buyer_journey_from_registration_to_cancellation(page, storefront, store
     form.locator("[type=checkbox]").check()
     form.locator("[type=submit]").click()
     expect(page).to_have_url(f"{storefront}/profile.html")
+    expect(page.locator("[data-user-name]")).to_have_text("Олена")
 
     page.goto(f"{storefront}/brands.html")
     page.locator("[data-brand-search]").fill("Royal Canin")
@@ -134,6 +165,8 @@ def test_buyer_journey_from_registration_to_cancellation(page, storefront, store
     actual = Order.objects.get()
     expect(order.locator(".order-heading")).to_contain_text(str(actual.number))
     expect(page.locator("[data-panel-tab=orders] p.success")).to_be_visible()
+    expect(page.locator(".order-confirmation")).to_contain_text("Дякуємо за замовлення")
+    expect(page.locator(".order-confetti > span")).to_have_count(28)
     product.refresh_from_db()
     assert product.stock == 4
 
@@ -288,3 +321,126 @@ def test_homepage_and_catalog_fit_the_viewport(width, page, storefront, store_pr
     page.locator(".home-category").click()
     expect(page.locator("[data-grid] .shop-card")).to_have_count(3)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_catalog_filters_combine_with_brand_and_survive_reload(page, storefront, store_products):
+    Product.objects.filter(pk=store_products[1].pk).update(stock=0)
+    page.goto(f"{storefront}/catalog.html?brand=Royal+Canin")
+    filters = page.locator("[data-catalog-filters]")
+    cards = page.locator("[data-grid] .shop-card h3")
+    expect(cards).to_have_count(2)
+    filters.locator("[name=in_stock]").check()
+    filters.locator("[name=min_price]").fill("80")
+    filters.locator("[name=max_price]").fill("130")
+    filters.locator("[type=submit]").click()
+    expect(cards).to_have_text(["Royal Canin Mini Adult"])
+    page.reload()
+    expect(cards).to_have_text(["Royal Canin Mini Adult"])
+    expect(filters.locator("[name=in_stock]")).to_be_checked()
+    filters.locator("[name=max_price]").fill("70")
+    filters.locator("[type=submit]").click()
+    expect(filters.locator("[data-filter-error]")).to_be_visible()
+    filters.locator("[type=reset]").click()
+    expect(cards).to_have_count(2)
+
+
+def test_recent_products_exclude_current_and_follow_visit_order(page, storefront, store_products):
+    for product in store_products:
+        page.goto(f"{storefront}/product.html?id={product.pk}")
+        expect(page.locator("[data-name]")).to_have_text(product.name)
+    recent = page.locator("[data-product-recent] .shop-card h3")
+    expect(recent).to_have_text([store_products[1].name, store_products[0].name])
+    page.reload()
+    expect(recent).to_have_text([store_products[1].name, store_products[0].name])
+
+
+def test_stock_alert_can_be_toggled_from_product_page(page, storefront, buyer, store_products):
+    product = store_products[0]
+    Product.objects.filter(pk=product.pk).update(stock=0)
+    DiscordAccount.objects.create(user=buyer, discord_id="123456789")
+    sign_in(page, storefront)
+    page.goto(f"{storefront}/product.html?id={product.pk}")
+    toggle = page.locator("[data-stock-toggle]")
+    expect(toggle).to_have_text("Сповістити, коли з’явиться")
+    toggle.click()
+    expect(toggle).to_have_text("Скасувати сповіщення")
+    page.reload()
+    expect(toggle).to_have_text("Скасувати сповіщення")
+    toggle.click()
+    expect(toggle).to_have_text("Сповістити, коли з’явиться")
+
+
+@pytest.mark.parametrize("kind", ["branch", "locker"])
+def test_checkout_selects_branch_or_locker(
+    kind, page, storefront, buyer, store_products, monkeypatch,
+):
+    if kind == "locker":
+        page.set_viewport_size({"width": 390, "height": 850})
+    city_id = "8d5a980d-391c-11dd-90d9-001a92567626"
+    point = "Поштомат №67" if kind == "locker" else "Відділення №67"
+    point += ": вул. Данькевича, 16"
+
+    def lookup(method, **properties):
+        assert properties["CityRef"] == city_id
+        return [{
+            "Ref": "point-67", "Description": point, "Latitude": "50.52", "Longitude": "30.61",
+            "CategoryOfWarehouse": "Postomat" if kind == "locker" else "Branch",
+        }]
+
+    def city_page(method, **properties):
+        assert method == "getCities"
+        assert properties["FindByString"] == "К"
+        if properties["Page"] == "1":
+            return [{"Ref": "8d5a980d-391c-11dd-90d9-001a92567625",
+                     "Description": "Канів", "AreaDescription": "Черкаська"}], 31
+        return [{"Ref": city_id, "Description": "Київ", "AreaDescription": "Київська"}], 31
+
+    def locker_page(method, **properties):
+        assert method == "getWarehouses"
+        assert properties["CityRef"] == city_id
+        assert properties["map_points"] is True
+        if properties["Page"] == "1":
+            return [
+                {"id": "first", "name": "Поштомат №100", "coordinates": [50.50, 30.57]},
+                {"id": "last", "name": "Поштомат №200", "coordinates": [50.55, 30.65]},
+            ], 1001
+        return [{"id": "point-67", "name": point, "coordinates": [50.52, 30.61]}], 1001
+
+    monkeypatch.setattr("orders.views.directory_page", city_page)
+    monkeypatch.setattr("orders.nova_poshta.directory_lookup", lookup)
+    monkeypatch.setattr("orders.nova_poshta.directory_page", locker_page)
+    sign_in(page, storefront)
+    add_to_cart(page, storefront, store_products[0])
+    page.locator("[data-cart-summary] a").click()
+    form = page.locator("[data-checkout-form]")
+    form.locator("[name=delivery_method]").select_option("nova_poshta")
+    form.locator(f"[name=nova_poshta_kind][value={kind}]").check()
+    city = form.locator("[name=city]")
+    city.fill("К")
+    expect(form.locator("[name=np_branch]")).to_be_disabled()
+    assert not city.evaluate("(field) => field.checkValidity()")
+    expect(form.get_by_role("button", name="Канів Черкаська")).to_be_visible()
+    form.locator(".delivery-suggestion-more").click()
+    form.get_by_role("button", name="Київ Київська").click()
+    if kind == "locker":
+        expect(form.locator("[name=np_branch]")).to_have_value("")
+        expect(form.locator("[data-map-canvas]")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        form.get_by_title(point, exact=True).click()
+        expect(form.locator(".checkout-locker-marker.is-selected")).to_have_count(1)
+        form.locator("[data-point-map-toggle]").click()
+        form.locator("[data-point-map-toggle]").click()
+        expect(form.locator(".checkout-locker-marker.is-selected")).to_have_count(1)
+    else:
+        expect(form.locator("[data-point-map-toggle]")).not_to_be_visible()
+        form.locator("[name=np_branch]").fill("67")
+        form.locator("[data-branch-suggestions] button").click()
+    expect(form.locator("[name=np_branch]")).to_have_value(point)
+    expect(form.locator("[data-selected-point]")).to_contain_text(point)
+    form.locator("[type=submit]").click()
+    expect(page.locator(".order-details")).to_have_count(1)
+    label = "Поштомат" if kind == "locker" else "Відділення"
+    expect(page.locator(".order-delivery dt")).to_have_text(["Місто", label])
+    order = Order.objects.get()
+    assert order.city == "Київ"
+    assert order.np_branch == point
