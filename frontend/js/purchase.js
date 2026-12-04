@@ -3,6 +3,7 @@ const purchase = (() => {
   const favoritesPanel = document.querySelector('[data-panel="favorites"]');
   const orderPanel = document.querySelector('[data-panel-tab="orders"]');
   const cancelDialog = document.querySelector("[data-order-cancel]");
+  const orderSearch = orderPanel?.querySelector("[data-order-search]");
   const profileFavorites = document.querySelector('[data-panel-tab="favorites"]');
   const checkoutForm = document.querySelector("[data-checkout-form]");
   const placedOrderKey = "ly-jess-placed-order";
@@ -23,7 +24,8 @@ const purchase = (() => {
   let cart = null;
   let favorites = null;
   let orders = null;
-  let cancelledOrderId = null;
+  let cancelledOrderNumber = null;
+  const expandedOrders = new Set(placedOrderId ? [placedOrderId] : []);
   let busy = false;
   const errors = {};
   const loadRevision = {};
@@ -143,12 +145,10 @@ const purchase = (() => {
     }
   }
 
-  function productRow(product, price, note = "") {
-    const row = make("div", "", "purchase-row purchase-product-row");
-    const url = `product.html?id=${product.id}`;
-    const thumb = link("", url, "purchase-thumb");
+  function productThumbnail(product, url) {
+    const thumb = url ? link("", url, "purchase-thumb") : make("span", "", "purchase-thumb");
     thumb.setAttribute("aria-hidden", "true");
-    thumb.tabIndex = -1;
+    if (url) thumb.tabIndex = -1;
     const placeholder = make("span", "", "purchase-photo-placeholder");
     thumb.append(placeholder);
     const path = product.image || product.images?.[0];
@@ -166,6 +166,13 @@ const purchase = (() => {
       } catch {}
     }
 
+    return thumb;
+  }
+
+  function productRow(product, price, note = "") {
+    const row = make("div", "", "purchase-row purchase-product-row");
+    const url = `product.html?id=${product.id}`;
+    const thumb = productThumbnail(product, url);
     const details = make("div", "", "purchase-item-info");
     details.append(link(product.name, url, "purchase-item-name"));
     const meta = [product.size, note].filter(Boolean).join(" · ");
@@ -173,6 +180,12 @@ const purchase = (() => {
     details.append(make("strong", money(price), "purchase-item-price"));
     row.append(thumb, details);
     return {row, details};
+  }
+
+  function updateCheckoutSubmit() {
+    if (checkoutForm) {
+      checkoutForm.querySelector('[type="submit"]').disabled = busy || !cart?.items.length;
+    }
   }
 
   function renderCheckout(items, count) {
@@ -184,7 +197,7 @@ const purchase = (() => {
     ));
     summary.textContent = count ? t("Разом: ", "Total: ") + money(cart.total)
       : t("Кошик порожній.", "Your cart is empty.");
-    checkoutForm.querySelector('[type="submit"]').disabled = !count || busy;
+    updateCheckoutSubmit();
   }
 
   function renderCart() {
@@ -250,75 +263,129 @@ const purchase = (() => {
     document.querySelectorAll('[data-purchase-action="favorite"]').forEach(markFavorite);
   }
 
+  function orderItemRow(item, numberFormatter) {
+    const row = make("li", "", "order-item");
+    const url = `product.html?id=${item.product}`;
+    const info = make("div", "", "order-item-info");
+    const unitPrice = money(item.price);
+    const meta = [item.size, t(`${unitPrice} / шт.`, `${unitPrice} each`, `每件 ${unitPrice}`)]
+      .filter(Boolean).join(" · ");
+    info.append(link(item.name, url, "purchase-item-name"), make("span", meta, "purchase-item-meta"));
+    const amounts = make("div", "", "order-item-amounts");
+    amounts.append(make("span", `×${numberFormatter.format(item.quantity)}`, "order-item-quantity"),
+      make("strong", money(item.quantity * Number(item.price)), "order-item-subtotal"));
+    row.append(productThumbnail(item, url), info, amounts);
+    return row;
+  }
+
+  const orderNumber = order => order.number ?? order.id;
+
   function renderOrders() {
+    if (!orderPanel) return;
+    const numberFormatter = new Intl.NumberFormat(getLocale());
+    const dateFormatter = new Intl.DateTimeFormat(getLocale(), {dateStyle: "medium", timeZone: "Europe/Kyiv"});
     const labels = {
-      new: t("Нове", "New"), confirmed: t("Підтверджене", "Confirmed"),
-      shipped: t("Відправлене", "Shipped"), delivered: t("Доставлене", "Delivered"),
+      new: t("Нове", "New", "新订单"), confirmed: t("Підтверджене", "Confirmed", "已确认"),
+      shipped: t("Відправлене", "Shipped", "已发货"), delivered: t("Доставлене", "Delivered", "已送达"),
       cancelled: t("Скасовано", "Cancelled", "已取消"),
     };
-    const rows = (orders ?? []).map(order => {
-      const row = make("article", "", "purchase-row order-details");
+    const searchLabel = t("Пошук номера або товару", "Find an order number or product", "搜索订单号或商品");
+    orderSearch.placeholder = searchLabel;
+    orderSearch.setAttribute("aria-label", searchLabel);
+    orderSearch.closest("label").hidden = !orders?.length;
+    const term = orderSearch.value.trim().replace(/^[№#]\s*/, "").toLocaleLowerCase(getLocale());
+    const matching = (orders ?? []).filter(order => !term
+      || String(orderNumber(order)).includes(term)
+      || order.items.some(item => item.name.toLocaleLowerCase(getLocale()).includes(term)));
+    const rows = matching.map(order => {
+      const number = orderNumber(order);
+      const row = make("details", "", "purchase-row order-details");
       row.dataset.orderId = order.id;
-      const headline = make("header", "", "order-header");
-      const heading = make("h2", t(`Замовлення №${order.id}`, `Order #${order.id}`, `订单 #${order.id}`), "order-heading");
-      heading.tabIndex = -1;
-      const pickup = order.delivery_method === "pickup";
-      const delivery = make("span", pickup ? t("Самовивіз", "Pickup", "自提")
-        : t("Нова пошта", "Nova Poshta", "Nova Poshta"), "order-chip order-method");
-      const status = make("span", "", "order-chip order-status");
-      if (order.status === "cancelled") {
-        status.classList.add("is-cancelled");
-        status.innerHTML = '<svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-      }
-      status.append(labels[order.status]);
-      headline.append(heading, delivery, status, make("strong", money(order.total), "order-total"));
-      const items = make("div", "", "order-items");
-      items.setAttribute("role", "list");
-      order.items.forEach(item => {
-        const product = {id: item.product, name: item.name, image: item.image, size: item.size};
-        const {row: line} = productRow(product, item.quantity * Number(item.price),
-          `${item.quantity} × ${money(item.price)}`);
-        line.setAttribute("role", "listitem");
-        items.append(line);
+      row.open = expandedOrders.has(order.id);
+      row.addEventListener("toggle", () => {
+        if (row.open) expandedOrders.add(order.id);
+        else expandedOrders.delete(order.id);
       });
-      row.append(headline, items);
-      const canCancel = ["new", "confirmed"].includes(order.status);
-      if (!pickup || canCancel) {
-        const footer = make("footer", "", "order-footer");
-        if (!pickup) {
-          const address = make("dl", "", "order-delivery");
-          const branch = order.np_branch.trim();
-          const destination = [
-            [t("Місто", "City", "城市"), order.city],
-            [t("Відділення", "Branch", "网点"), /^\d+$/.test(branch) ? `№${branch}` : branch],
-          ];
-          destination.forEach(([label, value]) => {
-            if (!value) return;
-            const field = make("div");
-            field.append(make("dt", label), make("dd", value));
-            address.append(field);
-          });
-          footer.append(address);
-        }
-        if (canCancel) {
-          footer.append(button(t("Скасувати замовлення", "Cancel order"), "cancel", order.id));
-        }
-        row.append(footer);
+
+      const headline = make("summary", "", "order-header");
+      const identity = make("div", "", "order-identity");
+      const reference = make("div", "", "order-reference");
+      reference.append(make("strong", t(`Замовлення №${number}`, `Order #${number}`, `订单 #${number}`), "order-heading"));
+      if (order.created_at) {
+        const date = make("time", dateFormatter.format(new Date(order.created_at)), "order-date");
+        date.dateTime = order.created_at;
+        reference.append(date);
       }
+      const status = make("span", labels[order.status], "order-chip order-status");
+      status.dataset.orderStatus = order.status;
+      identity.append(reference, status);
+
+      const thumbs = make("span", "", "order-preview");
+      thumbs.setAttribute("aria-hidden", "true");
+      thumbs.append(...order.items.slice(0, 3).map(item => productThumbnail(item)));
+      if (order.items.length > 3) {
+        thumbs.append(make("span", `+${numberFormatter.format(order.items.length - 3)}`, "order-preview-more"));
+      }
+
+      const total = make("strong", money(order.total), "order-total");
+      const chevron = make("span", "", "order-chevron");
+      chevron.setAttribute("aria-hidden", "true");
+      chevron.innerHTML = '<svg class="stroke" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
+      headline.append(identity, thumbs, total, chevron);
+
+      const expanded = make("div", "", "order-expanded");
+      const items = make("ul", "", "order-items");
+      items.append(...order.items.map(item => orderItemRow(item, numberFormatter)));
+      const footer = make("aside", "", "order-footer");
+      const pickup = order.delivery_method === "pickup";
+      const delivery = pickup ? t("Самовивіз", "Pickup", "自提") : t("Нова пошта", "Nova Poshta", "Nova Poshta");
+      footer.append(make("p", t("Отримання", "Delivery method", "配送方式"), "order-footer-label"),
+        make("strong", delivery, "order-chip order-method"));
+      if (!pickup) {
+        const address = make("dl", "", "order-delivery");
+        const branch = order.np_branch.trim();
+        const destination = [
+          [t("Місто", "City", "城市"), order.city],
+          [t("Відділення", "Branch", "网点"), /^\d+$/.test(branch) ? `№${branch}` : branch],
+        ];
+        destination.forEach(([label, value]) => {
+          if (!value) return;
+          const field = make("div");
+          field.append(make("dt", label), make("dd", value));
+          address.append(field);
+        });
+        footer.append(address);
+      }
+      if (["new", "confirmed"].includes(order.status)) {
+        const cancel = button(t("Скасувати замовлення", "Cancel order", "取消订单"),
+          "cancel", order.id, "btn btn-white order-cancel-action");
+        cancel.dataset.orderNumber = number;
+        footer.append(cancel);
+      }
+      expanded.append(items, footer);
+      row.append(headline, expanded);
       return row;
     });
-    if (cancelledOrderId !== null) {
-      const confirmation = make("p", t(`Замовлення №${cancelledOrderId} скасовано.`,
-        `Order #${cancelledOrderId} was cancelled.`, `订单 #${cancelledOrderId} 已取消。`), "success");
-      confirmation.setAttribute("role", "status");
-      rows.unshift(confirmation);
-    } else if (orders?.some(order => order.id === placedOrderId && order.status !== "cancelled")) {
-      const confirmation = make("p", t(`Замовлення №${placedOrderId} оформлено.`, `Order #${placedOrderId} placed.`, `订单 #${placedOrderId} 已提交。`), "success");
+    if (term && !matching.length && orders?.length) {
+      const message = make("p", t("Замовлень не знайдено.", "No matching orders.", "没有找到订单。"), "shop-count");
+      message.setAttribute("role", "status");
+      rows.push(message);
+    }
+    const placedOrder = orders?.find(order => order.id === placedOrderId && order.status !== "cancelled");
+    if (cancelledOrderNumber !== null || placedOrder) {
+      const message = cancelledOrderNumber !== null
+        ? t(`Замовлення №${cancelledOrderNumber} скасовано.`, `Order #${cancelledOrderNumber} was cancelled.`,
+          `订单 #${cancelledOrderNumber} 已取消。`)
+        : t(`Замовлення №${orderNumber(placedOrder)} оформлено.`, `Order #${orderNumber(placedOrder)} placed.`,
+          `订单 #${orderNumber(placedOrder)} 已提交。`);
+      const confirmation = make("p", message, "success");
       confirmation.setAttribute("role", "status");
       rows.unshift(confirmation);
     }
     mount(orderPanel, "orders", rows);
   }
+
+  orderSearch?.addEventListener("input", renderOrders);
 
   const domains = {
     cart: ["/cart", renderCart, data => { cart = data; }],
@@ -360,6 +427,7 @@ const purchase = (() => {
   async function change(key, path, method, body, trigger) {
     if (busy) return;
     busy = true;
+    updateCheckoutSubmit();
     trigger?.setAttribute("aria-busy", "true");
     try {
       await api(path, {method, body});
@@ -370,6 +438,7 @@ const purchase = (() => {
       if (key === "cart" || key === "favorites") setPanel(key);
     } finally {
       busy = false;
+      updateCheckoutSubmit();
       trigger?.removeAttribute("aria-busy");
     }
   }
@@ -391,9 +460,10 @@ const purchase = (() => {
       if (!trigger) return;
       if (busy || !signedIn()) return;
       const id = trigger.dataset.id;
+      const number = trigger.dataset.orderNumber;
       cancelDialog.dataset.orderId = id;
-      cancelDialog.querySelector("h2").textContent = t(`Скасувати замовлення №${id}?`,
-        `Cancel order #${id}?`, `取消订单 #${id}？`);
+      cancelDialog.querySelector("h2").textContent = t(`Скасувати замовлення №${number}?`,
+        `Cancel order #${number}?`, `取消订单 #${number}？`);
       keepOrder.textContent = t("Залишити замовлення", "Keep order", "保留订单");
       confirm.textContent = confirmLabel();
       errorMessage.hidden = true;
@@ -412,10 +482,10 @@ const purchase = (() => {
       try {
         const updated = await api(`/orders/${id}/status`, {method: "PATCH", body: {status: "cancelled"}});
         orders = orders.map(order => order.id === id ? updated : order);
-        cancelledOrderId = id;
+        cancelledOrderNumber = orderNumber(updated);
         cancelDialog.close();
         renderOrders();
-        orderPanel.querySelector(`[data-order-id="${id}"] .order-heading`)?.focus({preventScroll: true});
+        orderPanel.querySelector(`[data-order-id="${id}"] summary`)?.focus({preventScroll: true});
       } catch (error) {
         errorMessage.textContent = error.status ? error.message
           : t("Не вдалося скасувати замовлення. Спробуйте ще раз.",
@@ -522,7 +592,7 @@ const purchase = (() => {
       } finally {
         busy = false;
         submit.removeAttribute("aria-busy");
-        submit.disabled = !cart?.items.length;
+        updateCheckoutSubmit();
       }
     });
   }
