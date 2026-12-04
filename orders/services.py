@@ -8,6 +8,7 @@ from rest_framework.exceptions import PermissionDenied, ValidationError
 from cart.models import Cart
 from catalog.models import Product
 from core.exceptions import ConflictError
+from core.permissions import is_manager_or_admin
 
 from .models import Order, OrderItem, generate_order_number
 
@@ -21,7 +22,7 @@ CANCELLABLE = {Order.Status.NEW, Order.Status.CONFIRMED}
 
 def orders_for(user):
     orders = Order.objects.all()
-    return orders if user.is_staff else orders.filter(user=user)
+    return orders if is_manager_or_admin(user) else orders.filter(user=user)
 
 
 def create_order(user, total, fields):
@@ -78,8 +79,8 @@ def cancel_order(order):
 @transaction.atomic
 def change_status(user, order_id, target=None):
     order = get_object_or_404(orders_for(user).select_for_update(), pk=order_id)
-    if not user.is_staff and target != Order.Status.CANCELLED:
-        raise PermissionDenied("Лише адміністратор може змінювати статус замовлення.")
+    if not is_manager_or_admin(user) and target != Order.Status.CANCELLED:
+        raise PermissionDenied("Лише менеджер або адміністратор може змінювати статус замовлення.")
     if target == order.status:
         return order
 

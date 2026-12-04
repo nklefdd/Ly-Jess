@@ -12,6 +12,7 @@ class User(AbstractUser):
 
     email = models.EmailField("email", unique=True, blank=True, null=True)
     phone = models.CharField("телефон", max_length=13, blank=True, validators=[phone_validator])
+    is_manager = models.BooleanField("менеджер", default=False)
 
     class Meta:
         ordering = ["id"]
@@ -25,4 +26,6 @@ class User(AbstractUser):
 
     @property
     def role(self):
-        return "admin" if self.is_staff else "user"
+        if self.is_staff:
+            return "admin"
+        return "manager" if self.is_manager else "user"

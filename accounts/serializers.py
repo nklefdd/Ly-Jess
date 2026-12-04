@@ -190,7 +190,7 @@ class LogoutSerializer(serializers.Serializer):
 
 class AdminUserSerializer(serializers.ModelSerializer):
 
-    role = serializers.ChoiceField(choices=["user", "admin"], required=False)
+    role = serializers.ChoiceField(choices=["user", "manager", "admin"], required=False)
 
     class Meta:
         model = User
@@ -211,4 +211,5 @@ class AdminUserSerializer(serializers.ModelSerializer):
         role = validated_data.pop("role", None)
         if role is not None:
             instance.is_staff = role == "admin"
+            instance.is_manager = role == "manager"
         return super().update(instance, validated_data)
