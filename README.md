@@ -4,7 +4,7 @@
 
 <h1 align="center">Ly-Jess</h1>
 
-<p align="center"><strong>Онлайн-вітрина зоомагазину в Чайках</strong></p>
+<p align="center"><strong>Онлайн-вітрина зоомагазину</strong></p>
 
 <p align="center">
   <a href="https://github.com/nklefdd/Ly-Jess/actions/workflows/ci.yml"><img src="https://github.com/nklefdd/Ly-Jess/actions/workflows/ci.yml/badge.svg" alt="GitHub Actions CI"></a>
