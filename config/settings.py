@@ -6,7 +6,7 @@ from decouple import Csv, config
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = config("SECRET_KEY")
-DEBUG = config("DEBUG", default=False, cast=bool)
+DEBUG = config("LYJESS_DEBUG", default=config("DEBUG", default=False), cast=bool)
 ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="127.0.0.1,localhost", cast=Csv())
 
 INSTALLED_APPS = [
@@ -128,6 +128,7 @@ LOGGING = {
 }
 
 DISCORD_BOT_TOKEN = config("DISCORD_BOT_TOKEN", default="")
+NOVA_POSHTA_API_KEY = config("NOVA_POSHTA_API_KEY", default="")
 DISCORD_INVITE_URL = config("DISCORD_INVITE_URL", default="")
 
 IMAGE_BASE_URL = config("IMAGE_BASE_URL", default="")
