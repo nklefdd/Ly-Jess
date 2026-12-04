@@ -1538,11 +1538,92 @@ h2 + .home-link-grid,
   text-align: center;
 }
 
+.catalog-availability {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+  margin-block: 14px;
+}
+
+.catalog-availability label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: .875rem;
+}
+
+.catalog-availability input[type="number"] {
+  width: 6.5rem;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.catalog-availability .btn {
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+.catalog-availability [data-filter-error] {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--error);
+}
+
 .catalog-brand-filter {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
+}
+
+.stock-alert-controls {
+  margin-bottom: 16px;
+}
+
+.stock-alert-controls p:not(:empty),
+.delivery-directory-status {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.stock-alert-controls p:empty {
+  display: none;
+}
+
+.delivery-suggestions {
+  display: grid;
+  max-height: 13rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.delivery-suggestions button {
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.delivery-suggestions button:last-child {
+  border-bottom: 0;
+}
+
+.delivery-suggestions button:hover,
+.delivery-suggestions button:focus-visible {
+  background: var(--muted-bg);
 }
 
 .catalog-brand-filter .chip {
