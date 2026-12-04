@@ -1,8 +1,10 @@
 const grid = document.querySelector("[data-grid]");
 const chips = document.querySelector("[data-chips]");
+const brandFilter = document.querySelector("[data-brand-filter]");
+const clearBrand = brandFilter.querySelector("[data-clear-brand]");
 const search = document.querySelector("[data-search]");
 const sort = document.querySelector("[data-sort]");
-const countLabel = document.querySelector("[data-count]");
+const catalogStatus = document.querySelector("[data-catalog-status]");
 const empty = document.querySelector("[data-empty]");
 const moreButton = document.querySelector("[data-more]");
 
@@ -11,6 +13,7 @@ const params = new URLSearchParams(location.search);
 
 let categories = [];
 let activeCategory = params.get("cat") || "all";
+let activeBrand = (params.get("brand") || "").trim();
 let page = 1;
 let total = 0;
 let products = [];
@@ -18,38 +21,33 @@ let requestId = 0;
 let searchTimer;
 search.value = params.get("q") || "";
 const sortParam = params.get("ordering");
-sort.value = ["price", "-price"].includes(sortParam) ? sortParam : "";
+sort.value = ["price", "-price", "-id"].includes(sortParam) ? sortParam : "";
 
 function renderChips() {
-  const all = categories.reduce((sum, c) => sum + c.products_count, 0);
-  const items = [{ slug: "all", label: t("Усі", "All"), count: all }].concat(
-    categories.map((c) => ({ slug: c.slug, label: categoryName(c), count: c.products_count }))
+  const items = [{slug: "all", label: t("Усі", "All", "全部")}].concat(
+    categories.map(category => ({slug: category.slug, label: categoryName(category)}))
   );
   chips.innerHTML = items
     .map(
       (item) => `<button type="button" class="chip${item.slug === activeCategory ? " is-active" : ""}"
         data-cat="${item.slug}" aria-pressed="${item.slug === activeCategory}">
-        ${escapeHtml(item.label)} <span>${item.count}</span></button>`
+        ${escapeHtml(item.label)}</button>`
     )
     .join("");
-}
-
-function renderCount() {
-  countLabel.textContent = t(`Знайдено товарів: ${total}`, `Products found: ${total}`, `找到 ${total} 件商品`);
 }
 
 function renderGrid() {
   renderShopCards(grid, products);
   empty.hidden = products.length > 0;
   moreButton.hidden = products.length >= total;
-  renderCount();
+  catalogStatus.textContent = "";
 }
 
 function showError() {
   grid.innerHTML = "";
   moreButton.hidden = true;
   empty.hidden = true;
-  countLabel.textContent = t(
+  catalogStatus.textContent = t(
     "Не вдалося завантажити товари. Перевірте, що бекенд запущено.",
     "Could not load products. Make sure the backend is running."
   );
@@ -59,6 +57,7 @@ async function loadProducts({ append = false } = {}) {
   const id = ++requestId;
   const query = { page, page_size: PAGE_SIZE };
   if (activeCategory !== "all") query.category = activeCategory;
+  if (activeBrand) query.brand = activeBrand;
   if (search.value.trim()) query.search = search.value.trim();
   if (sort.value) query.ordering = sort.value;
 
@@ -79,6 +78,7 @@ async function loadProducts({ append = false } = {}) {
 function updateUrl() {
   const next = new URLSearchParams();
   if (activeCategory !== "all") next.set("cat", activeCategory);
+  if (activeBrand) next.set("brand", activeBrand);
   if (search.value.trim()) next.set("q", search.value.trim());
   if (sort.value) next.set("ordering", sort.value);
   const query = next.toString();
@@ -100,6 +100,14 @@ chips.addEventListener("click", (event) => {
   reload();
 });
 
+clearBrand.addEventListener("click", () => {
+  activeBrand = "";
+  localizeControls();
+  renderChips();
+  reload();
+  search.focus();
+});
+
 sort.addEventListener("change", reload);
 
 search.addEventListener("input", () => {
@@ -113,9 +121,13 @@ moreButton.addEventListener("click", () => {
 });
 
 function localizeControls() {
+  brandFilter.hidden = !activeBrand;
+  clearBrand.querySelector("[data-brand-value]").textContent = activeBrand;
+  clearBrand.setAttribute("aria-label", t(`Прибрати фільтр за брендом ${activeBrand}`,
+    `Clear brand filter for ${activeBrand}`, `清除品牌筛选：${activeBrand}`));
   search.placeholder = t("Пошук товарів", "Search products");
   search.setAttribute("aria-label", search.placeholder);
-  sort.setAttribute("aria-label", t("Сортувати за ціною", "Sort by price", "按价格排序"));
+  sort.setAttribute("aria-label", t("Сортувати товари", "Sort products", "商品排序"));
 }
 
 document.addEventListener("langchange", () => {
