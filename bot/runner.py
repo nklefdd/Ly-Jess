@@ -3,8 +3,11 @@ import logging
 import discord
 from asgiref.sync import sync_to_async
 from discord import app_commands
+from discord.ext import tasks
+from django.db import OperationalError, close_old_connections
 
 from .linking import LinkError, get_user_by_discord_id, link_discord, unlink_discord
+from .stock_alerts import deliver_stock_alerts
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +21,14 @@ def account_name(user):
     return user.get_full_name() or user.phone or user.username
 
 
+@sync_to_async(thread_sensitive=False)
+def check_stock_alerts():
+    try:
+        deliver_stock_alerts()
+    finally:
+        close_old_connections()
+
+
 class LyJessBot(discord.Client):
     def __init__(self):
         super().__init__(intents=discord.Intents.default())
@@ -26,6 +37,16 @@ class LyJessBot(discord.Client):
 
     async def setup_hook(self):
         await self.tree.sync()
+        self.stock_alerts.add_exception_type(OperationalError)
+        self.stock_alerts.start()
+
+    async def close(self):
+        self.stock_alerts.cancel()
+        await super().close()
+
+    @tasks.loop(seconds=60)
+    async def stock_alerts(self):
+        await check_stock_alerts()
 
     async def on_ready(self):
         logger.info("Discord-бот запущений як %s", self.user)
