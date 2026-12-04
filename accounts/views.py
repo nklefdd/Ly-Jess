@@ -4,6 +4,7 @@ from rest_framework import status
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.throttling import AnonRateThrottle
 from rest_framework.views import APIView
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -24,9 +25,15 @@ from .serializers import (
 logger = logging.getLogger(__name__)
 
 
+class AuthThrottle(AnonRateThrottle):
+    scope = "auth"
+    rate = "10/min"
+
+
 class RegisterView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [AuthThrottle]
 
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
@@ -38,6 +45,7 @@ class RegisterView(APIView):
 
 class LoginView(TokenObtainPairView):
     serializer_class = LoginSerializer
+    throttle_classes = [AuthThrottle]
 
 
 class LogoutView(APIView):
@@ -102,7 +110,8 @@ class UserDetailView(APIView):
     def patch(self, request, pk):
         user = self.get_user(pk)
         if user == request.user and (
-            request.data.get("role") == "user" or request.data.get("is_active") is False
+            request.data.get("role") in ("user", "manager")
+            or request.data.get("is_active") is False
         ):
             raise ValidationError(
                 {"role": ["Не можна забрати права адміністратора або заблокувати себе."]}
