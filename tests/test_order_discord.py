@@ -24,7 +24,7 @@ def test_status_api_sends_discord_after_commit(
             assert response.status_code == 200
             send.assert_not_called()
 
-        send.assert_called_once_with(user, f"Замовлення №{buyer_order.pk}: підтверджене")
+        send.assert_called_once_with(user, f"Замовлення №{buyer_order.number}: підтверджене")
 
 
 def test_create_and_non_status_edits_do_not_send_discord(

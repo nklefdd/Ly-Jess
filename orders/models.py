@@ -1,5 +1,11 @@
+from secrets import randbelow
+
 from django.conf import settings
 from django.db import models
+
+
+def generate_order_number():
+    return 100_000_000 + randbelow(900_000_000)
 
 
 class Order(models.Model):
@@ -17,6 +23,7 @@ class Order(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="orders"
     )
+    number = models.PositiveIntegerField(unique=True, default=generate_order_number, editable=False)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.NEW)
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=13)

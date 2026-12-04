@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import F
 from django.shortcuts import get_object_or_404
 from rest_framework.exceptions import PermissionDenied, ValidationError
@@ -9,7 +9,7 @@ from cart.models import Cart
 from catalog.models import Product
 from core.exceptions import ConflictError
 
-from .models import Order, OrderItem
+from .models import Order, OrderItem, generate_order_number
 
 NEXT_STATUS = {
     Order.Status.NEW: Order.Status.CONFIRMED,
@@ -22,6 +22,18 @@ CANCELLABLE = {Order.Status.NEW, Order.Status.CONFIRMED}
 def orders_for(user):
     orders = Order.objects.all()
     return orders if user.is_staff else orders.filter(user=user)
+
+
+def create_order(user, total, fields):
+    for _ in range(5):
+        number = generate_order_number()
+        try:
+            with transaction.atomic():
+                return Order.objects.create(user=user, total=total, number=number, **fields)
+        except IntegrityError:
+            if not Order.objects.filter(number=number).exists():
+                raise
+    raise ConflictError("Не вдалося призначити номер замовлення. Спробуйте ще раз.")
 
 
 @transaction.atomic
@@ -47,7 +59,7 @@ def checkout(user, fields):
         ))
         total += product.price * entry.quantity
 
-    order = Order.objects.create(user=user, total=total, **fields)
+    order = create_order(user, total, fields)
     for item in items:
         item.order = order
         Product.objects.filter(pk=item.product_id).update(stock=F("stock") - item.quantity)
